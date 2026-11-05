@@ -2,6 +2,7 @@ import '../core/constant/api_endpoints.dart';
 import '../core/constant/app_config.dart';
 import '../core/network/api_client.dart';
 import '../model/credit_card_model.dart';
+import '../model/paged_result.dart';
 
 /// Network service layer for the `/credit-cards` resource.
 ///
@@ -13,20 +14,38 @@ class CreditCardService {
   CreditCardService([ApiClient? apiClient])
       : _apiClient = apiClient ?? ApiClient(baseUrl: AppConfig.baseUrl);
 
+  /// Returns one page of credit cards with the server's pagination metadata.
+  Future<PagedResult<CreditCardModel>> fetchCardsPage({
+    int page = 1,
+    int limit = 20,
+  }) async {
+    final response = await _apiClient.get(
+      ApiEndpoints.creditCards,
+      queryParameters: {'page': page, 'limit': limit},
+    );
+    return PagedResult<CreditCardModel>.fromResponse(
+      response,
+      CreditCardModel.fromJson,
+      requestedPage: page,
+      requestedLimit: limit,
+    );
+  }
+
   /// Returns all credit cards for the authenticated user.
-  Future<List<CreditCardModel>> fetchCards() async {
-    final response = await _apiClient.get(ApiEndpoints.creditCards);
-    if (response is Map<String, dynamic>) {
-      final list = response['data'] as List<dynamic>? ?? const [];
-      return list
-          .map((e) => CreditCardModel.fromJson(e as Map<String, dynamic>))
-          .toList();
-    } else if (response is List) {
-      return response
-          .map((e) => CreditCardModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+  ///
+  /// Pages are walked in bounded chunks so the card list never arrives as one
+  /// oversized response.
+  Future<List<CreditCardModel>> fetchCards({
+    int pageSize = 100,
+    int maxPages = 20,
+  }) async {
+    final all = <CreditCardModel>[];
+    for (var page = 1; page <= maxPages; page++) {
+      final result = await fetchCardsPage(page: page, limit: pageSize);
+      all.addAll(result.items);
+      if (!result.hasMore || result.items.isEmpty) break;
     }
-    return <CreditCardModel>[];
+    return all;
   }
 
   /// Creates a new credit card and returns the persisted record.

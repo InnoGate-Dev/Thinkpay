@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:Thinkpay/core/constant/app_colors.dart';
 import 'package:Thinkpay/core/repository/categoryRepo.dart';
+import 'package:Thinkpay/core/repository/financeRepo.dart';
 import 'package:Thinkpay/core/repository/goalRepo.dart';
 import 'package:Thinkpay/core/repository/trasectionRepo.dart';
 import 'package:Thinkpay/model/categoryModel.dart';
+import 'package:Thinkpay/model/financial_summary_model.dart';
 import 'package:Thinkpay/model/goal_model.dart';
 import 'package:Thinkpay/model/loan_model.dart';
+import 'package:Thinkpay/model/paged_result.dart';
 import 'package:Thinkpay/model/transaction_model.dart';
 import 'package:Thinkpay/providers/finance_provider.dart';
 import 'package:Thinkpay/providers/user_profile_store.dart';
@@ -36,10 +39,17 @@ class _HomeScreenState extends State<HomeScreen> {
   final _transactionRepo = TransactionRepository();
   final _goalRepo = GoalRepository();
   final _loanService = LoanService();
+  final _financeRepo = FinanceRepository();
+
+  /// Home only previews the first two goals/loans, so it reads a single bounded
+  /// page instead of the whole portfolio. 100 is the server's per-page cap.
+  static const int _previewWindow = 100;
 
   bool _isLoading = false;
   String _selectedFilter = 'All'; // 'All', 'Income', 'Expense'
   List<LoanModel> _loans = [];
+  int _totalGoals = 0;
+  int _totalLoans = 0;
 
   @override
   void initState() {
@@ -54,26 +64,55 @@ class _HomeScreenState extends State<HomeScreen> {
       final results = await Future.wait([
         _categoryRepo.getCategories().catchError((_) => <Category>[]),
         _transactionRepo.getTransactions().catchError((_) => const <ApiTransaction>[]),
-        _goalRepo.getGoals().catchError((_) => <GoalModel>[]),
-        _loanService.fetchLoans().catchError((_) => <LoanModel>[]),
+        _goalRepo
+            .getGoalsPage(limit: _previewWindow)
+            .catchError((_) => PagedResult<GoalModel>.fromList(const [])),
+        _loanService
+            .fetchLoansPage(limit: _previewWindow)
+            .catchError((_) => PagedResult<LoanModel>.fromList(const [])),
+        _financeRepo.getSummary(),
         NotificationStore().fetchNotifications().catchError((_) {}),
       ]);
 
       final categories = results[0] as List<Category>;
       final transactions = (results[1] as List<ApiTransaction>)
           .toLocalModels(categories);
-      final goals = results[2] as List<GoalModel>;
-      final loans = results[3] as List<LoanModel>;
+      final goalsPage = results[2] as PagedResult<GoalModel>;
+      final loansPage = results[3] as PagedResult<LoanModel>;
+      final summary = results[4] as FinancialSummary?;
 
       _provider.setBudgetCategories(
         categories.map((c) => c.toBudgetCategory()).toList(),
       );
       _provider.setTransactions(transactions);
-      _provider.setGoals(goals);
+      _provider.setGoals(goalsPage.items);
+      // Only a real aggregate may replace the totals: an empty fallback would
+      // zero out the balance, income, expense and transfer cards app-wide.
+      if (summary != null) _provider.setSummary(summary);
+
+      // The summary counts every goal, so the "See all (n)" badge stays right
+      // even though only one page was downloaded. Without it, the page metadata
+      // is the best available count.
+      final goalsSummary = summary?.goals;
+      final incompleteTotal = goalsSummary != null && goalsSummary.total > 0
+          ? goalsSummary.total - goalsSummary.completed
+          : goalsPage.info.total;
+
+      // The loan cards derive their progress and remaining balance from the
+      // repayments recorded against each loan, but the paginated list endpoint
+      // carries none — so the active loans are enriched before they are ranked
+      // and shown, keeping them in step with the Loans tab and detail page.
+      // This runs last: the dashboard data is already published, so a slow or
+      // failing payment fetch can never blank the cards above.
+      final activeLoans = await _loanService.withPayments(
+        loansPage.items.where((l) => l.status != LoanStatus.paidOff).toList(),
+      );
 
       if (mounted) {
         setState(() {
-          _loans = loans;
+          _loans = activeLoans;
+          _totalLoans = loansPage.info.total;
+          _totalGoals = incompleteTotal;
         });
       }
     } catch (e) {
@@ -122,11 +161,19 @@ class _HomeScreenState extends State<HomeScreen> {
             ? 'Good afternoon'
             : 'Good evening';
 
-        // Goal progress
-        final goalProgress = goals.isEmpty
-            ? 0.0
-            : goals.fold(0.0, (s, g) => s + g.savedAmount) /
-                goals.fold(0.0, (s, g) => s + (g.targetAmount <= 0 ? 1 : g.targetAmount));
+        // Goal progress (server aggregate, falls back to the loaded goals)
+        final goalProgress = _provider.goalProgress;
+
+        // Preview only the two most-filled goals and loans; the full lists live
+        // on the Goals tab.
+        final previewGoals = ([...goals.where((g) => !g.isCompleted)]
+              ..sort((a, b) => _goalProgress(b).compareTo(_goalProgress(a))))
+            .take(2)
+            .toList();
+        final previewLoans = (
+          [..._loans.where((l) => l.status != LoanStatus.paidOff)]
+            ..sort((a, b) => b.progress.compareTo(a.progress))
+        ).take(2).toList();
 
         // Filter transactions for recent activity
         final filteredTxns = recent.where((t) {
@@ -282,15 +329,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 // ── Financial Goals Section ─────────────────────────────────
                 _HomeGoalsSection(
-                  goals: goals,
+                  goals: previewGoals,
+                  totalCount: _totalGoals,
                   tc: tc,
                 ),
                 const SizedBox(height: 20),
 
                 // ── Active Loans Summary Section ────────────────────────────
-                if (_loans.isNotEmpty) ...[
+                if (previewLoans.isNotEmpty) ...[
                   _HomeLoansSection(
-                    loans: _loans,
+                    loans: previewLoans,
+                    totalCount: _totalLoans,
                     onLoanTap: _openLoanDetail,
                     tc: tc,
                   ),
@@ -631,14 +680,30 @@ class _FinancialInsightCard extends StatelessWidget {
 }
 
 // ── Financial Goals Section ───────────────────────────────────────────────────
+
+/// Saved / target ratio, clamped to 0..1 for the progress bar.
+double _goalProgress(GoalModel goal) {
+  if (goal.targetAmount <= 0) return 0;
+  return (goal.savedAmount / goal.targetAmount).clamp(0.0, 1.0);
+}
+
 class _HomeGoalsSection extends StatelessWidget {
-  const _HomeGoalsSection({required this.goals, required this.tc});
+  const _HomeGoalsSection({
+    required this.goals,
+    required this.totalCount,
+    required this.tc,
+  });
+
+  /// The most-filled goals already narrowed down by the parent.
   final List<GoalModel> goals;
+
+  /// Total incomplete goals across the whole portfolio (not just this page).
+  final int totalCount;
   final ThemeColors tc;
 
   @override
   Widget build(BuildContext context) {
-    final incompleteGoals = goals.where((g) => !g.isCompleted).toList();
+    final incompleteGoals = goals;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -658,7 +723,7 @@ class _HomeGoalsSection extends StatelessWidget {
             GestureDetector(
               onTap: () => appShellIndexNotifier.value = 3,
               child: Text(
-                'See all (${incompleteGoals.length})',
+                'See all (${totalCount > incompleteGoals.length ? totalCount : incompleteGoals.length})',
                 style: GoogleFonts.inter(
                   color: tc.coreAction,
                   fontSize: 13,
@@ -819,11 +884,16 @@ class _HomeGoalsSection extends StatelessWidget {
 class _HomeLoansSection extends StatelessWidget {
   const _HomeLoansSection({
     required this.loans,
+    required this.totalCount,
     required this.onLoanTap,
     required this.tc,
   });
 
+  /// The most-filled active loans already narrowed down by the parent.
   final List<LoanModel> loans;
+
+  /// Total active loans across the whole portfolio (not just this page).
+  final int totalCount;
   final ValueChanged<LoanModel> onLoanTap;
   final ThemeColors tc;
 
@@ -848,9 +918,11 @@ class _HomeLoansSection extends StatelessWidget {
               ),
             ),
             GestureDetector(
-              onTap: () => appShellIndexNotifier.value = 3,
+              onTap: () => appShellIndexNotifier.value = 2,
               child: Text(
-                'Manage',
+                totalCount > activeLoans.length
+                    ? 'Manage ($totalCount)'
+                    : 'Manage',
                 style: GoogleFonts.inter(
                   color: tc.coreAction,
                   fontSize: 13,

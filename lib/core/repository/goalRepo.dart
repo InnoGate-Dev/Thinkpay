@@ -1,5 +1,6 @@
 import 'package:Thinkpay/model/goal_model.dart';
 import '../../model/categoryModel.dart';
+import '../../model/paged_result.dart';
 import '../../services/goalService.dart';
 import '../../services/categoryService.dart';
 import '../../core/constant/app_config.dart';
@@ -20,6 +21,15 @@ class GoalRepository {
   }
 
   // ── Goals ─────────────────────────────────────────────────────────────────
+
+  /// Returns one page of goals together with the total portfolio count.
+  Future<PagedResult<GoalModel>> getGoalsPage({
+    int page = 1,
+    int limit = 20,
+  }) async {
+    final result = await _goalService.getGoalsPage(page: page, limit: limit);
+    return result.map(GoalModel.fromJson);
+  }
 
   /// Returns all goals for the authenticated user.
   Future<List<GoalModel>> getGoals() async {

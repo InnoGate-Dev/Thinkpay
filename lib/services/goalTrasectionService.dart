@@ -6,9 +6,15 @@ class Goaltrasectionservice {
 
   Goaltrasectionservice(this._apiClient);
 
-  Future<List<dynamic>> getGoalTransactions(
-      ) async {
-    final response = await _apiClient.get(ApiEndpoints.getgoalTrasection());
+  /// Returns one page of goal transactions (the endpoint is paginated).
+  Future<List<dynamic>> getGoalTransactions({
+    int page = 1,
+    int limit = 100,
+  }) async {
+    final response = await _apiClient.get(
+      ApiEndpoints.getgoalTrasection(),
+      queryParameters: {'page': page, 'limit': limit},
+    );
     if (response is Map<String, dynamic>) {
       final data = response['data'];
       if (data is List) return data;

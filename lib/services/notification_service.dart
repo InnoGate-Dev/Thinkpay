@@ -8,9 +8,18 @@ class NotificationService {
   NotificationService([ApiClient? apiClient])
       : _apiClient = apiClient ?? ApiClient(baseUrl: AppConfig.baseUrl);
 
-  /// Retrieves all notifications for the authenticated user.
-  Future<List<dynamic>> fetchNotifications() async {
-    final response = await _apiClient.get(ApiEndpoints.notifications);
+  /// Retrieves one page of notifications for the authenticated user.
+  ///
+  /// The endpoint is paginated (default 20, max 100), so the notification page
+  /// asks for the widest page instead of an unbounded list.
+  Future<List<dynamic>> fetchNotifications({
+    int page = 1,
+    int limit = 100,
+  }) async {
+    final response = await _apiClient.get(
+      ApiEndpoints.notifications,
+      queryParameters: {'page': page, 'limit': limit},
+    );
     if (response is Map<String, dynamic>) {
       final data = response['data'];
       if (data is List) return data;

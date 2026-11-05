@@ -1,5 +1,6 @@
 import '../core/constant/api_endpoints.dart';
 import '../core/network/api_client.dart';
+import '../model/paged_result.dart';
 
 /// Network service layer for the `/categories` resource.
 ///
@@ -37,19 +38,38 @@ class CategoryService {
 
   // ── Read ───────────────────────────────────────────────────────────────────
 
+  /// Returns one page of categories with the server's pagination metadata.
+  Future<PagedResult<Map<String, dynamic>>> getCategoriesPage({
+    int page = 1,
+    int limit = 20,
+  }) async {
+    final response = await _apiClient.get(
+      ApiEndpoints.categories,
+      queryParameters: {'page': page, 'limit': limit},
+    );
+    return PagedResult<Map<String, dynamic>>.fromResponse(
+      response,
+      (json) => json,
+      requestedPage: page,
+      requestedLimit: limit,
+    );
+  }
+
   /// Returns all categories belonging to the authenticated user.
-  Future<List<Map<String, dynamic>>> getCategories() async {
-    final response = await _apiClient.get(ApiEndpoints.categories);
-    // Response shape: {"data": [...]} or {"data": null}
-    if (response is Map<String, dynamic>) {
-      final data = response['data'];
-      if (data is List) {
-        return data.cast<Map<String, dynamic>>();
-      }
-    } else if (response is List) {
-      return response.cast<Map<String, dynamic>>();
+  ///
+  /// Pages are walked in bounded chunks so a heavily customised category set
+  /// never arrives as one oversized response.
+  Future<List<Map<String, dynamic>>> getCategories({
+    int pageSize = 100,
+    int maxPages = 20,
+  }) async {
+    final all = <Map<String, dynamic>>[];
+    for (var page = 1; page <= maxPages; page++) {
+      final result = await getCategoriesPage(page: page, limit: pageSize);
+      all.addAll(result.items);
+      if (!result.hasMore || result.items.isEmpty) break;
     }
-    return <Map<String, dynamic>>[];
+    return all;
   }
 
   /// Returns a single category by its [id].

@@ -13,7 +13,11 @@ class _FakeLoanService extends LoanService {
   final List<LoanModel> loans;
 
   @override
-  Future<List<LoanModel>> fetchLoans() async => loans;
+  Future<List<LoanModel>> fetchLoans({
+    int pageSize = 100,
+    int maxPages = 20,
+  }) async =>
+      loans;
 
   @override
   Future<List<LoanPaymentModel>> fetchPayments(int loanId) async => <LoanPaymentModel>[];
@@ -24,7 +28,11 @@ class _FakeCardService extends CreditCardService {
   final List<CreditCardModel> cards;
 
   @override
-  Future<List<CreditCardModel>> fetchCards() async => cards;
+  Future<List<CreditCardModel>> fetchCards({
+    int pageSize = 100,
+    int maxPages = 20,
+  }) async =>
+      cards;
 }
 
 LoanModel _loan() => LoanModel(

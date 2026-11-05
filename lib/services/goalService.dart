@@ -1,5 +1,6 @@
 import '../core/constant/api_endpoints.dart';
 import '../core/network/api_client.dart';
+import '../model/paged_result.dart';
 
 class GoalService {
   final ApiClient _apiClient;
@@ -41,19 +42,40 @@ class GoalService {
     return _unwrap(response);
   }
 
+  /// Returns one page of goals with the server's pagination metadata.
+  ///
+  /// `GET /goals` is paginated (default 20, hard cap 100 per page), so screens
+  /// that only render a preview should request a small page instead of pulling
+  /// the whole portfolio.
+  Future<PagedResult<Map<String, dynamic>>> getGoalsPage({
+    int page = 1,
+    int limit = 20,
+  }) async {
+    final response = await _apiClient.get(
+      ApiEndpoints.goals,
+      queryParameters: {'page': page, 'limit': limit},
+    );
+    return PagedResult<Map<String, dynamic>>.fromResponse(
+      response,
+      (json) => json,
+      requestedPage: page,
+      requestedLimit: limit,
+    );
+  }
+
   /// Returns all goals for the authenticated user as a raw list.
   ///
-  /// The API returns a wrapped envelope: `{ "data": [...] }`.
-  /// This method unwraps the list from the `data` key.
-  Future<List<dynamic>> getGoals() async {
-    final response = await _apiClient.get(ApiEndpoints.goals);
-    // Handle both a plain list and the common `{ "data": [...] }` envelope.
-    if (response is Map<String, dynamic>) {
-      final inner = response['data'];
-      if (inner is List) return inner;
+  /// Pages are walked in bounded chunks (the server caps a page at 100 rows) so
+  /// a large portfolio never arrives as one oversized response. Prefer
+  /// [getGoalsPage] when only a preview or a single page is needed.
+  Future<List<dynamic>> getGoals({int pageSize = 100, int maxPages = 20}) async {
+    final all = <dynamic>[];
+    for (var page = 1; page <= maxPages; page++) {
+      final result = await getGoalsPage(page: page, limit: pageSize);
+      all.addAll(result.items);
+      if (!result.hasMore || result.items.isEmpty) break;
     }
-    if (response is List) return response;
-    return [];
+    return all;
   }
 
   /// Fetches a single goal by its composite string ID (e.g. "42_S").
