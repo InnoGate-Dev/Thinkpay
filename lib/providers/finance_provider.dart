@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:Thinkpay/model/budget_model.dart';
 import 'package:Thinkpay/model/chat_message_model.dart';
+import 'package:Thinkpay/model/financial_summary_model.dart';
 import 'package:Thinkpay/model/goal_model.dart';
 import 'package:Thinkpay/model/transaction_model.dart';
 
@@ -18,22 +19,54 @@ class FinanceProvider extends ChangeNotifier {
   final List<ChatMessage>      _messages     = [];
   final List<GoalModel>        _goals        = [];
 
+  /// All-time server aggregate. Kept separate from [_transactions] because the
+  /// ledger list is paginated: summing the loaded page under-reports income and
+  /// expenses once a user has more than one page of rows.
+  FinancialSummary? _summary;
+
   // ── Public accessors ───────────────────────────────────────────────────────
   List<TransactionModel> get transactions => List.unmodifiable(_transactions);
   List<BudgetCategory>   get budgets      => List.unmodifiable(_budgets);
   List<ChatMessage>      get messages     => List.unmodifiable(_messages);
   List<GoalModel>        get goals        => List.unmodifiable(_goals);
 
+  /// Latest server summary, or null before the first load.
+  FinancialSummary? get summary => _summary;
+
+  bool get hasSummary => _summary != null;
+
   // ── Computed ───────────────────────────────────────────────────────────────
-  double get totalIncome =>
+
+  /// Whole-ledger income: server aggregate when available, otherwise whatever
+  /// page of transactions is currently loaded.
+  double get totalIncome => _summary?.totalIncome ?? _loadedIncome;
+
+  /// Whole-ledger expenses, same precedence as [totalIncome].
+  double get totalExpenses => _summary?.totalExpense ?? _loadedExpenses;
+
+  /// `income - expenses` over the entire ledger.
+  double get balance => _summary?.balance ?? (_loadedIncome - _loadedExpenses);
+
+  double get _loadedIncome =>
       _transactions.where((t) => t.type == TransactionType.income)
           .fold(0, (s, t) => s + t.amount);
 
-  double get totalExpenses =>
+  double get _loadedExpenses =>
       _transactions.where((t) => t.type == TransactionType.expense)
           .fold(0, (s, t) => s + t.amount);
 
-  double get balance => totalIncome - totalExpenses;
+  /// Portfolio-wide savings progress (0..1) for the balance-card ring.
+  double get goalProgress {
+    final s = _summary;
+    if (s != null && s.goals.totalTarget > 0) return s.goals.progressRate;
+    if (_goals.isEmpty) return 0;
+    final saved = _goals.fold(0.0, (s, g) => s + g.savedAmount);
+    final target = _goals.fold(
+      0.0,
+      (s, g) => s + (g.targetAmount <= 0 ? 1 : g.targetAmount),
+    );
+    return target <= 0 ? 0 : (saved / target).clamp(0.0, 1.0);
+  }
 
   Map<String, double> get expenseByCategory {
     final map = <String, double>{};
@@ -93,6 +126,47 @@ class FinanceProvider extends ChangeNotifier {
           .toList();
 
   // ── Mutations ──────────────────────────────────────────────────────────────
+
+  /// Stores the latest server-side financial aggregate.
+  void setSummary(FinancialSummary summary) {
+    _summary = summary;
+    notifyListeners();
+  }
+
+  /// Folds a single ledger row into the cached summary so the balance card
+  /// stays correct between a create/delete and the next summary fetch.
+  void _applySummaryDelta(TransactionType type, double delta) {
+    final s = _summary;
+    if (s == null) return;
+    var income = s.totalIncome;
+    var expense = s.totalExpense;
+    var otherIn = s.totalOtherIn;
+    var otherOut = s.totalOtherOut;
+    switch (type) {
+      case TransactionType.income:
+        income += delta;
+      case TransactionType.expense:
+        expense += delta;
+      case TransactionType.otherIn:
+        otherIn += delta;
+      case TransactionType.otherOut:
+        otherOut += delta;
+      case TransactionType.transferIn:
+      case TransactionType.transferOut:
+        // Transfers move money between accounts and never change net balance.
+        break;
+    }
+    _summary = s.copyWith(
+      totalIncome: income,
+      totalExpense: expense,
+      totalOtherIn: otherIn,
+      totalOtherOut: otherOut,
+      // Mirrors the server formula: money in (income + other in) minus money
+      // out (expense + other out). Transfers never change the balance.
+      balance: (income + otherIn) - (expense + otherOut),
+    );
+  }
+
   void setTransactions(List<TransactionModel> transactions) {
     _transactions.clear();
     _transactions.addAll(transactions);
@@ -104,6 +178,7 @@ class FinanceProvider extends ChangeNotifier {
   /// create call succeeds (the backend already applied the same change).
   void addTransaction(TransactionModel t) {
     _transactions.insert(0, t);
+    _applySummaryDelta(t.type, t.amount);
     applyTransactionToCategory(t);
     notifyListeners();
   }
@@ -137,6 +212,7 @@ class FinanceProvider extends ChangeNotifier {
     final index = _transactions.indexWhere((t) => t.id == id);
     if (index != -1) {
       final removed = _transactions.removeAt(index);
+      _applySummaryDelta(removed.type, -removed.amount);
       _applyCategoryDelta(removed, -removed.amount);
     }
     notifyListeners();

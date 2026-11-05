@@ -131,26 +131,18 @@ class LoanModel {
 
   double get totalInterest => totalPayable - amount;
 
-  /// Prefers real recorded payments; falls back to an elapsed-time estimate
-  /// so the UI still shows something sensible before any payment exists.
-  double get amountPaid {
-    if (payments.isNotEmpty) {
-      return payments.fold(0.0, (sum, p) => sum + p.amount);
-    }
-    return monthlyPayment * monthsElapsed;
-  }
+  /// Money actually repaid: the sum of the repayments recorded against this
+  /// loan. Nothing is assumed from the schedule, so a loan whose term has run
+  /// out but whose repayments were never logged still reports 0.
+  ///
+  /// List screens must attach the loan's repayments first
+  /// (see `LoanService.withPayments`), otherwise this is 0.
+  double get amountPaid => payments.fold(0.0, (sum, p) => sum + p.amount);
 
   double get remainingBalance => clampD(totalPayable - amountPaid, 0, totalPayable);
 
-  int get monthsElapsed {
-    final now = DateTime.now();
-    final localStart = startDate.toLocal();
-    var months = (now.year - localStart.year) * 12 + (now.month - localStart.month);
-    if (now.day < localStart.day) months -= 1;
-    return clampI(months, 0, loanDurationMonths);
-  }
-
-  int get paymentsMadeCount => payments.isNotEmpty ? payments.length : monthsElapsed;
+  /// Installments whose repayment has actually been recorded.
+  int get paymentsMadeCount => payments.length;
 
   int get remainingMonths => clampI(loanDurationMonths - paymentsMadeCount, 0, loanDurationMonths);
 

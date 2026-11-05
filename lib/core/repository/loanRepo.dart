@@ -29,15 +29,7 @@ class LoanRepository {
   Future<List<LoanModel>> getLoans({bool withPayments = false}) async {
     final loans = await _loanService.fetchLoans();
     if (!withPayments) return loans;
-
-    // Fetch payments for each loan in parallel.
-    final List<List<LoanPaymentModel>> allPayments = await Future.wait(
-      loans.map((l) => _loanService.fetchPayments(l.id)),
-    );
-    return [
-      for (int i = 0; i < loans.length; i++)
-        loans[i].copyWith(payments: allPayments[i]),
-    ];
+    return _loanService.withPayments(loans);
   }
 
   /// Creates a new loan and returns the persisted [LoanModel].

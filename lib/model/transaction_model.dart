@@ -36,6 +36,10 @@ enum TransactionType {
       case 'TRANSFER':
         // Fallback for legacy
         return TransactionType.transferOut;
+      case 'OTHER_IN':
+        return TransactionType.otherIn;
+      case 'OTHER_OUT':
+        return TransactionType.otherOut;
       default:
         return TransactionType.expense;
     }

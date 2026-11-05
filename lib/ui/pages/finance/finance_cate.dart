@@ -65,7 +65,9 @@ class _FinancePageState extends State<FinancePage>
         _categoryRepo.getCategories(),
         _transactionRepo.getTransactions(),
         _goalRepo.getGoals(),
-        _loanRepo.getLoans(),
+        // The Transfers tab lists each loan's repaid amount, which only exists
+        // on the repayment records, so they have to come along.
+        _loanRepo.getLoans(withPayments: true),
       ]);
       final categories = results[0] as List<Category>;
       final apiTransactions = results[1] as List<ApiTransaction>;

@@ -3,9 +3,11 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:Thinkpay/core/constant/app_colors.dart';
 import 'package:Thinkpay/core/repository/categoryRepo.dart';
+import 'package:Thinkpay/core/repository/financeRepo.dart';
 import 'package:Thinkpay/core/repository/trasectionRepo.dart';
 import 'package:Thinkpay/core/utils/number_format.dart';
 import 'package:Thinkpay/model/categoryModel.dart';
+import 'package:Thinkpay/model/financial_summary_model.dart';
 import 'package:Thinkpay/model/transaction_model.dart';
 import 'package:Thinkpay/providers/finance_provider.dart';
 
@@ -24,6 +26,7 @@ class _FinanceDashboardPageState extends State<FinanceDashboardPage> {
   final _provider = FinanceProvider();
   final _categoryRepo = CategoryRepository();
   final _transactionRepo = TransactionRepository();
+  final _financeRepo = FinanceRepository();
   bool _isLoading = false;
 
   @override
@@ -38,14 +41,19 @@ class _FinanceDashboardPageState extends State<FinanceDashboardPage> {
       final results = await Future.wait([
         _categoryRepo.getCategories(),
         _transactionRepo.getTransactions(),
+        _financeRepo.getSummary(),
       ]);
       final categories = results[0] as List<Category>;
       final transactions = (results[1] as List<ApiTransaction>)
           .toLocalModels(categories);
+      final summary = results[2] as FinancialSummary?;
       _provider.setBudgetCategories(
         categories.map((c) => c.toBudgetCategory()).toList(),
       );
       _provider.setTransactions(transactions);
+      // Keep the previously fetched aggregate when this call fails: a zeroed
+      // summary would report 0 income, expense, transfer and balance.
+      if (summary != null) _provider.setSummary(summary);
     } catch (e) {
       debugPrint('Failed to load finance dashboard: $e');
     } finally {
@@ -85,25 +93,36 @@ class _FinanceDashboardPageState extends State<FinanceDashboardPage> {
       listenable: _provider,
       builder: (context, _) {
         final txns = _provider.transactions;
+        final summary = _provider.summary;
 
-        final incomeTxns = txns.where((t) => t.type == TransactionType.income);
-        final expenseTxns = txns.where(
-              (t) => t.type == TransactionType.expense,
-        );
-        final transferTxns = txns.where(
-              (t) => t.type == TransactionType.income || t.type == TransactionType.expense,
-        );
+        // Headline figures come from the server aggregate so they cover the
+        // whole ledger, not just the first page of rows held in memory.
+        final totalIncome = _provider.totalIncome;
+        final totalExpense = _provider.totalExpenses;
 
-        final totalIncome = incomeTxns.fold<double>(0, (s, t) => s + t.amount);
-        final totalExpense = expenseTxns.fold<double>(
-          0,
-              (s, t) => s + t.amount,
-        );
-        final totalTransfer = transferTxns.fold<double>(
-          0,
-              (s, t) => s + t.amount,
-        );
-        final netBalance = totalIncome - totalExpense - totalTransfer;
+        // Real transfer volume (in + out). Previously this summed every
+        // income/expense row and then subtracted it, which double-counted the
+        // ledger and made the net balance wrong.
+        final totalTransfer = summary != null
+            ? summary.totalTransferIn + summary.totalTransferOut
+            : txns
+                .where((t) =>
+                    t.type == TransactionType.transferIn ||
+                    t.type == TransactionType.transferOut)
+                .fold<double>(0, (s, t) => s + t.amount);
+
+        final netBalance = summary?.balance ?? (totalIncome - totalExpense);
+
+        // Per-category totals come from the server-maintained category actuals
+        // (exact for the whole period) rather than the loaded transaction page.
+        final budgetExpenseByCategory = <String, double>{
+          for (final b in _provider.budgets)
+            if (b.type == TransactionType.expense && b.actualAmount > 0)
+              b.name: b.actualAmount,
+        };
+        final expenseByCategory = budgetExpenseByCategory.isNotEmpty
+            ? budgetExpenseByCategory
+            : _provider.expenseByCategory;
 
         final recent = [...txns]..sort((a, b) => b.date.compareTo(a.date));
         final recentFive = recent.take(5).toList();
@@ -173,7 +192,7 @@ class _FinanceDashboardPageState extends State<FinanceDashboardPage> {
                   ),
                   const SizedBox(height: 20),
                   _TopCategoriesCard(
-                    expenseByCategory: _provider.expenseByCategory,
+                    expenseByCategory: expenseByCategory,
                     tc: tc,
                     onSeeAll: _goToFinancePage,
                   ),

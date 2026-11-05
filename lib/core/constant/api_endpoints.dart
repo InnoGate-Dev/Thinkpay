@@ -35,6 +35,10 @@ class ApiEndpoints {
   static String postComments(int postId) => '/posts/$postId/comments';
   static String commentById(int id) => '/comments/$id';
 
+  // Finance
+  /// All-time ledger totals + goal portfolio roll-up (single aggregate call).
+  static const String financeSummary = '/finance/summary';
+
   // Categories
   static const String categories = '/categories';
   static String categoryById(int id) => '/categories/$id';
