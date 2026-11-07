@@ -22,6 +22,7 @@ class FinanceService {
     final response = await _apiClient.get(ApiEndpoints.financeSummary);
     if (response is Map<String, dynamic>) {
       final data = response['data'];
+      print(data);
       if (data is Map<String, dynamic>) return FinancialSummary.fromJson(data);
     }
     return null;

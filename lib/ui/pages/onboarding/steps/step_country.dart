@@ -54,9 +54,9 @@ class _CountryStepState extends State<CountryStep> {
     final symbol = hasCurrency ? symbolForCode(code) : '🌐';
     final isComplete = draft.isCountryAndCurrencySelected;
 
-    final flag = country == null || country.emoji.isEmpty
-        ? '🌐'
-        : country.emoji;
+    final flag = country?.emoji.isNotEmpty == true
+        ? country!.emoji
+        : (draft.countryEmoji.isEmpty ? '🌐' : draft.countryEmoji);
 
     return OnboardingScaffold(
       stepIndex: 0,
@@ -84,7 +84,7 @@ class _CountryStepState extends State<CountryStep> {
             label: 'Country *',
             child: _SelectorRow(
               badge: Text(flag, style: const TextStyle(fontSize: 20)),
-              title: country?.name ?? 'Select your country',
+              title: country?.name ?? (draft.countryName.isNotEmpty ? draft.countryName : 'Select your country'),
               subtitle: country == null
                   ? 'Required · Any of 250 countries'
                   : '+${country.phoneCode} · ${country.currencyCode}',

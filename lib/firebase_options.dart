@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBbUleA6HfBU3jGAZ3K7yHsdnMKmlAE6NM',
-    appId: '1:499963627211:android:52177253b428b907b0fd4e',
+    appId: '1:499963627211:android:7b7b71bcafbd94e5b0fd4e',
     messagingSenderId: '499963627211',
     projectId: 'dayone-78b6c',
     storageBucket: 'dayone-78b6c.firebasestorage.app',
@@ -59,7 +59,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBP4qTL52uZ9eWcdvU2CdLFdylvgMAVjDM',
-    appId: '1:499963627211:ios:5b81ac13ea9661dbb0fd4e',
+    appId: '1:499963627211:ios:d18e9694d5b5e2bcb0fd4e',
     messagingSenderId: '499963627211',
     projectId: 'dayone-78b6c',
     storageBucket: 'dayone-78b6c.firebasestorage.app',

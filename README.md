@@ -1,6 +1,6 @@
-# thinkpay
+# DayOne
 
-AI powered personal finace app
+AI powered personal finance app
 
 ## Getting Started
 

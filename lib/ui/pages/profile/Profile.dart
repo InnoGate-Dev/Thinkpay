@@ -10,6 +10,8 @@ import 'package:Thinkpay/ui/pages/profile/EditProfile.dart';
 import 'package:Thinkpay/ui/pages/profile/profile_settings.dart';
 import 'package:Thinkpay/ui/pages/profile/profile_widgets.dart';
 
+import 'datepicker.dart';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Profile
 // ─────────────────────────────────────────────────────────────────────────────
@@ -206,6 +208,30 @@ class _ProfileState extends State<Profile> {
                         inactiveTrackColor: tc.surface3,
                       ),
                     ),
+                    // ProfileSettingsRow(
+                    //   tc: tc,
+                    //   leading: ProfileIconBadge(
+                    //     tc: tc,
+                    //     icon: Icons.calendar_month,
+                    //   ),
+                    //   title: 'Budget Cycle Start Date',
+                    //   subtitle: _salaryDay == null
+                    //       ? 'Change billing cycle date according to your pay day'
+                    //       : 'Salary day: ${_ordinal(_salaryDay!)} of every month',
+                    //   onTap: () async {
+                    //     final selected = await SalaryDayPicker.show(
+                    //       context: context,
+                    //       initialDay: _salaryDay,
+                    //       title: 'Salary Date',
+                    //       subtitle: 'Pick the day you receive your salary each month',
+                    //     );
+                    //     if (selected != null && mounted) {
+                    //       setState(() => _salaryDay = selected);
+                    //       // TODO: save to prefs / API
+                    //       // await Prefs.setInt('salaryDay', selected);
+                    //     }
+                    //   },
+                    // ),
                   ],
                 ),
 

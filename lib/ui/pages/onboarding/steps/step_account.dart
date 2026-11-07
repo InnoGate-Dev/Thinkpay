@@ -1,7 +1,10 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import 'package:Thinkpay/core/constant/app_colors.dart';
 import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
+import 'package:Thinkpay/core/repository/userRepo.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_scaffold.dart';
 import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_widgets.dart';
 
@@ -39,6 +42,9 @@ class _AccountStepState extends State<AccountStep> {
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
   String? _error;
+  bool _submitting = false;
+  bool _registered = false;
+  bool _onboarded = false;
 
   @override
   void dispose() {
@@ -81,8 +87,7 @@ class _AccountStepState extends State<AccountStep> {
     widget.onJumpTo(target);
   }
 
-  /// UI preview: skip validation and the API call, land on Home.
-  void _createAccount() {
+  Future<void> _createAccount() async {
     if (_nameCtrl.text.trim().isEmpty) {
       setState(() => _error = 'Please enter your name.');
       return;
@@ -91,7 +96,30 @@ class _AccountStepState extends State<AccountStep> {
       setState(() => _error = 'Passwords do not match.');
       return;
     }
-    Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+    if (_birthday == null) { setState(() => _error = 'Please select your birthday.'); return; }
+    setState(() { _error = null; _submitting = true; });
+    try {
+      final repo = UserRepository();
+      if (!_registered) {
+        await repo.register(name: _nameCtrl.text.trim(), email: _emailCtrl.text.trim(), password: _passwordCtrl.text, birthday: _birthday!);
+        _registered = true;
+      }
+      final prefs = await SharedPreferences.getInstance();
+      final cached = prefs.getString('onboarding_draft_v1');
+      final submittedDraft = OnboardingDraft();
+      if (cached != null) submittedDraft.restore(Map<String, dynamic>.from(jsonDecode(cached) as Map));
+      if (!_onboarded) {
+        await repo.submitOnboarding(draft: submittedDraft, name: _nameCtrl.text.trim(), birthday: _birthday!);
+        _onboarded = true;
+      }
+      if (submittedDraft.countryName.isNotEmpty || submittedDraft.currencyCode.isNotEmpty) {
+        await repo.updateProfileConfig(country: submittedDraft.countryName, currency: submittedDraft.currencyCode);
+      }
+      await prefs.remove('onboarding_draft_v1');
+      if (mounted) Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+    } catch (e) {
+      if (mounted) setState(() => _error = e.toString().replaceFirst('Bad state: ', ''));
+    } finally { if (mounted) setState(() => _submitting = false); }
   }
 
   @override
@@ -227,7 +255,7 @@ class _AccountStepState extends State<AccountStep> {
           ),
         ],
       ),
-      footer: PrimaryCta(label: 'Create account', onTap: _createAccount),
+      footer: PrimaryCta(label: _submitting ? 'Creating account…' : 'Create account', onTap: _submitting ? null : _createAccount),
     );
   }
 }
@@ -262,7 +290,7 @@ class _SummaryStrip extends StatelessWidget {
         ? (draft.currencyCode.isEmpty
             ? 'Country & currency not set'
             : 'Country not set · ${draft.currencyCode}')
-        : '${draft.country!.emoji} ${draft.country!.name} · '
+        : '${draft.country?.emoji ?? draft.countryEmoji} ${draft.country?.name ?? draft.countryName} · '
               '${draft.currencyCode}';
 
     return Container(

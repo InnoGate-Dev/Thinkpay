@@ -135,7 +135,7 @@ class _WelcomeStep extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'The society of 1%',
+                    'DayOne',
                     style: AppTypography.bodyMd.copyWith(color: tc.text70),
                   ),
                 ],
@@ -198,7 +198,7 @@ class _SuccessScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                'Welcome to the Society of 1%. Let\'s build your financial future together.',
+                'Welcome to DayOne. Let\'s build your financial future together.',
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(color: tc.text70),
               ),

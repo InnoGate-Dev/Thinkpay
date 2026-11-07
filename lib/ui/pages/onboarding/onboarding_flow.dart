@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:Thinkpay/core/constant/app_colors.dart';
 import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
@@ -12,10 +14,9 @@ import 'package:Thinkpay/ui/pages/onboarding/steps/step_money_list.dart';
 /// Onboarding flow: country → income → expenses → cards → loans → goals →
 /// account.
 ///
-/// UI review build. Every step writes into one shared [OnboardingDraft] held
-/// here; nothing is persisted and no service is called. The pages live in an
-/// [IndexedStack] so moving backwards and forwards never loses a typed value,
-/// and the system back button walks the steps instead of leaving the flow.
+/// Each step writes into one shared [OnboardingDraft] held here and cached
+/// locally as the user moves through the flow. The pages live in an
+/// [IndexedStack], and the system back button walks the steps in order.
 class OnboardingFlow extends StatefulWidget {
   const OnboardingFlow({super.key});
 
@@ -31,15 +32,33 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   final OnboardingDraft _draft = OnboardingDraft();
   int _index = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    _restoreDraft();
+  }
+
+  Future<void> _restoreDraft() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString('onboarding_draft_v1');
+    if (saved == null) return;
+    try { _draft.restore(Map<String, dynamic>.from(jsonDecode(saved) as Map)); if (mounted) setState(() {}); } catch (_) { await prefs.remove('onboarding_draft_v1'); }
+  }
+
+  Future<void> _saveDraft() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('onboarding_draft_v1', jsonEncode(_draft.toJson()));
+  }
+
   void _goTo(int index) {
     if (index < 0 || index > _lastStep || index == _index) return;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _index = index);
   }
 
-  void _back() => _goTo(_index - 1);
+  Future<void> _back() async { await _saveDraft(); _goTo(_index - 1); }
 
-  void _next() => _goTo(_index + 1);
+  Future<void> _next() async { await _saveDraft(); _goTo(_index + 1); }
 
   @override
   Widget build(BuildContext context) {

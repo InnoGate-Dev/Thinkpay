@@ -130,7 +130,7 @@ class ChathistoryDrawer extends StatelessWidget {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Thinkpay AI',
+            Text('DayOne AI',
                 style: TextStyle(color: tc.text100, fontSize: 16, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
             Text(store.name,

@@ -46,7 +46,7 @@ class ThinkPay extends StatelessWidget {
       listenable: ThemeNotifier(),
       builder: (context, _) {
         return MaterialApp(
-          title: 'Society of 1%',
+          title: 'DayOne',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),

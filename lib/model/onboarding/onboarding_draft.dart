@@ -4,13 +4,13 @@ import '../goal_model.dart';
 
 /// UI-only draft captured while the user moves through onboarding.
 ///
-/// Nothing here is persisted or sent to the backend — the objects are plain
-/// mutable holders so the review build can move backwards and forwards between
-/// steps without losing what was typed. A future `OnboardingSyncService`
-/// receives this object as-is (see docs/onboarding-ux-spec.md, section 11).
+/// The mutable holders are serialized to local preferences while onboarding
+/// is in progress, then mapped to the onboarding API after registration.
 class OnboardingDraft {
   /// Picked from the `currency_country_picker` catalogue.
   ccp.Country? country;
+  String countryName = '';
+  String countryEmoji = '';
 
   /// ISO 4217 code used for every amount entered during onboarding.
   /// Empty until selected or set via country selection.
@@ -18,7 +18,7 @@ class OnboardingDraft {
 
   /// True when both country and currency have been selected.
   bool get isCountryAndCurrencySelected =>
-      country != null && currencyCode.trim().isNotEmpty;
+      (country != null || countryName.isNotEmpty) && currencyCode.trim().isNotEmpty;
 
   final List<MoneyItem> incomes = <MoneyItem>[];
   final List<MoneyItem> expenses = <MoneyItem>[];
@@ -44,7 +44,7 @@ class OnboardingDraft {
       loans.fold(0.0, (sum, l) => sum + l.remaining);
 
   bool get hasAnything =>
-      country != null ||
+      country != null || countryName.isNotEmpty ||
       incomes.isNotEmpty ||
       expenses.isNotEmpty ||
       cards.isNotEmpty ||
@@ -54,8 +54,33 @@ class OnboardingDraft {
   /// Applies a picked country and adopts its currency as the default.
   void applyCountry(ccp.Country picked) {
     country = picked;
+    countryName = picked.name;
+    countryEmoji = picked.emoji;
     final code = picked.currencyCode.toUpperCase();
     if (code.isNotEmpty) currencyCode = code;
+  }
+
+  Map<String, dynamic> toJson() => {
+    'country_name': countryName,
+    'country_emoji': countryEmoji,
+    'currency_code': currencyCode,
+    'incomes': incomes.map((e) => {'label': e.label, 'amount': e.amount}).toList(),
+    'expenses': expenses.map((e) => {'label': e.label, 'amount': e.amount}).toList(),
+    'cards': cards.map((e) => {'name': e.name, 'credit_limit': e.creditLimit, 'apr': e.apr, 'statement_day': e.statementDay, 'grace_days': e.graceDays}).toList(),
+    'loans': loans.map((e) => {'purpose': e.purpose, 'principal': e.principal, 'already_paid': e.alreadyPaid, 'payments_made': e.paymentsMade, 'rate_pct': e.ratePct, 'duration_months': e.durationMonths, 'monthly_payment': e.monthlyPayment, 'start_date': e.startDate.toIso8601String()}).toList(),
+    'goals': goals.map((e) => {'name': e.name, 'target': e.target, 'saved': e.saved, 'monthly_plan': e.monthlyPlan, 'type': e.type.apiValue}).toList(),
+  };
+
+  void restore(Map<String, dynamic> json) {
+    countryName = json['country_name']?.toString() ?? '';
+    countryEmoji = json['country_emoji']?.toString() ?? '';
+    currencyCode = json['currency_code']?.toString() ?? '';
+    List<Map<String, dynamic>> rows(String key) => (json[key] as List? ?? []).whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+    incomes..clear()..addAll(rows('incomes').map((e) => MoneyItem(label: e['label']?.toString() ?? '', amount: (e['amount'] as num?)?.toDouble() ?? 0)));
+    expenses..clear()..addAll(rows('expenses').map((e) => MoneyItem(label: e['label']?.toString() ?? '', amount: (e['amount'] as num?)?.toDouble() ?? 0)));
+    cards..clear()..addAll(rows('cards').map((e) => CardDraft(name: e['name']?.toString() ?? '', creditLimit: (e['credit_limit'] as num?)?.toDouble() ?? 0, apr: (e['apr'] as num?)?.toDouble() ?? 0, statementDay: (e['statement_day'] as num?)?.toInt() ?? 1, graceDays: (e['grace_days'] as num?)?.toInt() ?? 21)));
+    loans..clear()..addAll(rows('loans').map((e) => LoanDraft(purpose: e['purpose']?.toString() ?? '', principal: (e['principal'] as num?)?.toDouble() ?? 0, alreadyPaid: (e['already_paid'] as num?)?.toDouble() ?? 0, paymentsMade: (e['payments_made'] as num?)?.toInt() ?? 0, ratePct: (e['rate_pct'] as num?)?.toDouble() ?? 0, durationMonths: (e['duration_months'] as num?)?.toInt() ?? 24, monthlyPayment: (e['monthly_payment'] as num?)?.toDouble() ?? 0, startDate: DateTime.tryParse(e['start_date']?.toString() ?? ''))));
+    goals..clear()..addAll(rows('goals').map((e) => GoalDraft(name: e['name']?.toString() ?? '', target: (e['target'] as num?)?.toDouble() ?? 0, saved: (e['saved'] as num?)?.toDouble() ?? 0, monthlyPlan: (e['monthly_plan'] as num?)?.toDouble() ?? 0, type: GoalType.fromApi(e['type']?.toString() ?? 'S'))));
   }
 }
 

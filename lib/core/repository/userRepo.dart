@@ -8,7 +8,9 @@ import '../../services/leaderService.dart';
 import '../../core/errors/exceptions.dart';
 import '../../core/storage/token_storage.dart';
 import '../../core/constant/app_config.dart';
+import '../../core/constant/api_endpoints.dart';
 import '../../core/network/api_client.dart';
+import '../../model/onboarding/onboarding_draft.dart';
 
 /// Repository that orchestrates auth, user profile, and leader operations.
 ///
@@ -48,6 +50,22 @@ class UserRepository {
       socialMediaChannelName: socialMediaChannelName,
     );
     return _parseAndPersistAuth(raw);
+  }
+
+  Future<void> submitOnboarding({required OnboardingDraft draft, required String name, required DateTime birthday}) async {
+    final categories = <Map<String, dynamic>>[
+      ...draft.incomes.map((e) => {'name': e.label, 'type': 'INCOME', 'actual_amount': e.amount.toStringAsFixed(2), 'expected_amount': e.amount.toStringAsFixed(2)}),
+      ...draft.expenses.map((e) => {'name': e.label, 'type': 'EXPENSE', 'actual_amount': e.amount.toStringAsFixed(2), 'expected_amount': e.amount.toStringAsFixed(2)}),
+    ];
+    final payload = {
+      'profile': {'name': name, 'birthday': birthday.toUtc().toIso8601String()},
+      'categories': categories,
+      'credit_cards': draft.cards.where((e) => e.isUsable).map((e) => {'name': e.name, 'credit_limit': e.creditLimit.toStringAsFixed(2), 'apr': e.apr.toStringAsFixed(2), 'statement_day': e.statementDay, 'grace_days': e.graceDays}).toList(),
+      'goals': draft.goals.where((e) => e.target > 0).map((e) => {'name': e.name, 'type': e.type.apiValue, 'target_amount': e.target.toStringAsFixed(2), 'actual_amount': e.saved.toStringAsFixed(2), 'expected_monthly_spend': e.monthlyPlan.toStringAsFixed(2), 'is_complete': e.progress >= 1}).toList(),
+      'loans': draft.loans.where((e) => e.principal > 0).map((e) => {'purpose': e.purpose, 'amount': e.principal.toStringAsFixed(2), 'interest_rate': e.ratePct.toStringAsFixed(2), 'loan_duration': e.durationMonths, 'loan_month_payment': e.monthlyPayment.toStringAsFixed(2), 'start_date': e.startDate.toUtc().toIso8601String(), 'status': e.isSettled ? 'completed' : 'ongoing'}).toList(),
+    };
+    final client = ApiClient(baseUrl: AppConfig.baseUrl);
+    await client.post(ApiEndpoints.onboarding, data: payload);
   }
 
   /// Signs in an existing user and persists the returned JWT token.

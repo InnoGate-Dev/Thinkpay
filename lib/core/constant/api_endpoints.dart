@@ -7,6 +7,7 @@ class ApiEndpoints {
   static const String login = '/auth/login';
   static const String googleAuth = '/auth/google';
   static const String logout = '/auth/logout';
+  static const String onboarding = '/onboarding';
 
   // // Users
   static const String upgradeToLeader = '/users/upgrade-to-leader';
@@ -78,6 +79,8 @@ class ApiEndpoints {
   /// Single goal-transaction resource. Note the path id is the *transaction*
   /// id, not the goal id — the route is `PUT|DELETE /goaltransactions/{id}`.
   static String goalTrasectionById(int id) => '/goaltransactions/$id';
+
+  static String profileconfig = "/users/me/profile-config";
 
   // Notifications
   static const String notifications = '/notifications';
