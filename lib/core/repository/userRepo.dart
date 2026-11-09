@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import '../../model/auth_responceModel.dart';
 import '../../model/account_deletion_schedule.dart';
 import '../../model/userModel.dart';
@@ -32,7 +33,8 @@ class UserRepository {
 
   // ── Auth ──────────────────────────────────────────────────────────────────
 
-  /// Registers a new user and persists the returned JWT token.
+  /// Registers a new user and returns the short-lived onboarding token without
+  /// saving it as the user's signed-in session.
   Future<AuthResponse> register({
     required String name,
     required String email,
@@ -49,23 +51,31 @@ class UserRepository {
       isLeader: isLeader,
       socialMediaChannelName: socialMediaChannelName,
     );
-    return _parseAndPersistAuth(raw);
+    return AuthResponse.fromJson(raw);
   }
 
-  Future<void> submitOnboarding({required OnboardingDraft draft, required String name, required DateTime birthday}) async {
+  Future<void> submitOnboarding({required OnboardingDraft draft, required String name, required DateTime birthday, required String temporaryToken}) async {
     final categories = <Map<String, dynamic>>[
-      ...draft.incomes.map((e) => {'name': e.label, 'type': 'INCOME', 'actual_amount': e.amount.toStringAsFixed(2), 'expected_amount': e.amount.toStringAsFixed(2)}),
-      ...draft.expenses.map((e) => {'name': e.label, 'type': 'EXPENSE', 'actual_amount': e.amount.toStringAsFixed(2), 'expected_amount': e.amount.toStringAsFixed(2)}),
+      ...draft.incomes.map((e) => {'name': e.label, 'type': 'INCOME', 'actual_amount': '0.00', 'expected_amount': e.amount.toStringAsFixed(2)}),
+      ...draft.expenses.map((e) => {'name': e.label, 'type': 'EXPENSE', 'actual_amount': '0.00', 'expected_amount': e.amount.toStringAsFixed(2)}),
     ];
     final payload = {
       'profile': {'name': name, 'birthday': birthday.toUtc().toIso8601String()},
+      'profile_config': {
+        if (draft.countryName.trim().isNotEmpty)
+          'country': draft.countryName.trim(),
+        if (draft.currencyCode.trim().isNotEmpty)
+          'currency': draft.currencyCode.trim().toUpperCase(),
+        if (draft.fcmToken?.trim().isNotEmpty == true)
+          'fcm_token': draft.fcmToken!.trim(),
+      },
       'categories': categories,
-      'credit_cards': draft.cards.where((e) => e.isUsable).map((e) => {'name': e.name, 'credit_limit': e.creditLimit.toStringAsFixed(2), 'apr': e.apr.toStringAsFixed(2), 'statement_day': e.statementDay, 'grace_days': e.graceDays}).toList(),
+      'credit_cards': draft.cards.where((e) => e.isUsable).map((e) => {'name': e.name, 'credit_limit': e.creditLimit.toStringAsFixed(2), 'apr': e.apr.toStringAsFixed(2), 'statement_day': e.statementDay, 'grace_days': e.graceDays, 'minimum_payment_percentage': e.minimumPaymentPercentage.toStringAsFixed(2)}).toList(),
       'goals': draft.goals.where((e) => e.target > 0).map((e) => {'name': e.name, 'type': e.type.apiValue, 'target_amount': e.target.toStringAsFixed(2), 'actual_amount': e.saved.toStringAsFixed(2), 'expected_monthly_spend': e.monthlyPlan.toStringAsFixed(2), 'is_complete': e.progress >= 1}).toList(),
       'loans': draft.loans.where((e) => e.principal > 0).map((e) => {'purpose': e.purpose, 'amount': e.principal.toStringAsFixed(2), 'interest_rate': e.ratePct.toStringAsFixed(2), 'loan_duration': e.durationMonths, 'loan_month_payment': e.monthlyPayment.toStringAsFixed(2), 'start_date': e.startDate.toUtc().toIso8601String(), 'status': e.isSettled ? 'completed' : 'ongoing'}).toList(),
     };
     final client = ApiClient(baseUrl: AppConfig.baseUrl);
-    await client.post(ApiEndpoints.onboarding, data: payload);
+    await client.post(ApiEndpoints.onboarding, data: payload, options: Options(headers: {'Authorization': 'Bearer $temporaryToken'}));
   }
 
   /// Signs in an existing user and persists the returned JWT token.

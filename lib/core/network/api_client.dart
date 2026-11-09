@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 import '../errors/exceptions.dart';
+import '../constant/app_config.dart';
 import '../storage/token_storage.dart';
 
 class ApiClient {
@@ -8,7 +9,7 @@ class ApiClient {
   final Logger _logger = Logger();
   final TokenStorage _tokenStorage = TokenStorage();
 
-  ApiClient({String baseUrl = ''}) {
+  ApiClient({String baseUrl = AppConfig.baseUrl}) {
     _dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,
@@ -26,9 +27,11 @@ class ApiClient {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
+          final safeHeaders = Map<String, dynamic>.from(options.headers)
+            ..remove('Authorization');
           _logger.i(
             'REQUEST[${options.method}] => PATH: ${options.uri}\n'
-                'HEADERS: ${options.headers}\n'
+                'HEADERS: $safeHeaders\n'
                 'BODY: ${options.data}',
           );
           handler.next(options);
@@ -56,7 +59,7 @@ class ApiClient {
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           final token = await _tokenStorage.getToken();
-          if (token != null) {
+          if (token != null && !options.headers.containsKey('Authorization')) {
             options.headers['Authorization'] = 'Bearer $token';
           }
           handler.next(options);

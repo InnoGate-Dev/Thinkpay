@@ -29,10 +29,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  try {
+    await NotificationService().initNotifications();
+  } catch (e) {
+    print("Notification initialization error: $e");
+  }
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   runApp(const ThinkPay());
 }
