@@ -56,13 +56,14 @@ class DefaultFirebaseOptions {
     projectId: 'dayone-78b6c',
     storageBucket: 'dayone-78b6c.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBP4qTL52uZ9eWcdvU2CdLFdylvgMAVjDM',
     appId: '1:499963627211:ios:d18e9694d5b5e2bcb0fd4e',
     messagingSenderId: '499963627211',
     projectId: 'dayone-78b6c',
     storageBucket: 'dayone-78b6c.firebasestorage.app',
+    androidClientId: '499963627211-28gj313me34jfa5mgg50qfq4mduhc1e7.apps.googleusercontent.com',
+    iosClientId: '499963627211-b1q2dnd2fhqjvbdvhce18tmk98stojg6.apps.googleusercontent.com',
     iosBundleId: 'com.example.thinkpay',
   );
 }
