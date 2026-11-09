@@ -66,6 +66,7 @@ class _AddCreditCardFormState extends State<AddCreditCardForm> {
   late final TextEditingController _limitCtrl;
   late final TextEditingController _aprCtrl;
   late final TextEditingController _graceCtrl;
+  late final TextEditingController _minimumPaymentCtrl;
   int? _statementDay;
 
   bool _submitting = false;
@@ -83,6 +84,9 @@ class _AddCreditCardFormState extends State<AddCreditCardForm> {
         text: i == null ? '' : _trimZeros(i.creditLimit));
     _aprCtrl = TextEditingController(text: i == null ? '' : _trimZeros(i.apr));
     _graceCtrl = TextEditingController(text: '${i?.graceDays ?? 21}');
+    _minimumPaymentCtrl = TextEditingController(
+      text: _trimZeros(i?.minimumPaymentPercentage ?? 0),
+    );
     _statementDay = i?.statementDay;
 
     // Rebuild the live preview as the user types.
@@ -96,6 +100,7 @@ class _AddCreditCardFormState extends State<AddCreditCardForm> {
     _limitCtrl.dispose();
     _aprCtrl.dispose();
     _graceCtrl.dispose();
+    _minimumPaymentCtrl.dispose();
     super.dispose();
   }
 
@@ -139,6 +144,16 @@ class _AddCreditCardFormState extends State<AddCreditCardForm> {
     return null;
   }
 
+  String? _validateMinimumPayment(String? v) {
+    final r = _required(v, 'the minimum payment percentage');
+    if (r != null) return r;
+    final n = double.tryParse(v!);
+    if (n == null || n < 0 || n > 100) {
+      return 'Enter a percentage from 0 to 100';
+    }
+    return null;
+  }
+
   // ── Submit ──
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
@@ -151,6 +166,7 @@ class _AddCreditCardFormState extends State<AddCreditCardForm> {
       apr: double.parse(_aprCtrl.text),
       statementDay: _statementDay!,
       graceDays: int.parse(_graceCtrl.text),
+      minimumPaymentPercentage: double.parse(_minimumPaymentCtrl.text),
     );
 
     setState(() {
@@ -243,6 +259,22 @@ class _AddCreditCardFormState extends State<AddCreditCardForm> {
               suffixText: '% p.a.',
             ),
             validator: _validateApr,
+          ),
+          const SizedBox(height: AppSpacing.md),
+
+          // Minimum payment
+          TextFormField(
+            controller: _minimumPaymentCtrl,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [_decimalFormatter],
+            textInputAction: TextInputAction.next,
+            decoration: const InputDecoration(
+              labelText: 'Minimum payment percentage',
+              hintText: '3',
+              suffixText: '% of balance',
+              helperText: 'Minimum amount due each month (0–100%).',
+            ),
+            validator: _validateMinimumPayment,
           ),
           const SizedBox(height: AppSpacing.md),
 

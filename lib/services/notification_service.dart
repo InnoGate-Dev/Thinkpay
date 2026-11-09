@@ -1,17 +1,168 @@
 import '../core/constant/api_endpoints.dart';
 import '../core/constant/app_config.dart';
 import '../core/network/api_client.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  print("Handling a background message: ${message.messageId}");
+
+  RemoteNotification? notification = message.notification;
+  if (notification != null) {
+    final FlutterLocalNotificationsPlugin localNotifications = FlutterLocalNotificationsPlugin();
+    const AndroidInitializationSettings androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const DarwinInitializationSettings iosInit = DarwinInitializationSettings();
+    const InitializationSettings initSettings = InitializationSettings(android: androidInit, iOS: iosInit);
+
+    await localNotifications.initialize(settings: initSettings);
+
+    await localNotifications.show(
+      id: notification.hashCode,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'high_importance_channel',
+          'High Importance Notifications',
+          importance: Importance.max,
+          priority: Priority.high,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+    );
+
+    // Store in database / backend
+    try {
+      final apiClient = ApiClient(baseUrl: AppConfig.baseUrl);
+      await apiClient.post(
+        ApiEndpoints.notifications,
+        data: {
+          'title': notification.title ?? 'New Notification',
+          'message': notification.body ?? '',
+          'type': message.data['type'] ?? 'alert',
+        },
+      );
+    } catch (e) {
+      print("Error storing background notification to database: $e");
+    }
+  }
+}
 
 class NotificationService {
+  static const String _channelId = 'high_importance_channel';
+  static const String _channelName = 'High Importance Notifications';
+
+  final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  final FlutterLocalNotificationsPlugin _localNotifications = FlutterLocalNotificationsPlugin();
   final ApiClient _apiClient;
 
   NotificationService([ApiClient? apiClient])
       : _apiClient = apiClient ?? ApiClient(baseUrl: AppConfig.baseUrl);
 
+  /// Returns the current device token for inclusion in onboarding. A missing
+  /// token is allowed (for example, when notification permission is denied).
+  Future<String?> getFcmToken() async {
+    try {
+      final settings = await _messaging.getNotificationSettings();
+      if (!_notificationsAllowed(settings.authorizationStatus)) return null;
+      return await _messaging.getToken();
+    } catch (e) {
+      print("Error retrieving FCM token: $e");
+      return null;
+    }
+  }
+
+  Future<void> initNotifications() async {
+    // This prompts on iOS and Android 13+. Android versions before 13 report
+    // authorization based on the app's current notification setting.
+    final settings = await _messaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+      provisional: false,
+    );
+
+    final allowed = _notificationsAllowed(settings.authorizationStatus);
+    if (!allowed) {
+      print('Notification permission status: ${settings.authorizationStatus}');
+    } else {
+      print('Notification permission status: ${settings.authorizationStatus}');
+      final token = await getFcmToken();
+      if (token != null) print('FCM Token: $token');
+    }
+
+    // Initialize handlers even if permission is denied. This keeps the app
+    // ready if the user enables notifications later in the system settings.
+    const AndroidInitializationSettings androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const DarwinInitializationSettings iosInit = DarwinInitializationSettings();
+    const InitializationSettings initSettings = InitializationSettings(android: androidInit, iOS: iosInit);
+
+    await _localNotifications.initialize(
+      settings: initSettings,
+      onDidReceiveNotificationResponse: (NotificationResponse response) {
+        print("Local notification tapped: ${response.payload}");
+      },
+    );
+
+    final androidNotifications = _localNotifications
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    await androidNotifications?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _channelId,
+        _channelName,
+        description: 'Important account and finance alerts',
+        importance: Importance.max,
+      ),
+    );
+
+    // Foreground notifications are displayed by the local plugin below.
+    await _messaging.setForegroundNotificationPresentationOptions(
+      alert: false,
+      badge: false,
+      sound: false,
+    );
+
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
+      final notification = message.notification;
+      if (notification != null) {
+        await _localNotifications.show(
+          id: notification.hashCode,
+          title: notification.title,
+          body: notification.body,
+          notificationDetails: const NotificationDetails(
+            android: AndroidNotificationDetails(
+              _channelId,
+              _channelName,
+              importance: Importance.max,
+              priority: Priority.high,
+            ),
+            iOS: DarwinNotificationDetails(),
+          ),
+        );
+
+        try {
+          await createNotification(
+            title: notification.title ?? 'New Notification',
+            message: notification.body ?? '',
+            type: message.data['type'] ?? 'alert',
+          );
+        } catch (e) {
+          print("Error storing foreground notification to database: $e");
+        }
+      }
+    });
+  }
+
+  bool _notificationsAllowed(AuthorizationStatus status) =>
+      status == AuthorizationStatus.authorized ||
+      status == AuthorizationStatus.provisional;
+
   /// Retrieves one page of notifications for the authenticated user.
-  ///
-  /// The endpoint is paginated (default 20, max 100), so the notification page
-  /// asks for the widest page instead of an unbounded list.
   Future<List<dynamic>> fetchNotifications({
     int page = 1,
     int limit = 100,
@@ -53,7 +204,7 @@ class NotificationService {
     return response as Map<String, dynamic>;
   }
 
-  /// Creates a new notification for the authenticated user.
+  /// Creates a new notification for the authenticated user (stores on database).
   Future<Map<String, dynamic>> createNotification({
     required String title,
     required String message,

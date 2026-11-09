@@ -32,6 +32,7 @@ class _CardEditorSheetState extends State<_CardEditorSheet> {
   late final TextEditingController _limitCtrl;
   late final TextEditingController _aprCtrl;
   late final TextEditingController _graceCtrl;
+  late final TextEditingController _minimumPaymentCtrl;
 
   int? _statementDay;
   String? _error;
@@ -46,6 +47,11 @@ class _CardEditorSheetState extends State<_CardEditorSheet> {
     );
     _aprCtrl = TextEditingController(text: i == null ? '' : plainAmount(i.apr));
     _graceCtrl = TextEditingController(text: '${i?.graceDays ?? 21}');
+    _minimumPaymentCtrl = TextEditingController(
+      text: i == null
+          ? '0'
+          : plainAmount(i.minimumPaymentPercentage),
+    );
     _statementDay = i?.statementDay;
   }
 
@@ -55,6 +61,7 @@ class _CardEditorSheetState extends State<_CardEditorSheet> {
     _limitCtrl.dispose();
     _aprCtrl.dispose();
     _graceCtrl.dispose();
+    _minimumPaymentCtrl.dispose();
     super.dispose();
   }
 
@@ -70,6 +77,13 @@ class _CardEditorSheetState extends State<_CardEditorSheet> {
       setState(() => _error = 'Enter the card limit.');
       return;
     }
+    final minimumPaymentPercentage = parseMoney(_minimumPaymentCtrl.text);
+    if (minimumPaymentPercentage == null ||
+        minimumPaymentPercentage < 0 ||
+        minimumPaymentPercentage > 100) {
+      setState(() => _error = 'Enter a minimum payment percentage between 0 and 100.');
+      return;
+    }
 
     Navigator.pop(
       context,
@@ -79,6 +93,7 @@ class _CardEditorSheetState extends State<_CardEditorSheet> {
         apr: parseMoney(_aprCtrl.text) ?? 0,
         statementDay: _statementDay ?? 1,
         graceDays: int.tryParse(_graceCtrl.text.trim()) ?? 21,
+        minimumPaymentPercentage: minimumPaymentPercentage,
       ),
     );
   }
@@ -114,6 +129,15 @@ class _CardEditorSheetState extends State<_CardEditorSheet> {
             label: 'Interest rate per year',
             hint: '28',
             suffixText: '% p.a.',
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          ),
+          const SizedBox(height: AppSpacing.marginMobile),
+          SheetTextField(
+            controller: _minimumPaymentCtrl,
+            label: 'Minimum payment percentage',
+            hint: '3',
+            suffixText: '% of balance',
+            helperText: 'The minimum amount due each month (0–100%).',
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
           const SizedBox(height: AppSpacing.md),

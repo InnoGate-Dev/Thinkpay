@@ -17,6 +17,7 @@ class CreditCardModel {
     required this.apr,
     required this.statementDay,
     required this.graceDays,
+    this.minimumPaymentPercentage = 0,
     this.outstanding = 0,
     this.createdAt,
     this.updatedAt,
@@ -35,6 +36,9 @@ class CreditCardModel {
   /// Days from statement close to payment due date.
   final int graceDays;
 
+  /// Minimum monthly payment as a percentage of the outstanding balance.
+  final double minimumPaymentPercentage;
+
   /// Used credit (money spent with the card that has not been paid back).
   /// The backend derives it from the ledger, so it is read-only here.
   final double outstanding;
@@ -50,6 +54,7 @@ class CreditCardModel {
       apr: _parseDouble(json['apr']),
       statementDay: _parseInt(json['statement_day']) ?? 1,
       graceDays: _parseInt(json['grace_days']) ?? 21,
+      minimumPaymentPercentage: _parseDouble(json['minimum_payment_percentage']),
       outstanding: _parseDouble(json['outstanding']),
       createdAt: _parseDate(json['created_at']),
       updatedAt: _parseDate(json['updated_at']),
@@ -64,6 +69,7 @@ class CreditCardModel {
         'apr': apr.toStringAsFixed(2),
         'statement_day': statementDay,
         'grace_days': graceDays,
+        'minimum_payment_percentage': minimumPaymentPercentage.toStringAsFixed(2),
       };
 
   /// `PUT /credit-cards/{id}` takes the exact same body as create.
@@ -76,6 +82,7 @@ class CreditCardModel {
     double? apr,
     int? statementDay,
     int? graceDays,
+    double? minimumPaymentPercentage,
     double? outstanding,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -87,6 +94,7 @@ class CreditCardModel {
       apr: apr ?? this.apr,
       statementDay: statementDay ?? this.statementDay,
       graceDays: graceDays ?? this.graceDays,
+      minimumPaymentPercentage: minimumPaymentPercentage ?? this.minimumPaymentPercentage,
       outstanding: outstanding ?? this.outstanding,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:Thinkpay/core/constant/app_colors.dart';
 import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
 import 'package:Thinkpay/core/repository/userRepo.dart';
+import 'package:Thinkpay/services/notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_scaffold.dart';
 import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_widgets.dart';
@@ -45,6 +46,7 @@ class _AccountStepState extends State<AccountStep> {
   bool _submitting = false;
   bool _registered = false;
   bool _onboarded = false;
+  String? _temporaryToken;
 
   @override
   void dispose() {
@@ -101,7 +103,9 @@ class _AccountStepState extends State<AccountStep> {
     try {
       final repo = UserRepository();
       if (!_registered) {
-        await repo.register(name: _nameCtrl.text.trim(), email: _emailCtrl.text.trim(), password: _passwordCtrl.text, birthday: _birthday!);
+        final registration = await repo.register(name: _nameCtrl.text.trim(), email: _emailCtrl.text.trim(), password: _passwordCtrl.text, birthday: _birthday!);
+        if (registration.token.isEmpty) throw Exception('Registration did not return an onboarding token.');
+        _temporaryToken = registration.token;
         _registered = true;
       }
       final prefs = await SharedPreferences.getInstance();
@@ -109,14 +113,15 @@ class _AccountStepState extends State<AccountStep> {
       final submittedDraft = OnboardingDraft();
       if (cached != null) submittedDraft.restore(Map<String, dynamic>.from(jsonDecode(cached) as Map));
       if (!_onboarded) {
-        await repo.submitOnboarding(draft: submittedDraft, name: _nameCtrl.text.trim(), birthday: _birthday!);
+        final temporaryToken = _temporaryToken;
+        if (temporaryToken == null) throw Exception('Your onboarding session expired. Please create your account again.');
+        submittedDraft.fcmToken = await NotificationService().getFcmToken();
+        await repo.submitOnboarding(draft: submittedDraft, name: _nameCtrl.text.trim(), birthday: _birthday!, temporaryToken: temporaryToken);
         _onboarded = true;
       }
-      if (submittedDraft.countryName.isNotEmpty || submittedDraft.currencyCode.isNotEmpty) {
-        await repo.updateProfileConfig(country: submittedDraft.countryName, currency: submittedDraft.currencyCode);
-      }
+      _temporaryToken = null;
       await prefs.remove('onboarding_draft_v1');
-      if (mounted) Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+      if (mounted) Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
     } catch (e) {
       if (mounted) setState(() => _error = e.toString().replaceFirst('Bad state: ', ''));
     } finally { if (mounted) setState(() => _submitting = false); }

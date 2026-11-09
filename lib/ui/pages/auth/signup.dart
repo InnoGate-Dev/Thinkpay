@@ -49,7 +49,7 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                 ? _socialMediaController.text.trim()
                 : null,
       );
-      debugPrint('SIGNUP: token="${response.token}" user=${response.user?.name}');
+      debugPrint('SIGNUP: registration completed for ${_nameController.text.trim()}');
       if(!mounted) return;
       if(response.token.isNotEmpty){
          Navigator.pushReplacementNamed(context, '/onboarding');
@@ -247,7 +247,7 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                 : null,
       );
 
-      debugPrint('SIGNUP: token="${response.token}" user=${response.user?.name}');
+     // debugPrint('SIGNUP: registration completed for ${_nameController.text.trim()}');
       if (!mounted) return;
       if (response.token.isNotEmpty) {
         if (_selectedRole == _UserRole.leader) {
@@ -338,11 +338,11 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  'Join a focused community building better financial habits together.',
-                  style: AppTypography.bodyMd.copyWith(color: tc.text70),
-                ),
-                const SizedBox(height: 32),
+                // Text(
+                //   'Join a focused community building better financial habits together.',
+                //   style: AppTypography.bodyMd.copyWith(color: tc.text70),
+                // ),
+                // const SizedBox(height: 32),
 
                 // // ── Role Selector ──────────────────────────────────────────
                 // Text(
