@@ -35,6 +35,9 @@ class UserProfileStore extends ChangeNotifier {
   /// ISO-4217 code of the currency amounts are displayed in, e.g. `LKR`.
   String currencyCode = kDefaultCurrencyCode;
 
+  /// Day of the month the user normally receives pay (1–31).
+  int? monthlyPayDay;
+
   /// App appearance from `profile_config`, e.g. `dark`.
   String themeCode = kThemeLight;
 
@@ -54,6 +57,7 @@ class UserProfileStore extends ChangeNotifier {
     isLeader  = user.isLeader;
 
     country = user.country?.trim() ?? '';
+    monthlyPayDay = user.monthlyPayDay;
     final code = user.currency?.trim() ?? '';
     currencyCode = code.isEmpty ? kDefaultCurrencyCode : code.toUpperCase();
     final theme = user.theme?.trim() ?? '';
@@ -70,10 +74,12 @@ class UserProfileStore extends ChangeNotifier {
   void setProfileConfig({
     required String country,
     required String currencyCode,
+    int? monthlyPayDay,
     String? themeCode,
   }) {
     this.country = country.trim();
     this.currencyCode = currencyCode.trim().toUpperCase();
+    if (monthlyPayDay != null) this.monthlyPayDay = monthlyPayDay;
     if (themeCode != null) {
       final theme = themeCode.trim().toLowerCase();
       if (theme.isNotEmpty) this.themeCode = theme;

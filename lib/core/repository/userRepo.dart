@@ -66,6 +66,8 @@ class UserRepository {
           'country': draft.countryName.trim(),
         if (draft.currencyCode.trim().isNotEmpty)
           'currency': draft.currencyCode.trim().toUpperCase(),
+        if (draft.monthlyPayDay != null)
+          'monthly_pay_day': draft.monthlyPayDay,
         if (draft.fcmToken?.trim().isNotEmpty == true)
           'fcm_token': draft.fcmToken!.trim(),
       },

@@ -59,11 +59,28 @@ class SupportPage extends StatelessWidget {
           _SectionTitle('Resources', tc),
           const SizedBox(height: 10),
           _SettingsCard(tc: tc, children: [
-            _NavRow(icon: Icons.help_outline_rounded, label: 'FAQ', subtitle: 'Frequently asked questions', tc: tc),
+            _NavRow(
+              icon: Icons.help_outline_rounded,
+              label: 'FAQ',
+              subtitle: 'Frequently asked questions',
+              tc: tc,
+              onTap: () => Navigator.pushNamed(context, '/faq'),
+            ),
             Divider(height: 1, color: tc.border, indent: 52),
-            _NavRow(icon: Icons.menu_book_rounded, label: 'User Guide', subtitle: 'Learn how to use ThinkPay', tc: tc),
+            _NavRow(
+              icon: Icons.menu_book_rounded,
+              label: 'User Guide',
+              subtitle: 'Learn how to use ThinkPay',
+              tc: tc,
+              onTap: () => Navigator.pushNamed(context, '/user-guide'),
+            ),
             Divider(height: 1, color: tc.border, indent: 52),
-            _NavRow(icon: Icons.bug_report_outlined, label: 'Report a Bug', subtitle: 'Tell us what went wrong', tc: tc),
+            _NavRow(
+              icon: Icons.bug_report_outlined,
+              label: 'Report a Bug',
+              subtitle: 'Tell us what went wrong',
+              tc: tc,
+            ),
           ]),
           const SizedBox(height: 20),
 
@@ -113,11 +130,22 @@ class _SettingsCard extends StatelessWidget {
 }
 
 class _NavRow extends StatelessWidget {
-  const _NavRow({required this.icon, required this.label, required this.subtitle, required this.tc, this.accent});
-  final IconData icon; final String label, subtitle; final ThemeColors tc; final Color? accent;
+  const _NavRow({
+    required this.icon,
+    required this.label,
+    required this.subtitle,
+    required this.tc,
+    this.accent,
+    this.onTap,
+  });
+  final IconData icon;
+  final String label, subtitle;
+  final ThemeColors tc;
+  final Color? accent;
+  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => InkWell(
-        onTap: () {},
+        onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

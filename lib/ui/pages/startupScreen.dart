@@ -157,7 +157,7 @@ class _StartupScreenState extends State<StartupScreen>
                   const SizedBox(height: 28),
                   _PrimaryButton(
                     label: 'Create account',
-                    onPressed: () => _go('/onboarding'),
+                    onPressed: () => _go('/signup'),
                   ),
                   const SizedBox(height: 12),
                   _SecondaryButton(

@@ -5,6 +5,7 @@ import 'package:Thinkpay/core/constant/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:Thinkpay/core/errors/exceptions.dart';
+import 'package:Thinkpay/ui/component/google_auth_button.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -107,7 +108,7 @@ class _LoginState extends State<Login> {
   /// Signs the user in with Google.
   ///
   /// Flow:
-  ///   1. Trigger the Google account chooser via [GoogleSignIn.signIn].
+  ///   1. Trigger the Google account chooser via [GoogleSignIn.instance.authenticate].
   ///   2. Exchange the Google credentials with Firebase to obtain a Firebase
   ///      [User], whose [uid] is the stable `google_provider_id` we send to
   ///      the backend. This ensures the same backend user is matched even when
@@ -118,19 +119,14 @@ class _LoginState extends State<Login> {
     setState(() => _isLoading = true);
     try {
       // Step 1 – Google account chooser.
-      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
-      if (googleUser == null) {
-        // User cancelled the picker — nothing to do.
-        return;
-      }
+      final GoogleSignInAccount googleUser =
+          await GoogleSignIn.instance.authenticate();
 
       // Step 2 – Exchange for a Firebase credential and sign into Firebase.
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
       final OAuthCredential credential = GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,
-        accessToken: googleAuth.accessToken,
       );
 
       final UserCredential firebaseCredential = await FirebaseAuth.instance
@@ -161,6 +157,19 @@ class _LoginState extends State<Login> {
           const SnackBar(content: Text('Sign-in failed. Please try again.')),
         );
       }
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        // User cancelled the picker — nothing to do.
+        return;
+      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Sign-in failed: ${e.description ?? e.code.name}',
+          ),
+        ),
+      );
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -416,20 +425,17 @@ class _LoginState extends State<Login> {
                 const SizedBox(height: 32),
 
                 // Google button (unchanged, but using the same style)
-                _GoogleAuthButton(
+                GoogleAuthButton(
                   label: 'Continue with Google',
-                  icon: Icons.g_mobiledata_rounded,
-                  isPrimary: false,
                   // TODO: implement Google sign-in once google_sign_in is configured
                   onPressed: () async => await _handleGoogleLogin(),
-                  tc: tc,
                 ),
                 const SizedBox(height: 48),
 
                 // Sign up prompt
                 Center(
                   child: GestureDetector(
-                    onTap: () => Navigator.pushNamed(context, '/onboarding'),
+                    onTap: () => Navigator.pushNamed(context, '/signup'),
                     child: RichText(
                       text: TextSpan(
                         style: AppTypography.bodySm.copyWith(color: tc.text70),
@@ -451,58 +457,6 @@ class _LoginState extends State<Login> {
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-// ---- Google Auth Button (unchanged) ----
-class _GoogleAuthButton extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final bool isPrimary;
-  final VoidCallback onPressed;
-  final ThemeColors tc;
-
-  const _GoogleAuthButton({
-    required this.label,
-    required this.icon,
-    required this.isPrimary,
-    required this.onPressed,
-    required this.tc,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 60,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: isPrimary ? tc.intelligenceAccent : tc.surface,
-          foregroundColor: isPrimary ? Colors.white : tc.text100,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: isPrimary ? BorderSide.none : BorderSide(color: tc.border),
-          ),
-          elevation: 0,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 26, color: isPrimary ? Colors.white : tc.text100),
-            const SizedBox(width: 12),
-            Text(
-              label,
-              style: AppTypography.bodyMd.copyWith(
-                fontWeight: FontWeight.w700,
-                color: isPrimary ? Colors.white : tc.text100,
-                letterSpacing: 0.2,
-              ),
-            ),
-          ],
         ),
       ),
     );

@@ -1,13 +1,20 @@
 import '../core/constant/api_endpoints.dart';
 import '../core/constant/app_config.dart';
 import '../core/network/api_client.dart';
+import '../firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    print("Firebase background initialization error: $e");
+  }
   print("Handling a background message: ${message.messageId}");
 
   RemoteNotification? notification = message.notification;

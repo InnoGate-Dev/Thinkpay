@@ -39,8 +39,8 @@ dependencies:
   background: ^1.3.1
   lottie: ^3.6.1
   floating_navbar: ^3.0.0
-  fl_chart: ^0.69.0
-  google_fonts: ^8.1.0
+  fl_chart: ^1.3.1
+  google_fonts: ^9.0.0
   dio: ^5.4.0
   logger: ^2.0.0
   shared_preferences: ^2.2.2
@@ -49,14 +49,15 @@ dependencies:
   cloudinary_flutter: ^1.0.0
   cloudinary_url_gen: ^1.0.0
   firebase_auth: ^7.0.1
-  google_sign_in: ^6.2.0
+  google_sign_in: ^7.2.0
   flutter_secure_storage: ^11.0.0
   cupertino_calendar_picker: ^2.2.6
-  tanstack_query: ^1.2.8
+  tanstack_query: ^2.0.0
   drift: ^2.23.0            # Core Dart database package
   drift_flutter: ^0.3.1
-  flutter_local_notifications: ^22.3.3
+  flutter_local_notifications: ^23.0.0
   currency_country_picker: ^1.2.3
+  webview_flutter: ^4.10.0
 
 dev_dependencies:
   drift_dev: ^2.23.0        # Development/code generator tools
@@ -70,7 +71,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  flutter_launcher_icons: ^0.13.1
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -87,6 +88,7 @@ flutter:
   assets:
     - lib/assets/
     - lib/assets/animations/
+    - lib/assets/policyAgreement/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -118,14 +120,14 @@ flutter:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "lib/assets/logo_2.png"
+  image_path: "lib/assets/logo.png"
   min_sdk_android: 21
 
 flutter_native_splash:
   color: "#ffffff"
-  image: lib/assets/logo_1.png
+  image: lib/assets/logo.png
   android: true
   ios: true
   android_12:
     color: "#ffffff"
-    image: lib/assets/logo_1.png
+    image: lib/assets/logo.png

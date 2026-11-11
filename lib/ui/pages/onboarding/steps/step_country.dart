@@ -52,7 +52,7 @@ class _CountryStepState extends State<CountryStep> {
     final code = draft.currencyCode;
     final hasCurrency = code.trim().isNotEmpty;
     final symbol = hasCurrency ? symbolForCode(code) : '🌐';
-    final isComplete = draft.isCountryAndCurrencySelected;
+    final isComplete = draft.isProfileSetupComplete;
 
     final flag = country?.emoji.isNotEmpty == true
         ? country!.emoji
@@ -75,7 +75,7 @@ class _CountryStepState extends State<CountryStep> {
           const StepTitle(
             title: 'Where do you live?',
             subtitle:
-                'Select your country and primary currency to get started. '
+                'Select your country, primary currency, and usual pay day. '
                 'The remaining steps are optional.',
           ),
           const SizedBox(height: AppSpacing.md),
@@ -109,6 +109,40 @@ class _CountryStepState extends State<CountryStep> {
                   : 'Select your currency',
               subtitle: hasCurrency ? 'Tap to change' : 'Required · Tap to select',
               onTap: _pickCurrency,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+
+          LabeledField(
+            label: 'Monthly pay day *',
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+              decoration: BoxDecoration(
+                color: tc.surface2,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+              ),
+              child: DropdownButtonFormField<int>(
+                key: ValueKey(draft.monthlyPayDay),
+                value: draft.monthlyPayDay,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                  hintText: 'Select the day you usually get paid',
+                  hintStyle: AppTypography.bodySm.copyWith(color: tc.text40),
+                ),
+                dropdownColor: tc.surface2,
+                style: AppTypography.bodySm.copyWith(color: tc.text100),
+                items: List.generate(31, (index) => index + 1)
+                    .map((day) => DropdownMenuItem<int>(
+                          value: day,
+                          child: Text('Day $day of each month'),
+                        ))
+                    .toList(),
+                onChanged: (day) {
+                  if (day == null) return;
+                  setState(() => draft.monthlyPayDay = day);
+                },
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.md),

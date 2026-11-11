@@ -1,10 +1,12 @@
 import 'package:Thinkpay/core/repository/userRepo.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:Thinkpay/core/constant/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:Thinkpay/core/errors/exceptions.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:Thinkpay/ui/component/google_auth_button.dart';
 
 enum _UserRole { member, leader }
 
@@ -84,19 +86,14 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
     setState(() => _isLoading = true);
     try {
       // Step 1 – Google account chooser.
-      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
-      if (googleUser == null) {
-        // User cancelled the picker — nothing to do.
-        return;
-      }
+      final GoogleSignInAccount googleUser =
+          await GoogleSignIn.instance.authenticate();
 
       // Step 2 – Exchange for a Firebase credential and sign into Firebase.
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
       final OAuthCredential credential = GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,
-        accessToken: googleAuth.accessToken,
       );
 
       final UserCredential firebaseCredential = await FirebaseAuth.instance
@@ -127,6 +124,19 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
           const SnackBar(content: Text('Sign-in failed. Please try again.')),
         );
       }
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        // User cancelled the picker — nothing to do.
+        return;
+      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Sign-in failed: ${e.description ?? e.code.name}',
+          ),
+        ),
+      );
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -337,7 +347,30 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                     letterSpacing: -1.0,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 24),
+
+                // Google button
+                GoogleAuthButton(
+                  label: 'Sign up with Google',
+                  onPressed: () async => await _handleGoogleLogin(),
+                ),
+                const SizedBox(height: 24),
+
+                // Divider with "or"
+                Row(
+                  children: [
+                    Expanded(child: Divider(thickness: 1, color: tc.border)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        'or continue with email',
+                        style: AppTypography.bodySm.copyWith(color: tc.text70),
+                      ),
+                    ),
+                    Expanded(child: Divider(thickness: 1, color: tc.border)),
+                  ],
+                ),
+                const SizedBox(height: 24),
                 // Text(
                 //   'Join a focused community building better financial habits together.',
                 //   style: AppTypography.bodyMd.copyWith(color: tc.text70),
@@ -577,14 +610,50 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                   ),
                 ),
                 const SizedBox(height: 24),
+
+
+
                 Center(
-                  child: Text(
-                    'By creating an account, you agree to our Terms and Privacy Policy.',
-                    textAlign: TextAlign.center,
-                    style: AppTypography.bodySm.copyWith(
-                      color: tc.text40,
-                      fontSize: 12,
+                  child: Text.rich(
+                    TextSpan(
+                      text: 'By creating an account, you agree to our ',
+                      style: AppTypography.bodySm.copyWith(
+                        color: tc.text40,
+                        fontSize: 12,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: 'Terms',
+                          style: TextStyle(
+                            color: tc.intelligenceAccent,
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.underline,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              Navigator.pushNamed(
+                                context,
+                                '/terms-and-conditions',
+                              );
+                            },
+                        ),
+                        const TextSpan(text: ' and '),
+                        TextSpan(
+                          text: 'Privacy Policy',
+                          style: TextStyle(
+                            color: tc.intelligenceAccent,
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.underline,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              Navigator.pushNamed(context, '/privacy-policy');
+                            },
+                        ),
+                        const TextSpan(text: '.'),
+                      ],
                     ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
                 const SizedBox(height: 48),

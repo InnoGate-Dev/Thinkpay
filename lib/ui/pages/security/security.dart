@@ -81,9 +81,19 @@ class _SecurityPageState extends State<SecurityPage> {
           _SectionTitle('Privacy', tc),
           const SizedBox(height: 10),
           _SettingsCard(tc: tc, children: [
-            _NavRow(icon: Icons.privacy_tip_outlined, label: 'Privacy Policy', tc: tc, onTap: () {}),
+            _NavRow(
+              icon: Icons.privacy_tip_outlined,
+              label: 'Privacy Policy',
+              tc: tc,
+              onTap: () => Navigator.pushNamed(context, '/privacy-policy'),
+            ),
             Divider(height: 1, color: tc.border, indent: 52),
-            _NavRow(icon: Icons.description_outlined, label: 'Terms of Service', tc: tc, onTap: () {}),
+            _NavRow(
+              icon: Icons.description_outlined,
+              label: 'Terms of Service',
+              tc: tc,
+              onTap: () => Navigator.pushNamed(context, '/terms-and-conditions'),
+            ),
             // Divider(height: 1, color: tc.border, indent: 52),
             // _NavRow(icon: Icons.delete_forever_rounded, label: 'Delete Account', labelColor: tc.red, tc: tc, onTap: () {}),
           ]),

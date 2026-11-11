@@ -16,12 +16,17 @@ class OnboardingDraft {
   /// Empty until selected or set via country selection.
   String currencyCode = '';
 
+  /// Day of the month the user normally receives pay (1–31).
+  int? monthlyPayDay;
+
   /// Optional Firebase Cloud Messaging token for this device.
   String? fcmToken;
 
-  /// True when both country and currency have been selected.
-  bool get isCountryAndCurrencySelected =>
-      (country != null || countryName.isNotEmpty) && currencyCode.trim().isNotEmpty;
+  /// True when country, currency, and monthly pay day have been selected.
+  bool get isProfileSetupComplete =>
+      (country != null || countryName.isNotEmpty) &&
+      currencyCode.trim().isNotEmpty &&
+      monthlyPayDay != null;
 
   final List<MoneyItem> incomes = <MoneyItem>[];
   final List<MoneyItem> expenses = <MoneyItem>[];
@@ -67,6 +72,7 @@ class OnboardingDraft {
     'country_name': countryName,
     'country_emoji': countryEmoji,
     'currency_code': currencyCode,
+    'monthly_pay_day': monthlyPayDay,
     'fcm_token': fcmToken,
     'incomes': incomes.map((e) => {'label': e.label, 'amount': e.amount}).toList(),
     'expenses': expenses.map((e) => {'label': e.label, 'amount': e.amount}).toList(),
@@ -79,6 +85,7 @@ class OnboardingDraft {
     countryName = json['country_name']?.toString() ?? '';
     countryEmoji = json['country_emoji']?.toString() ?? '';
     currencyCode = json['currency_code']?.toString() ?? '';
+    monthlyPayDay = (json['monthly_pay_day'] as num?)?.toInt();
     fcmToken = json['fcm_token']?.toString();
     List<Map<String, dynamic>> rows(String key) => (json[key] as List? ?? []).whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
     incomes..clear()..addAll(rows('incomes').map((e) => MoneyItem(label: e['label']?.toString() ?? '', amount: (e['amount'] as num?)?.toDouble() ?? 0)));

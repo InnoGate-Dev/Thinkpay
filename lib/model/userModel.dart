@@ -13,6 +13,9 @@ class User {
   /// ISO-4217 code from `profile_config` (null/empty until chosen).
   final String? currency;
 
+  /// Day of the month the user normally receives pay (1–31).
+  final int? monthlyPayDay;
+
   /// App appearance from `profile_config`: `light` or `dark`.
   final String? theme;
 
@@ -26,6 +29,7 @@ class User {
     this.createdAt,
     this.country,
     this.currency,
+    this.monthlyPayDay,
     this.theme,
   });
 
@@ -46,6 +50,7 @@ class User {
           : null,
       country: _optionalText(json['country']),
       currency: _optionalText(json['currency']),
+      monthlyPayDay: (json['monthly_pay_day'] as num?)?.toInt(),
       theme: _optionalText(json['theme']),
     );
   }
@@ -61,6 +66,7 @@ class User {
       'created_at': createdAt?.toIso8601String(),
       'country': country,
       'currency': currency,
+      'monthly_pay_day': monthlyPayDay,
       'theme': theme,
     };
   }

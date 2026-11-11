@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:Thinkpay/core/constant/app_colors.dart';
@@ -229,13 +230,43 @@ class _AccountStepState extends State<AccountStep> {
           ],
 
           const SizedBox(height: AppSpacing.marginMobile),
-          Text(
-            'By creating an account, you agree to our Terms and Privacy Policy.',
-            textAlign: TextAlign.center,
-            style: AppTypography.bodySm.copyWith(
-              color: tc.text40,
-              fontSize: 12,
+          Text.rich(
+            TextSpan(
+              text: 'By creating an account, you agree to our ',
+              style: AppTypography.bodySm.copyWith(
+                color: tc.text40,
+                fontSize: 12,
+              ),
+              children: [
+                TextSpan(
+                  text: 'Terms',
+                  style: TextStyle(
+                    color: tc.intelligenceAccent,
+                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.underline,
+                  ),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () {
+                      Navigator.pushNamed(context, '/terms-and-conditions');
+                    },
+                ),
+                const TextSpan(text: ' and '),
+                TextSpan(
+                  text: 'Privacy Policy',
+                  style: TextStyle(
+                    color: tc.intelligenceAccent,
+                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.underline,
+                  ),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () {
+                      Navigator.pushNamed(context, '/privacy-policy');
+                    },
+                ),
+                const TextSpan(text: '.'),
+              ],
             ),
+            textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.base),
           Center(

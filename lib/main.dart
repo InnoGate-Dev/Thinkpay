@@ -20,6 +20,7 @@ import 'package:Thinkpay/ui/pages/news/news.dart';
 import 'package:Thinkpay/ui/pages/profile/EditProfile.dart';
 import 'package:Thinkpay/ui/pages/profile/Profile.dart';
 import 'package:Thinkpay/ui/pages/security/security.dart';
+import 'package:Thinkpay/ui/pages/policy/policy_viewer_page.dart';
 import 'package:Thinkpay/ui/pages/startupScreen.dart';
 import 'package:Thinkpay/ui/pages/onboarding/onboarding_flow.dart';
 import 'package:Thinkpay/ui/pages/support/support.dart';
@@ -33,14 +34,25 @@ import 'services/notification_service.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   try {
-    await NotificationService().initNotifications();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
   } catch (e) {
-    print("Notification initialization error: $e");
+    debugPrint("Firebase initialization error: $e");
   }
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   runApp(const ThinkPay());
+
+  // Ask only after Flutter has rendered a screen. Android and iOS need an
+  // attached, visible activity to present their native permission prompt.
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    try {
+      await NotificationService().initNotifications();
+    } catch (e) {
+      print("Notification initialization error: $e");
+    }
+  });
 }
 
 class ThinkPay extends StatelessWidget {
@@ -94,4 +106,20 @@ final routes = <String, WidgetBuilder>{
   '/community-dashboard': (context) => const CommunityDashboardPage(),
   '/credit-card-details': (context) => AddCreditCardScreen(),
   '/credit-card-list': (context) => CreditCardListScreen(),
+  '/privacy-policy': (context) => const PolicyViewerPage(
+        title: 'Privacy Policy',
+        assetPath: 'lib/assets/policyAgreement/privacy_policy.html',
+      ),
+  '/terms-and-conditions': (context) => const PolicyViewerPage(
+        title: 'Terms of Service',
+        assetPath: 'lib/assets/policyAgreement/terms_and_conditions.html',
+      ),
+  '/faq': (context) => const PolicyViewerPage(
+        title: 'Frequently Asked Questions',
+        assetPath: 'lib/assets/policyAgreement/faq.html',
+      ),
+  '/user-guide': (context) => const PolicyViewerPage(
+        title: 'User Guide',
+        assetPath: 'lib/assets/policyAgreement/user_guide.html',
+      ),
 };
