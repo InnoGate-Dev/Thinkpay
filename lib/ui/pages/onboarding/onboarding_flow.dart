@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:Thinkpay/core/constant/app_colors.dart';
 import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
-import 'package:Thinkpay/ui/pages/onboarding/steps/step_account.dart';
 import 'package:Thinkpay/ui/pages/onboarding/steps/step_country.dart';
 import 'package:Thinkpay/ui/pages/onboarding/steps/step_credit_cards.dart';
 import 'package:Thinkpay/ui/pages/onboarding/steps/step_goals.dart';
@@ -25,8 +24,8 @@ class OnboardingFlow extends StatefulWidget {
 }
 
 class _OnboardingFlowState extends State<OnboardingFlow> {
-  /// Data steps are 0–5; step 6 is account creation.
-  static const int _lastStep = 6;
+  /// Data steps are 0–5 (6 steps total).
+  static const int _lastStep = 5;
   static const Duration _transition = Duration(milliseconds: 220);
 
   final OnboardingDraft _draft = OnboardingDraft();
@@ -58,7 +57,15 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   Future<void> _back() async { await _saveDraft(); _goTo(_index - 1); }
 
-  Future<void> _next() async { await _saveDraft(); _goTo(_index + 1); }
+  Future<void> _next() async {
+    await _saveDraft();
+    if (!mounted) return;
+    if (_index < _lastStep) {
+      _goTo(_index + 1);
+    } else {
+      Navigator.pushNamed(context, '/signup');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +132,6 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                 onBack: _back,
                 onSkip: _next,
               ),
-              AccountStep(draft: _draft, onBack: _back, onJumpTo: _goTo),
             ],
           ),
         ),

@@ -14,7 +14,7 @@
       },
       "oauth_client": [
         {
-          "client_id": "499963627211-28gj313me34jfa5mgg50qfq4mduhc1e7.apps.googleusercontent.com",
+          "client_id": "499963627211-shdh7t8m7eeniggc050ed16nf556pdpm.apps.googleusercontent.comm",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.thinkpay",
@@ -22,7 +22,7 @@
           }
         },
         {
-          "client_id": "499963627211-b6f6lq9tfk19el35ul1hkthksmukoj7r.apps.googleusercontent.com",
+          "client_id": "499963627211-shdh7t8m7eeniggc050ed16nf556pdpm.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
@@ -35,7 +35,7 @@
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "499963627211-b6f6lq9tfk19el35ul1hkthksmukoj7r.apps.googleusercontent.com",
+              "client_id": "499963627211-shdh7t8m7eeniggc050ed16nf556pdpm.apps.googleusercontent.com",
               "client_type": 3
             },
             {

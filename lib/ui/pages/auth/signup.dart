@@ -7,6 +7,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:Thinkpay/core/errors/exceptions.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:Thinkpay/ui/component/google_auth_button.dart';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
+import 'package:Thinkpay/services/notification_service.dart';
 
 enum _UserRole { member, leader }
 
@@ -244,27 +248,66 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
 
     setState(() => _isLoading = true);
     try {
-      final response = await UserRepository().register(
-        name: _nameController.text.trim(),
-        email: _emailController.text.trim(),
-        password: _passwordController.text,
-        birthday: _birthday!,
-        isLeader: _selectedRole == _UserRole.leader,
-        socialMediaChannelName:
-            _selectedRole == _UserRole.leader &&
-                    _socialMediaController.text.trim().isNotEmpty
-                ? _socialMediaController.text.trim()
-                : null,
-      );
+      final repository = UserRepository();
+      final name = _nameController.text.trim();
+      final email = _emailController.text.trim();
+      final prefs = await SharedPreferences.getInstance();
+      var temporaryToken = prefs.getString('pending_onboarding_token_v1');
+      if (temporaryToken == null || temporaryToken.isEmpty) {
+        final response = await repository.register(
+          name: name,
+          email: email,
+          password: _passwordController.text,
+          birthday: _birthday!,
+          isLeader: _selectedRole == _UserRole.leader,
+          socialMediaChannelName:
+              _selectedRole == _UserRole.leader &&
+                      _socialMediaController.text.trim().isNotEmpty
+                  ? _socialMediaController.text.trim()
+                  : null,
+        );
+        temporaryToken = response.token;
+        if (temporaryToken.isNotEmpty) {
+          await prefs.setString('pending_onboarding_token_v1', temporaryToken);
+        }
+      }
 
      // debugPrint('SIGNUP: registration completed for ${_nameController.text.trim()}');
       if (!mounted) return;
-      if (response.token.isNotEmpty) {
-        if (_selectedRole == _UserRole.leader) {
-          Navigator.pushNamed(context, '/create-community');
-        } else {
-          Navigator.pushReplacementNamed(context, '/onboarding');
+      if (temporaryToken.isNotEmpty) {
+        final savedDraft = prefs.getString('onboarding_draft_v1');
+        final onboardingComplete =
+            prefs.getBool('pending_onboarding_complete_v1') ?? false;
+        if (savedDraft != null && !onboardingComplete) {
+          final draft = OnboardingDraft()
+            ..restore(Map<String, dynamic>.from(jsonDecode(savedDraft) as Map));
+          // Refresh the device token immediately before building the profile
+          // config payload, since notification initialization runs at startup.
+          final fcmToken = await NotificationService().getFcmToken();
+          if (fcmToken?.trim().isNotEmpty == true) {
+            draft.fcmToken = fcmToken!.trim();
+            await prefs.setString(
+              'onboarding_draft_v1',
+              jsonEncode(draft.toJson()),
+            );
+          }
+          await repository.submitOnboarding(
+            draft: draft,
+            name: name,
+            birthday: _birthday!,
+            temporaryToken: temporaryToken,
+          );
+          await prefs.setBool('pending_onboarding_complete_v1', true);
         }
+
+        // Registration returns a short-lived onboarding token. Sign in after
+        // onboarding to replace it with the normal session token.
+        await repository.login(email: email, password: _passwordController.text);
+        await prefs.remove('onboarding_draft_v1');
+        await prefs.remove('pending_onboarding_token_v1');
+        await prefs.remove('pending_onboarding_complete_v1');
+        if (!mounted) return;
+        Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -299,6 +342,26 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final tc = ThemeColors.of(context);
+
+    if (_isLoading) {
+      return Scaffold(
+        backgroundColor: tc.background,
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(color: tc.intelligenceAccent),
+              const SizedBox(height: 20),
+              Text(
+                'Creating your account and setting things up…',
+                textAlign: TextAlign.center,
+                style: AppTypography.bodyMd.copyWith(color: tc.text70),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     return Scaffold(
       backgroundColor: tc.background,

@@ -1,3 +1,4 @@
+
 import 'package:Thinkpay/ui/pages/finance/finacedashboard.dart';
 import 'package:Thinkpay/ui/pages/finance/creditcardDetails.dart';
 import 'package:Thinkpay/ui/pages/finance/creditcardList.dart';
@@ -26,37 +27,63 @@ import 'package:Thinkpay/ui/pages/onboarding/onboarding_flow.dart';
 import 'package:Thinkpay/ui/pages/support/support.dart';
 import 'package:Thinkpay/ui/pages/Notification/Notification.dart';
 import 'package:Thinkpay/ui/pages/transections/Trasections.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+
+import 'package:google_sign_in/google_sign_in.dart';
+
 import 'services/notification_service.dart';
 
+// Replace with your Web OAuth Client ID from Google Cloud Console.
+const String googleWebClientId =
+    '499963627211-shdh7t8m7eeniggc050ed16nf556pdpm.apps.googleusercontent.com.apps.googleusercontent.com';
+
 void main() async {
-  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  WidgetsBinding widgetsBinding =
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+    debugPrint('Firebase initialized successfully');
   } catch (e) {
-    debugPrint("Firebase initialization error: $e");
+    debugPrint('Firebase initialization error: $e');
   }
-  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-  runApp(const ThinkPay());
 
-  // Ask only after Flutter has rendered a screen. Android and iOS need an
-  // attached, visible activity to present their native permission prompt.
+  // Initialize Google Sign-In
+  try {
+    await GoogleSignIn.instance.initialize(
+      serverClientId: googleWebClientId,
+    );
+    debugPrint('Google Sign-In initialized successfully');
+  } catch (e) {
+    debugPrint('Google Sign-In initialization error: $e');
+  }
+
+  FlutterNativeSplash.preserve(
+    widgetsBinding: widgetsBinding,
+  );
+
+  runApp(const DayOne());
+
+  // Initialize notifications after the first frame.
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {
       await NotificationService().initNotifications();
     } catch (e) {
-      print("Notification initialization error: $e");
+      debugPrint('Notification initialization error: $e');
     }
   });
 }
 
-class ThinkPay extends StatelessWidget {
-  const ThinkPay({super.key});
+class DayOne extends StatelessWidget {
+  const DayOne({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -102,24 +129,24 @@ final routes = <String, WidgetBuilder>{
   '/create-community': (context) => const CreateCommunityPage(),
   '/community-profile': (context) => const CommunityProfilePage(),
   '/community-profile-owner': (context) =>
-      const CommunityProfilePage(isOwner: true),
+  const CommunityProfilePage(isOwner: true),
   '/community-dashboard': (context) => const CommunityDashboardPage(),
   '/credit-card-details': (context) => AddCreditCardScreen(),
   '/credit-card-list': (context) => CreditCardListScreen(),
   '/privacy-policy': (context) => const PolicyViewerPage(
-        title: 'Privacy Policy',
-        assetPath: 'lib/assets/policyAgreement/privacy_policy.html',
-      ),
+    title: 'Privacy Policy',
+    assetPath: 'lib/assets/policyAgreement/privacy_policy.html',
+  ),
   '/terms-and-conditions': (context) => const PolicyViewerPage(
-        title: 'Terms of Service',
-        assetPath: 'lib/assets/policyAgreement/terms_and_conditions.html',
-      ),
+    title: 'Terms of Service',
+    assetPath: 'lib/assets/policyAgreement/terms_and_conditions.html',
+  ),
   '/faq': (context) => const PolicyViewerPage(
-        title: 'Frequently Asked Questions',
-        assetPath: 'lib/assets/policyAgreement/faq.html',
-      ),
+    title: 'Frequently Asked Questions',
+    assetPath: 'lib/assets/policyAgreement/faq.html',
+  ),
   '/user-guide': (context) => const PolicyViewerPage(
-        title: 'User Guide',
-        assetPath: 'lib/assets/policyAgreement/user_guide.html',
-      ),
+    title: 'User Guide',
+    assetPath: 'lib/assets/policyAgreement/user_guide.html',
+  ),
 };
