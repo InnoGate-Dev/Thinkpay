@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 
 /// Reddit-style community post card with upvote/downvote and comments.
 class CommunityPostCard extends StatefulWidget {

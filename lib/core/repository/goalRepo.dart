@@ -1,4 +1,4 @@
-import 'package:Thinkpay/model/goal_model.dart';
+import 'package:DayOne/model/goal_model.dart';
 import '../../model/categoryModel.dart';
 import '../../model/paged_result.dart';
 import '../../services/goalService.dart';

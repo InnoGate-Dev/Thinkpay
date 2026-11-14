@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 import '../../../services/creditCardService.dart';
 import '../../../services/loan_service.dart';
 import '../../component/segmented_tab_bar.dart';

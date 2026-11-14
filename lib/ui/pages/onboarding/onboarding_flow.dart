@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
-import 'package:Thinkpay/ui/pages/onboarding/steps/step_country.dart';
-import 'package:Thinkpay/ui/pages/onboarding/steps/step_credit_cards.dart';
-import 'package:Thinkpay/ui/pages/onboarding/steps/step_goals.dart';
-import 'package:Thinkpay/ui/pages/onboarding/steps/step_loans.dart';
-import 'package:Thinkpay/ui/pages/onboarding/steps/step_money_list.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/model/onboarding/onboarding_draft.dart';
+import 'package:DayOne/ui/pages/onboarding/steps/step_country.dart';
+import 'package:DayOne/ui/pages/onboarding/steps/step_credit_cards.dart';
+import 'package:DayOne/ui/pages/onboarding/steps/step_goals.dart';
+import 'package:DayOne/ui/pages/onboarding/steps/step_loans.dart';
+import 'package:DayOne/ui/pages/onboarding/steps/step_money_list.dart';
 
 /// Onboarding flow: country → income → expenses → cards → loans → goals →
 /// account.

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:Thinkpay/model/credit_card_model.dart';
-import 'package:Thinkpay/model/loan_model.dart';
-import 'package:Thinkpay/model/loan_payment_model.dart';
-import 'package:Thinkpay/services/creditCardService.dart';
-import 'package:Thinkpay/services/loan_service.dart';
-import 'package:Thinkpay/ui/component/navbar.dart';
-import 'package:Thinkpay/ui/pages/loan/loan_hub_page.dart';
+import 'package:DayOne/model/credit_card_model.dart';
+import 'package:DayOne/model/loan_model.dart';
+import 'package:DayOne/model/loan_payment_model.dart';
+import 'package:DayOne/services/creditCardService.dart';
+import 'package:DayOne/services/loan_service.dart';
+import 'package:DayOne/ui/component/navbar.dart';
+import 'package:DayOne/ui/pages/loan/loan_hub_page.dart';
 
 class _FakeLoanService extends LoanService {
   _FakeLoanService({this.loans = const []});

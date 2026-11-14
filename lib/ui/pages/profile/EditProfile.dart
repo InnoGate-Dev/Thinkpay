@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/errors/exceptions.dart';
-import 'package:Thinkpay/core/repository/userRepo.dart';
-import 'package:Thinkpay/providers/user_profile_store.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/errors/exceptions.dart';
+import 'package:DayOne/core/repository/userRepo.dart';
+import 'package:DayOne/providers/user_profile_store.dart';
 
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({super.key});

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
-import 'package:Thinkpay/ui/component/amount_text.dart';
-import 'package:Thinkpay/ui/pages/onboarding/sheets/loan_editor_sheet.dart';
-import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_scaffold.dart';
-import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_widgets.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/model/onboarding/onboarding_draft.dart';
+import 'package:DayOne/ui/component/amount_text.dart';
+import 'package:DayOne/ui/pages/onboarding/sheets/loan_editor_sheet.dart';
+import 'package:DayOne/ui/pages/onboarding/widgets/onboarding_scaffold.dart';
+import 'package:DayOne/ui/pages/onboarding/widgets/onboarding_widgets.dart';
 
 /// Step 5 — loans, with the already-paid figure kept front and centre.
 class LoansStep extends StatefulWidget {

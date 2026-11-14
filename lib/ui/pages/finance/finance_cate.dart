@@ -1,20 +1,20 @@
-import 'package:Thinkpay/core/repository/categoryRepo.dart';
-import 'package:Thinkpay/core/repository/goalRepo.dart';
-import 'package:Thinkpay/core/repository/loanRepo.dart';
-import 'package:Thinkpay/core/repository/trasectionRepo.dart';
-import 'package:Thinkpay/model/categoryModel.dart';
-import 'package:Thinkpay/model/goal_model.dart';
-import 'package:Thinkpay/model/loan_model.dart';
+import 'package:DayOne/core/repository/categoryRepo.dart';
+import 'package:DayOne/core/repository/goalRepo.dart';
+import 'package:DayOne/core/repository/loanRepo.dart';
+import 'package:DayOne/core/repository/trasectionRepo.dart';
+import 'package:DayOne/model/categoryModel.dart';
+import 'package:DayOne/model/goal_model.dart';
+import 'package:DayOne/model/loan_model.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/utils/number_format.dart';
-import 'package:Thinkpay/model/budget_model.dart';
-import 'package:Thinkpay/model/transaction_model.dart';
-import 'package:Thinkpay/providers/finance_provider.dart';
-import 'package:Thinkpay/ui/component/add_budget_category_sheet.dart';
-import 'package:Thinkpay/ui/pages/finance/category_transactions.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/utils/number_format.dart';
+import 'package:DayOne/model/budget_model.dart';
+import 'package:DayOne/model/transaction_model.dart';
+import 'package:DayOne/providers/finance_provider.dart';
+import 'package:DayOne/ui/component/add_budget_category_sheet.dart';
+import 'package:DayOne/ui/pages/finance/category_transactions.dart';
 
 /// Published whenever the Finance page's Expense/Income/Transfer tab changes.
 /// AppShell reads this so its FAB can pre-select the correct type.

@@ -1,5 +1,5 @@
-import 'package:Thinkpay/core/utils/number_format.dart';
-import 'package:Thinkpay/ui/component/amount_text.dart';
+import 'package:DayOne/core/utils/number_format.dart';
+import 'package:DayOne/ui/component/amount_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

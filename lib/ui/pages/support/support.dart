@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 
 class SupportPage extends StatelessWidget {
   const SupportPage({super.key});
@@ -50,7 +50,7 @@ class SupportPage extends StatelessWidget {
           _SettingsCard(tc: tc, children: [
             // _NavRow(icon: Icons.chat_bubble_outline_rounded, label: 'Live Chat', subtitle: 'Chat with support now', tc: tc, accent: tc.lime),
             // Divider(height: 1, color: tc.border, indent: 52),
-            _NavRow(icon: Icons.email_outlined, label: 'Email Support', subtitle: 'support@thinkpay.app', tc: tc),
+            _NavRow(icon: Icons.email_outlined, label: 'Email Support', subtitle: 'support@DayOne.app', tc: tc),
             // Divider(height: 1, color: tc.border, indent: 52),
             // _NavRow(icon: Icons.phone_outlined, label: 'Call Us', subtitle: '+94 11 000 0000', tc: tc),
           ]),
@@ -70,7 +70,7 @@ class SupportPage extends StatelessWidget {
             _NavRow(
               icon: Icons.menu_book_rounded,
               label: 'User Guide',
-              subtitle: 'Learn how to use ThinkPay',
+              subtitle: 'Learn how to use DayOne',
               tc: tc,
               onTap: () => Navigator.pushNamed(context, '/user-guide'),
             ),
@@ -100,7 +100,7 @@ class SupportPage extends StatelessWidget {
               ),
               const SizedBox(width: 14),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('ThinkPay', style: TextStyle(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700)),
+                Text('DayOne', style: TextStyle(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text('Version 1.0.0 • Build 100', style: TextStyle(color: tc.text40, fontSize: 12)),
               ]),

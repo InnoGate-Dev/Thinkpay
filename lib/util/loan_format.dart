@@ -1,6 +1,6 @@
 // ── Formatting & math helpers shared across the loan feature ─────────────────
 
-import 'package:Thinkpay/core/utils/number_format.dart';
+import 'package:DayOne/core/utils/number_format.dart';
 
 /// Compact currency string, e.g. Rs. 1.25M / Rs. 150K / Rs. 15,000 / Rs. 450
 String fmtRs(double v) => compactMoney(v);

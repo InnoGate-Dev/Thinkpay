@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/constant/theme_provider.dart';
-import 'package:Thinkpay/core/repository/userRepo.dart';
-import 'package:Thinkpay/providers/profile_sync.dart';
-import 'package:Thinkpay/providers/user_profile_store.dart';
-import 'package:Thinkpay/ui/pages/profile/Profile.dart';
-import 'package:Thinkpay/ui/pages/profile/profile_settings.dart';
-import 'package:Thinkpay/ui/pages/profile/profile_widgets.dart';
-import 'package:Thinkpay/ui/pages/security/security.dart';
-import 'package:Thinkpay/ui/pages/support/support.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/theme_provider.dart';
+import 'package:DayOne/core/repository/userRepo.dart';
+import 'package:DayOne/providers/profile_sync.dart';
+import 'package:DayOne/providers/user_profile_store.dart';
+import 'package:DayOne/ui/pages/profile/Profile.dart';
+import 'package:DayOne/ui/pages/profile/profile_settings.dart';
+import 'package:DayOne/ui/pages/profile/profile_widgets.dart';
+import 'package:DayOne/ui/pages/security/security.dart';
+import 'package:DayOne/ui/pages/support/support.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Navigation drawer
@@ -18,7 +18,7 @@ import 'package:Thinkpay/ui/pages/support/support.dart';
 // The drawer is the first place people look to check who they are signed in as,
 // so it loads the profile itself rather than trusting whatever the store holds.
 // On a cold start the store still has the signed-out placeholder, which is why
-// the header used to read "User / user@thinkpay.app"; [ProfileSync] shares one
+// the header used to read "User / user@DayOne.app"; [ProfileSync] shares one
 // request with whoever else asked first.
 //
 // Items live in the same two bands as the profile screen — General for the

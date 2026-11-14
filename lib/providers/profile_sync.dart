@@ -7,7 +7,7 @@ import 'user_profile_store.dart';
 ///
 /// The drawer, the home greeting and the profile screen all render the store
 /// directly, so the profile has to be fetched before they paint — otherwise
-/// they show the signed-out placeholder ("User" / "user@thinkpay.app") the
+/// they show the signed-out placeholder ("User" / "user@DayOne.app") the
 /// first time they are opened.
 class ProfileSync {
   ProfileSync._();

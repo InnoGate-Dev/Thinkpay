@@ -1,10 +1,10 @@
 import 'package:currency_country_picker/currency_country_picker.dart' as ccp;
 import 'package:flutter/material.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
-import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_scaffold.dart';
-import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_widgets.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/model/onboarding/onboarding_draft.dart';
+import 'package:DayOne/ui/pages/onboarding/widgets/onboarding_scaffold.dart';
+import 'package:DayOne/ui/pages/onboarding/widgets/onboarding_widgets.dart';
 
 /// Step 1 — country and currency, driven by `currency_country_picker`.
 ///
@@ -132,7 +132,7 @@ class _CountryStepState extends State<CountryStep> {
                 ),
                 dropdownColor: tc.surface2,
                 style: AppTypography.bodySm.copyWith(color: tc.text100),
-                items: List.generate(31, (index) => index + 1)
+                items: List.generate(28, (index) => index + 1)
                     .map((day) => DropdownMenuItem<int>(
                           value: day,
                           child: Text('Day $day of each month'),

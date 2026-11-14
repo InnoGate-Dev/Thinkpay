@@ -1,5 +1,5 @@
 
-import 'package:Thinkpay/model/userModel.dart';
+import 'package:DayOne/model/userModel.dart';
 
 class Post {
   final int id;

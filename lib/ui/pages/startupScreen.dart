@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:Thinkpay/core/utils/number_format.dart';
-import 'package:Thinkpay/ui/component/amount_text.dart';
+import 'package:DayOne/core/utils/number_format.dart';
+import 'package:DayOne/ui/component/amount_text.dart';
 
 /// DayOne – redesigned startup screen.
 ///

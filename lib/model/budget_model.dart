@@ -1,4 +1,4 @@
-import 'package:Thinkpay/model/transaction_model.dart';
+import 'package:DayOne/model/transaction_model.dart';
 
 /// A budget category as displayed on the Finance page.
 ///

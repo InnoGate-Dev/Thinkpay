@@ -17,7 +17,7 @@ class UserProfileStore extends ChangeNotifier {
 
   // ── Profile fields ─────────────────────────────────────────────────────────
   String name     = 'User';
-  String email    = 'user@thinkpay.app';
+  String email    = 'user@DayOne.app';
   String phone    = '';
   String bio      = '';
   DateTime? birthday;
@@ -139,7 +139,7 @@ class UserProfileStore extends ChangeNotifier {
   /// after a logout or an account deletion.
   void clear() {
     name       = 'User';
-    email      = 'user@thinkpay.app';
+    email      = 'user@DayOne.app';
     phone      = '';
     bio        = '';
     birthday   = null;

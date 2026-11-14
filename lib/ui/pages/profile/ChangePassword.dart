@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/errors/exceptions.dart';
-import 'package:Thinkpay/core/repository/userRepo.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/errors/exceptions.dart';
+import 'package:DayOne/core/repository/userRepo.dart';
 
 class ChangePasswordPage extends StatefulWidget {
   const ChangePasswordPage({super.key});

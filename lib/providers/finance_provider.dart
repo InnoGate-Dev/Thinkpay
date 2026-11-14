@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:Thinkpay/model/budget_model.dart';
-import 'package:Thinkpay/model/chat_message_model.dart';
-import 'package:Thinkpay/model/financial_summary_model.dart';
-import 'package:Thinkpay/model/goal_model.dart';
-import 'package:Thinkpay/model/transaction_model.dart';
+import 'package:DayOne/model/budget_model.dart';
+import 'package:DayOne/model/chat_message_model.dart';
+import 'package:DayOne/model/financial_summary_model.dart';
+import 'package:DayOne/model/goal_model.dart';
+import 'package:DayOne/model/transaction_model.dart';
 
 class FinanceProvider extends ChangeNotifier {
   // ── Singleton ──────────────────────────────────────────────────────────────

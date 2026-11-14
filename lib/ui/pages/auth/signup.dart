@@ -1,16 +1,16 @@
-import 'package:Thinkpay/core/repository/userRepo.dart';
+import 'package:DayOne/core/repository/userRepo.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:Thinkpay/core/errors/exceptions.dart';
+import 'package:DayOne/core/errors/exceptions.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:Thinkpay/ui/component/google_auth_button.dart';
+import 'package:DayOne/ui/component/google_auth_button.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
-import 'package:Thinkpay/services/notification_service.dart';
+import 'package:DayOne/model/onboarding/onboarding_draft.dart';
+import 'package:DayOne/services/notification_service.dart';
 
 enum _UserRole { member, leader }
 

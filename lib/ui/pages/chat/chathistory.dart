@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/constant/theme_provider.dart';
-import 'package:Thinkpay/providers/user_profile_store.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/theme_provider.dart';
+import 'package:DayOne/providers/user_profile_store.dart';
 // Note: Adjust these page imports based on where your app handles main chat sessions
-import 'package:Thinkpay/ui/pages/profile/Profile.dart';
+import 'package:DayOne/ui/pages/profile/Profile.dart';
 
 class ChathistoryDrawer extends StatelessWidget {
   const ChathistoryDrawer({super.key});
