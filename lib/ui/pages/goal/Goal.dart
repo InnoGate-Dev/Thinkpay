@@ -1521,29 +1521,20 @@ class _GoalCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
 
-                // ── Progress bar ────────────────────────────────────────
+                const SizedBox(height: 14),
+
+                // ── Overall Progress section ─────────────────────────────
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: TweenAnimationBuilder<double>(
-                          key: ValueKey('card_${goal.id}_${goal.savedAmount}'),
-                          tween: Tween(begin: 0, end: goal.progress),
-                          duration: const Duration(milliseconds: 800),
-                          curve: Curves.easeOutCubic,
-                          builder: (_, value, _) => LinearProgressIndicator(
-                            value: value,
-                            minHeight: 6,
-                            backgroundColor: tc.text10,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              _accentColor,
-                            ),
-                          ),
-                        ),
+                    Text(
+                      'Target Progress',
+                      style: GoogleFonts.inter(
+                        color: tc.text70,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(width: 10),
                     Text(
                       '${(goal.progress * 100).toStringAsFixed(0)}%',
                       style: GoogleFonts.manrope(
@@ -1554,9 +1545,27 @@ class _GoalCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: TweenAnimationBuilder<double>(
+                    key: ValueKey('card_${goal.id}_${goal.savedAmount}'),
+                    tween: Tween(begin: 0, end: goal.progress),
+                    duration: const Duration(milliseconds: 800),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, value, _) => LinearProgressIndicator(
+                      value: value,
+                      minHeight: 6,
+                      backgroundColor: tc.text10,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        _accentColor,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
 
-                // ── Amounts row ─────────────────────────────────────────
+                // ── Overall Amounts row ─────────────────────────────────
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -1610,6 +1619,104 @@ class _GoalCard extends StatelessWidget {
                         ),
                         Text(
                           _fmt(goal.targetAmount),
+                          style: GoogleFonts.manrope(
+                            color: tc.text70,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 14),
+                Container(
+                  height: 1,
+                  color: tc.border.withValues(alpha: 0.5),
+                ),
+                const SizedBox(height: 12),
+
+                // ── Monthly Contribution Progress section ─────────────
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Monthly Contribution',
+                      style: GoogleFonts.inter(
+                        color: tc.text70,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      '${(goal.monthlyProgress * 100).toStringAsFixed(0)}%',
+                      style: GoogleFonts.manrope(
+                        color: tc.intelligenceAccent,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: TweenAnimationBuilder<double>(
+                    key: ValueKey(
+                      'card_monthly_${goal.id}_${goal.currentBalance}',
+                    ),
+                    tween: Tween(begin: 0, end: goal.monthlyProgress),
+                    duration: const Duration(milliseconds: 800),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, value, _) => LinearProgressIndicator(
+                      value: value,
+                      minHeight: 6,
+                      backgroundColor: tc.text10,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        tc.intelligenceAccent,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+
+                // ── Monthly Amounts row ────────────────────────────────
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Monthly Spent',
+                          style: GoogleFonts.inter(
+                            color: tc.text40,
+                            fontSize: 10,
+                          ),
+                        ),
+                        Text(
+                          _fmt(goal.currentBalance),
+                          style: GoogleFonts.manrope(
+                            color: tc.intelligenceAccent,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          'Expected Monthly',
+                          style: GoogleFonts.inter(
+                            color: tc.text40,
+                            fontSize: 10,
+                          ),
+                        ),
+                        Text(
+                          _fmt(goal.expectedMonthlySpend),
                           style: GoogleFonts.manrope(
                             color: tc.text70,
                             fontSize: 13,

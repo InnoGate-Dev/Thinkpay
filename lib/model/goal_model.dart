@@ -63,6 +63,10 @@ class GoalModel {
   double get progress =>
       targetAmount > 0 ? (savedAmount / targetAmount).clamp(0.0, 1.0) : 0.0;
   double get remaining => targetAmount - savedAmount;
+  double get monthlyProgress =>
+      expectedMonthlySpend > 0
+          ? (currentBalance / expectedMonthlySpend).clamp(0.0, 1.0)
+          : 0.0;
 
   /// Decode the [GoalType] from a composite ID string like "42_S", "7_I", "15_L".
   static GoalType _typeFromId(String id, {String? fallbackType}) {
