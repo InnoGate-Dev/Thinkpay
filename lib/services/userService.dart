@@ -50,12 +50,14 @@ class UserService {
     String country = '',
     String currency = '',
     String theme = '',
+    String timezone = '',
   }) async => await _apiClient.put(
         ApiEndpoints.profileConfig,
         data: {
           if (country.isNotEmpty) 'country': country,
           if (currency.isNotEmpty) 'currency': currency,
           if (theme.isNotEmpty) 'theme': theme,
+          if (timezone.isNotEmpty) 'timezone': timezone,
         },
       ) as Map<String, dynamic>;
 

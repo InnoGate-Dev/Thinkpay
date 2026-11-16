@@ -110,6 +110,15 @@ class GoalService {
     return _unwrap(response);
   }
 
+  /// Adds a contribution as a delta to both independently maintained balances.
+  Future<Map<String, dynamic>> addContribution(String id, String amount) async {
+    final response = await _apiClient.post(
+      ApiEndpoints.goalContributions(id),
+      data: {'amount': amount},
+    ) as Map<String, dynamic>;
+    return _unwrap(response);
+  }
+
   /// Deletes a goal by its composite string ID (e.g. "42_S").
   Future<void> deleteGoal(String id) async {
     await _apiClient.delete(ApiEndpoints.goalById(id));

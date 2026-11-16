@@ -22,6 +22,9 @@ class OnboardingDraft {
   /// Optional Firebase Cloud Messaging token for this device.
   String? fcmToken;
 
+  /// IANA timezone identifier, e.g. `Asia/Colombo`.
+  String? timezone;
+
   /// True when country, currency, and monthly pay day have been selected.
   bool get isProfileSetupComplete =>
       (country != null || countryName.isNotEmpty) &&
@@ -74,6 +77,7 @@ class OnboardingDraft {
     'currency_code': currencyCode,
     'monthly_pay_day': monthlyPayDay,
     'fcm_token': fcmToken,
+    'timezone': timezone,
     'incomes': incomes.map((e) => {'label': e.label, 'amount': e.amount}).toList(),
     'expenses': expenses.map((e) => {'label': e.label, 'amount': e.amount}).toList(),
     'cards': cards.map((e) => {'name': e.name, 'credit_limit': e.creditLimit, 'apr': e.apr, 'statement_day': e.statementDay, 'grace_days': e.graceDays, 'minimum_payment_percentage': e.minimumPaymentPercentage}).toList(),
@@ -87,6 +91,7 @@ class OnboardingDraft {
     currencyCode = json['currency_code']?.toString() ?? '';
     monthlyPayDay = (json['monthly_pay_day'] as num?)?.toInt();
     fcmToken = json['fcm_token']?.toString();
+    timezone = json['timezone']?.toString();
     List<Map<String, dynamic>> rows(String key) => (json[key] as List? ?? []).whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
     incomes..clear()..addAll(rows('incomes').map((e) => MoneyItem(label: e['label']?.toString() ?? '', amount: (e['amount'] as num?)?.toDouble() ?? 0)));
     expenses..clear()..addAll(rows('expenses').map((e) => MoneyItem(label: e['label']?.toString() ?? '', amount: (e['amount'] as num?)?.toDouble() ?? 0)));

@@ -19,8 +19,9 @@ class PolicyViewerPage extends StatefulWidget {
 }
 
 class _PolicyViewerPageState extends State<PolicyViewerPage> {
-  late final WebViewController _controller;
+  WebViewController? _controller;
   bool _isLoading = true;
+  String? _loadError;
 
   @override
   void initState() {
@@ -97,17 +98,28 @@ class _PolicyViewerPageState extends State<PolicyViewerPage> {
 
     try {
       final rawHtml = await rootBundle.loadString(widget.assetPath);
-      final htmlWithTheme = rawHtml.replaceFirst('<html lang="en">', '<html lang="en" data-theme="$theme">');
+      final htmlWithTheme = rawHtml.replaceFirst(
+        '<html lang="en">',
+        '<html lang="en" data-theme="$theme">',
+      );
       await controller.loadHtmlString(
         htmlWithTheme,
         baseUrl: 'file:///android_asset/flutter_assets/${widget.assetPath}',
       );
-    } catch (e) {
-      debugPrint('Error loading HTML asset: $e');
-      await controller.loadFlutterAsset(widget.assetPath);
+      if (!mounted) return;
+      setState(() {
+        _controller = controller;
+        _isLoading = false;
+      });
+    } catch (e, stackTrace) {
+      debugPrint('Error loading policy asset ${widget.assetPath}: $e');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!mounted) return;
+      setState(() {
+        _loadError = 'This document could not be loaded. Please try again.';
+        _isLoading = false;
+      });
     }
-
-    _controller = controller;
   }
 
   @override
@@ -138,7 +150,19 @@ class _PolicyViewerPageState extends State<PolicyViewerPage> {
       ),
       body: Stack(
         children: [
-          WebViewWidget(controller: _controller),
+          if (_controller case final controller?)
+            WebViewWidget(controller: controller)
+          else if (_loadError case final error?)
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  error,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: tc.text100),
+                ),
+              ),
+            ),
           if (_isLoading)
             Center(
               child: CircularProgressIndicator(

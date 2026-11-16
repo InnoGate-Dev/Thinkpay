@@ -19,6 +19,9 @@ class User {
   /// App appearance from `profile_config`: `light` or `dark`.
   final String? theme;
 
+  /// IANA time zone stored in `profile_config` (for example, `Asia/Colombo`).
+  final String? timezone;
+
   User({
     required this.id,
     required this.name,
@@ -31,6 +34,7 @@ class User {
     this.currency,
     this.monthlyPayDay,
     this.theme,
+    this.timezone,
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -52,6 +56,7 @@ class User {
       currency: _optionalText(json['currency']),
       monthlyPayDay: (json['monthly_pay_day'] as num?)?.toInt(),
       theme: _optionalText(json['theme']),
+      timezone: _optionalText(json['timezone']),
     );
   }
 
@@ -68,6 +73,7 @@ class User {
       'currency': currency,
       'monthly_pay_day': monthlyPayDay,
       'theme': theme,
+      'timezone': timezone,
     };
   }
 

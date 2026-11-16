@@ -12,6 +12,7 @@ import '../../core/constant/app_config.dart';
 import '../../core/constant/api_endpoints.dart';
 import '../../core/network/api_client.dart';
 import '../../model/onboarding/onboarding_draft.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 
 /// Repository that orchestrates auth, user profile, and leader operations.
 ///
@@ -153,13 +154,18 @@ class UserRepository {
     String country = '',
     String currency = '',
     String theme = '',
-  }) async => _parseUserResponse(
-        await _userService.updateProfileConfig(
+    String timezone = '',
+  }) async {
+    final effectiveTimezone = timezone.isNotEmpty
+        ? timezone
+        : (await FlutterTimezone.getLocalTimezone()).identifier;
+    return _parseUserResponse(await _userService.updateProfileConfig(
           country: country,
           currency: currency,
           theme: theme,
-        ),
-      );
+          timezone: effectiveTimezone,
+        ));
+  }
 
   /// Schedules the deletion of the account on the backend, then drops the local
   /// session so the app can never keep talking to the API with the token of a

@@ -98,7 +98,7 @@ class NotificationService {
     } else {
       print('Notification permission status: ${settings.authorizationStatus}');
       final token = await getFcmToken();
-      if (token != null) print('FCM Token: $token');
+     // if (token != null) print('FCM Token: $token');
     }
 
     // Initialize handlers even if permission is denied. This keeps the app

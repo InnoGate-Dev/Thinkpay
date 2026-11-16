@@ -119,23 +119,23 @@ class GoalRepository {
     await _goalService.deleteGoal(id);
   }
 
-  /// Adds [amount] to a goal's saved balance by updating the goal on the
-  /// backend (PUT /goals/{id}) with the new `actual_amount`.
+  /// Adds [amount] as a delta to both independently maintained goal balances.
   ///
   /// Returns the updated [GoalModel].
   Future<GoalModel> addAmountToGoal(String id, double amount, GoalModel current) async {
-    final newSaved =
-        (current.savedAmount + amount).clamp(0.0, current.targetAmount);
-    final raw = await _goalService.updateGoal(
+    final newSaved = current.savedAmount + amount;
+    final newCurrentBalance = current.currentBalance + amount;
+    final raw = await _goalService.addContribution(
       id,
-      name: current.name,
-      type: current.type.apiValue,
-      targetAmount: current.targetAmount.toStringAsFixed(2),
-      actualAmount: newSaved.toStringAsFixed(2),
-      expectedMonthlySpend: current.expectedMonthlySpend.toStringAsFixed(2),
-      isComplete: newSaved >= current.targetAmount,
+      amount.toStringAsFixed(2),
     );
-    return _parseGoal(raw, current.copyWith(savedAmount: newSaved));
+    return _parseGoal(
+      raw,
+      current.copyWith(
+        savedAmount: newSaved,
+        currentBalance: newCurrentBalance,
+      ),
+    );
   }
 
   // ── Categories ────────────────────────────────────────────────────────────

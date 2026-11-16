@@ -47,6 +47,7 @@ class ApiEndpoints {
   // Goals
   static const String goals = '/goals';
   static String goalById(String id) => '/goals/$id';
+  static String goalContributions(String id) => '/goals/$id/contributions';
 
   // Transactions
   static const String transactions = '/transactions';

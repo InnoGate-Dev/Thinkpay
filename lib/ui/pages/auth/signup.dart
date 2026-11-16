@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
 import 'package:Thinkpay/services/notification_service.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 
 enum _UserRole { member, leader }
 
@@ -284,13 +285,17 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
           // Refresh the device token immediately before building the profile
           // config payload, since notification initialization runs at startup.
           final fcmToken = await NotificationService().getFcmToken();
+          final localTimezone = await FlutterTimezone.getLocalTimezone();
+          draft.timezone = localTimezone.identifier;
           if (fcmToken?.trim().isNotEmpty == true) {
             draft.fcmToken = fcmToken!.trim();
-            await prefs.setString(
-              'onboarding_draft_v1',
-              jsonEncode(draft.toJson()),
-            );
           }
+          // Persist all refreshed onboarding values, including timezone, even
+          // when this device has no FCM token.
+          await prefs.setString(
+            'onboarding_draft_v1',
+            jsonEncode(draft.toJson()),
+          );
           await repository.submitOnboarding(
             draft: draft,
             name: name,

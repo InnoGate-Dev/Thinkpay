@@ -44,6 +44,7 @@ class GoalModel {
   final GoalType type;
   final double targetAmount;
   final double savedAmount;
+  final double currentBalance;
   final double expectedMonthlySpend;
   final DateTime createdAt;
 
@@ -53,6 +54,7 @@ class GoalModel {
     required this.type,
     required this.targetAmount,
     required this.savedAmount,
+    this.currentBalance = 0.0,
     this.expectedMonthlySpend = 0.0,
     required this.createdAt,
   });
@@ -116,13 +118,12 @@ class GoalModel {
       targetAmount:
           double.tryParse(json['target_amount']?.toString() ?? '0') ?? 0,
       savedAmount: double.tryParse(
-              (json['actual_amount'] ??
-                      json['current_balance'] ??
-                      json['saved_amount'] ??
-                      json['current_amount'])
+              (json['actual_amount'] ?? json['saved_amount'] ?? json['current_amount'])
                   ?.toString() ??
+                  json['current_balance']?.toString() ??
                   '0') ??
           0,
+      currentBalance: double.tryParse(json['current_balance']?.toString() ?? '0') ?? 0,
       expectedMonthlySpend: double.tryParse(
               json['expected_monthly_spend']?.toString() ?? '0') ??
           0,
@@ -155,6 +156,7 @@ class GoalModel {
     GoalType? type,
     double? targetAmount,
     double? savedAmount,
+    double? currentBalance,
     double? expectedMonthlySpend,
     DateTime? createdAt,
   }) {
@@ -164,6 +166,7 @@ class GoalModel {
       type: type ?? this.type,
       targetAmount: targetAmount ?? this.targetAmount,
       savedAmount: savedAmount ?? this.savedAmount,
+      currentBalance: currentBalance ?? this.currentBalance,
       expectedMonthlySpend: expectedMonthlySpend ?? this.expectedMonthlySpend,
       createdAt: createdAt ?? this.createdAt,
     );
