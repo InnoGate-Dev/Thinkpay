@@ -16,6 +16,10 @@ class LoanCard extends StatelessWidget {
     final tc = ThemeColors.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final progress = loan.progress;
+    final monthlyTarget = loan.monthlyPayment;
+    final monthlyProgress = monthlyTarget <= 0
+        ? 0.0
+        : (loan.currentMonthlyAmount / monthlyTarget).clamp(0.0, 1.0);
 
     return GestureDetector(
       onTap: onTap,
@@ -65,6 +69,30 @@ class LoanCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               child: LinearProgressIndicator(
                 value: progress,
+                minHeight: 6,
+                backgroundColor: tc.text10,
+                valueColor: AlwaysStoppedAnimation(tc.coreAction),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Monthly payment',
+                  style: GoogleFonts.inter(color: tc.text70, fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  '${fmtRs(loan.currentMonthlyAmount)} / ${fmtRs(monthlyTarget)}',
+                  style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: monthlyProgress,
                 minHeight: 6,
                 backgroundColor: tc.text10,
                 valueColor: AlwaysStoppedAnimation(tc.coreAction),
