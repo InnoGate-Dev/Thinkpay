@@ -26,6 +26,9 @@ class _AddLoanPageState extends State<AddLoanPage> {
   DateTime _startDate = DateTime.now();
   bool _submitting = false;
   String? _error;
+  double? _calculatedInterestRate;
+  bool _rateManuallyEdited = false;
+  bool _paymentManuallyEdited = false;
 
   @override
   void dispose() {
@@ -37,17 +40,62 @@ class _AddLoanPageState extends State<AddLoanPage> {
     super.dispose();
   }
 
-  /// Suggests a monthly payment from principal, rate & duration using a
-  /// simple flat-interest estimate. The field stays editable so the user
-  /// (or a more precise amortization calc down the line) can override it.
-  void _autoCalcPayment() {
-    final p = double.tryParse(_amountCtrl.text);
-    final r = double.tryParse(_rateCtrl.text);
-    final n = int.tryParse(_durationCtrl.text);
-    if (p == null || r == null || n == null || n <= 0) return;
-    final totalInterest = p * (r / 100);
-    final monthly = (p + totalInterest) / n;
-    _paymentCtrl.text = monthly.toStringAsFixed(2);
+  /// Derives the nominal annual rate from principal, installment and term.
+  /// The monthly rate is the solution to payment = P*r/(1-(1+r)^-n).
+  double? _impliedAnnualRate(double principal, double payment, int months) {
+    if (principal <= 0 || payment <= 0 || months <= 0) return null;
+    if (payment * months < principal) return null;
+    if ((payment * months - principal).abs() < 0.005) return 0;
+
+    double amountAt(double monthlyRate) {
+      final growth = (1 + monthlyRate).pow(months);
+      return payment * (1 - 1 / growth) / monthlyRate;
+    }
+
+    var low = 0.0;
+    var high = 1.0;
+    while (amountAt(high) > principal && high < 1e6) {
+      high *= 2;
+    }
+    for (var i = 0; i < 100; i++) {
+      final mid = (low + high) / 2;
+      if (amountAt(mid) > principal) {
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    return ((low + high) / 2) * 12 * 100;
+  }
+
+  void _suggestFromInputs({required bool rateWasEdited}) {
+    final principal = double.tryParse(_amountCtrl.text.trim());
+    final months = int.tryParse(_durationCtrl.text.trim());
+    if (principal == null || principal <= 0 || months == null || months <= 0) return;
+
+    if (rateWasEdited || (_rateManuallyEdited && !_paymentManuallyEdited)) {
+      final annualRate = double.tryParse(_rateCtrl.text.trim());
+      if (annualRate == null || annualRate < 0) return;
+      final monthlyRate = annualRate / 1200;
+      final payment = monthlyRate == 0
+          ? principal / months
+          : principal * monthlyRate / (1 - 1 / (1 + monthlyRate).pow(months));
+      _paymentCtrl.value = TextEditingValue(
+        text: payment.toStringAsFixed(2),
+        selection: TextSelection.collapsed(offset: payment.toStringAsFixed(2).length),
+      );
+      _paymentManuallyEdited = false;
+      return;
+    }
+
+    final payment = double.tryParse(_paymentCtrl.text.trim());
+    final rate = payment == null ? null : _impliedAnnualRate(principal, payment, months);
+    _calculatedInterestRate = rate;
+    _rateCtrl.value = TextEditingValue(
+      text: rate?.toStringAsFixed(2) ?? '',
+      selection: TextSelection.collapsed(offset: rate?.toStringAsFixed(2).length ?? 0),
+    );
+    _rateManuallyEdited = false;
   }
 
   Future<void> _submit() async {
@@ -108,7 +156,7 @@ class _AddLoanPageState extends State<AddLoanPage> {
               prefix: '$activeCurrencySymbol ',
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               validator: _reqNumber,
-              onChanged: (_) => setState(_autoCalcPayment),
+              onChanged: (_) => setState(() => _suggestFromInputs(rateWasEdited: false)),
             ),
             const SizedBox(height: 16),
 
@@ -122,10 +170,15 @@ class _AddLoanPageState extends State<AddLoanPage> {
                       _textField(
                         tc,
                         _rateCtrl,
-                        hint: '0',
+                        hint: '0.00',
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        suffix: '% p.a.',
                         validator: _reqNumber,
-                        onChanged: (_) => setState(_autoCalcPayment),
+                        onChanged: (_) {
+                          _rateManuallyEdited = true;
+                          _calculatedInterestRate = double.tryParse(_rateCtrl.text.trim());
+                          setState(() => _suggestFromInputs(rateWasEdited: true));
+                        },
                       ),
                     ],
                   ),
@@ -142,7 +195,7 @@ class _AddLoanPageState extends State<AddLoanPage> {
                         hint: '0',
                         keyboardType: TextInputType.number,
                         validator: _reqNumber,
-                        onChanged: (_) => setState(_autoCalcPayment),
+                        onChanged: (_) => setState(() => _suggestFromInputs(rateWasEdited: false)),
                       ),
                     ],
                   ),
@@ -159,11 +212,10 @@ class _AddLoanPageState extends State<AddLoanPage> {
               prefix: '$activeCurrencySymbol ',
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               validator: _reqNumber,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Auto-suggested from principal, rate & duration — adjust if needed.',
-              style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+              onChanged: (_) {
+                _paymentManuallyEdited = true;
+                setState(() => _suggestFromInputs(rateWasEdited: false));
+              },
             ),
             const SizedBox(height: 16),
 
@@ -236,19 +288,23 @@ class _AddLoanPageState extends State<AddLoanPage> {
     TextEditingController ctrl, {
     String? hint,
     String? prefix,
+    String? suffix,
     TextInputType? keyboardType,
     String? Function(String?)? validator,
     void Function(String)? onChanged,
+    bool readOnly = false,
   }) {
     return TextFormField(
       controller: ctrl,
       keyboardType: keyboardType,
       validator: validator,
       onChanged: onChanged,
+      readOnly: readOnly,
       style: GoogleFonts.manrope(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w600),
       decoration: InputDecoration(
         hintText: hint,
         prefixText: prefix,
+        suffixText: suffix,
         hintStyle: GoogleFonts.inter(color: tc.text20, fontSize: 13),
         filled: true,
         fillColor: tc.surface2,
@@ -263,7 +319,18 @@ class _AddLoanPageState extends State<AddLoanPage> {
 
   String? _reqNumber(String? v) {
     if (v == null || v.trim().isEmpty) return 'Required';
-    if (double.tryParse(v.trim()) == null) return 'Enter a valid number';
+    final number = double.tryParse(v.trim());
+    if (number == null || number < 0) return 'Enter a valid non-negative number';
     return null;
+  }
+}
+
+extension on double {
+  double pow(int exponent) {
+    var result = 1.0;
+    for (var i = 0; i < exponent; i++) {
+      result *= this;
+    }
+    return result;
   }
 }
