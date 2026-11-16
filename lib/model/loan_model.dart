@@ -40,6 +40,7 @@ class LoanModel {
     required this.interestRate,
     required this.loanDurationMonths,
     required this.monthlyPayment,
+    this.monthlyAmount,
     required this.startDate,
     required this.status,
     required this.createdAt,
@@ -54,6 +55,12 @@ class LoanModel {
   final double interestRate;
   final int loanDurationMonths;
   final double monthlyPayment;
+  /// Accumulated amount from recorded payments, when returned by the API.
+  final double? monthlyAmount;
+
+  /// Monthly amount currently shown for this loan. Older loans/APIs may omit
+  /// `monthly_amount`, so retain the scheduled payment as a fallback.
+  double get currentMonthlyAmount => monthlyAmount ?? monthlyPayment;
   final DateTime startDate;
   final LoanStatus status;
   final DateTime createdAt;
@@ -75,6 +82,9 @@ class LoanModel {
       interestRate: _parseDouble(json['interest_rate']),
       loanDurationMonths: _parseInt(json['loan_duration']),
       monthlyPayment: _parseDouble(json['loan_month_payment']),
+      monthlyAmount: json.containsKey('monthly_amount')
+          ? _parseDouble(json['monthly_amount'])
+          : null,
       startDate: _nullTime(json['sdate']) ?? DateTime.now(),
       status: LoanStatusX.fromApi(_nullString(json['loanstatus']) ?? 'ACTIVE'),
       createdAt: DateTime.tryParse(json['created_at'] as String? ?? '') ?? DateTime.now(),
@@ -102,6 +112,7 @@ class LoanModel {
     double? interestRate,
     int? loanDurationMonths,
     double? monthlyPayment,
+    double? monthlyAmount,
     DateTime? startDate,
     LoanStatus? status,
     DateTime? updatedAt,
@@ -115,6 +126,7 @@ class LoanModel {
       interestRate: interestRate ?? this.interestRate,
       loanDurationMonths: loanDurationMonths ?? this.loanDurationMonths,
       monthlyPayment: monthlyPayment ?? this.monthlyPayment,
+      monthlyAmount: monthlyAmount ?? this.monthlyAmount,
       startDate: startDate ?? this.startDate,
       status: status ?? this.status,
       createdAt: createdAt,
