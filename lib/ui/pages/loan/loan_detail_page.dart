@@ -70,8 +70,11 @@ class _LoanDetailPageState extends State<LoanDetailPage> with SingleTickerProvid
 
     setState(() {
       _loan = _loan.copyWith(payments: [..._loan.payments, result]);
-      _loadingPayments = false;
+      _loadingPayments = true;
     });
+    // The server may recalculate status or repayment fields after a payment.
+    // Reload the canonical record and payment history before displaying it.
+    await _loadPayments();
   }
 
   /// Opens the edit dialog; refreshes state if the user saved changes.

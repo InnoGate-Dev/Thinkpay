@@ -70,6 +70,10 @@ class ApiEndpoints {
   /// Entries charged to one card (`GET`, paginated).
   static String creditCardTransactionsByCard(int id) =>
       '/credit-cards/$id/transactions';
+  static String creditCardStatements(int id) => '/credit-cards/$id/statements';
+  static String generateCreditCardStatement(int id) => '/credit-cards/$id/statements/generate';
+  static String currentCreditCardStatement(int id) => '/credit-cards/$id/statements/current';
+  static String creditCardRepayments(int id) => '/credit-cards/$id/repayments';
 
   // goal transaction
 

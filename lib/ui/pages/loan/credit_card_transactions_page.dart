@@ -9,12 +9,9 @@ import '../../../model/credit_card_model.dart';
 import '../../../model/credit_card_transaction_model.dart';
 import '../../../model/transaction_model.dart';
 import '../../../util/credit_card_format.dart';
+import 'credit_card_repayment_page.dart';
 
-/// Full-screen history of every entry charged to one credit card.
-///
-/// Rows come from `GET /credit-cards/{id}/transactions`, which lists
-/// `creditcard_transactions` — the same rows the backend sums to build the
-/// card's used-credit figure, so the list and the progress bar always agree.
+
 class CreditCardTransactionsPage extends StatefulWidget {
   const CreditCardTransactionsPage({super.key, required this.card});
 
@@ -129,6 +126,12 @@ class _CreditCardTransactionsPageState extends State<CreditCardTransactionsPage>
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                 children: [
                   _LimitHeader(card: widget.card),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CreditCardRepaymentPage(card: widget.card))),
+                    icon: const Icon(Icons.credit_score_outlined),
+                    label: const Text('Statements & repayments'),
+                  ),
                   const SizedBox(height: 20),
                   Row(
                     children: [

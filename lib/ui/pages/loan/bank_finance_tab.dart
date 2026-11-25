@@ -9,11 +9,6 @@ import '../../component/pinned_fab.dart';
 import 'add_loan_page.dart';
 import 'loan_detail_page.dart';
 
-/// **Bank & Finance** tab of the loan section.
-///
-/// Owns the loan portfolio: overview card, tappable loan list, add / detail /
-/// swipe-to-delete actions. It intentionally has no [Scaffold] — the
-/// surrounding `LoanHubPage` provides the page chrome.
 class BankFinanceTab extends StatefulWidget {
   BankFinanceTab({super.key, LoanService? service})
       : service = service ?? LoanService();
@@ -26,6 +21,7 @@ class BankFinanceTab extends StatefulWidget {
 
 class _BankFinanceTabState extends State<BankFinanceTab> {
   late Future<List<LoanModel>> _future;
+  bool _refreshOnResume = false;
 
   @override
   void initState() {
@@ -49,7 +45,11 @@ class _BankFinanceTabState extends State<BankFinanceTab> {
     setState(() {
       _future = loans;
     });
-    await loans;
+    try {
+      await loans;
+    } catch (_) {
+      // The FutureBuilder presents the error state and lets the user retry.
+    }
   }
 
   Future<void> _openAddLoan() async {
@@ -65,8 +65,9 @@ class _BankFinanceTabState extends State<BankFinanceTab> {
       context,
       MaterialPageRoute(builder: (_) => LoanDetailPage(loan: loan, service: widget.service)),
     );
-    // Always refresh — the loan may have been edited or deleted.
-    _refresh();
+    // Always refresh — payments, edits and deletes can all change derived
+    // values, which are based on the server's repayment rows.
+    if (mounted) await _refresh();
   }
 
   /// Inline swipe-to-delete: confirms then calls the API; refreshes on success.

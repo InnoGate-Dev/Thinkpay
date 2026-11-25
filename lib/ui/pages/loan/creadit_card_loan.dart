@@ -10,18 +10,6 @@ import '../../component/pinned_fab.dart';
 import '../finance/creditcardDetails.dart';
 import 'credit_card_transactions_page.dart';
 
-/// **Credit Card** tab of the loan section — the credit-card loan portfolio.
-///
-/// Every card is treated as a loan against its limit:
-///  • a portfolio hero sums limit / used / available across all cards
-///  • each card shows how much of its limit is used with a progress bar
-///  • tapping a card opens its card-transaction history
-///    ([CreditCardTransactionsPage]) — the same `creditcard_transactions` rows
-///    the backend sums to build the used-credit figure, so the numbers always
-///    agree
-///  • ⋮ / swipe edits or deletes, + adds a card
-///
-/// Deliberately has no [Scaffold]: `LoanHubPage` already renders the page
 /// chrome and hosts this view inside its `TabBarView`.
 class CreditCardLoanView extends StatefulWidget {
   CreditCardLoanView({super.key, CreditCardService? service})
@@ -105,7 +93,7 @@ class _CreditCardLoanViewState extends State<CreditCardLoanView> {
         builder: (_) => CreditCardTransactionsPage(card: card),
       ),
     );
-    await _reload();
+    if (mounted) await _reload();
   }
 
   @override
