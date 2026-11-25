@@ -1,4 +1,4 @@
-import 'package:Thinkpay/core/constant/api_endpoints.dart';
+import 'package:DayOne/core/constant/api_endpoints.dart';
 import '../core/network/api_client.dart';
 
 class Goaltrasectionservice {

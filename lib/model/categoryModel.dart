@@ -1,5 +1,5 @@
-import 'package:Thinkpay/model/budget_model.dart';
-import 'package:Thinkpay/model/transaction_model.dart';
+import 'package:DayOne/model/budget_model.dart';
+import 'package:DayOne/model/transaction_model.dart';
 
 /// Mirrors the backend's `TransactionTypeEnum` — values must stay uppercase
 /// to match what the Go service accepts and returns.

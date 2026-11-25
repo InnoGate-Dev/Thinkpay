@@ -1,5 +1,5 @@
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/model/news_model.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/model/news_model.dart';
 import 'package:flutter/material.dart';
 
 class NewsDetailsPage extends StatelessWidget {

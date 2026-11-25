@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/ui/component/community_post_card.dart';
-import 'package:Thinkpay/ui/pages/community/comments_sheet.dart';
-import 'package:Thinkpay/ui/pages/community/create_post_sheet.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/ui/component/community_post_card.dart';
+import 'package:DayOne/ui/pages/community/comments_sheet.dart';
+import 'package:DayOne/ui/pages/community/create_post_sheet.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Full community profile page with Posts and About tabs.

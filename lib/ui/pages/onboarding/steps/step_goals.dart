@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/model/goal_model.dart';
-import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
-import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_scaffold.dart';
-import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_widgets.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/model/goal_model.dart';
+import 'package:DayOne/model/onboarding/onboarding_draft.dart';
+import 'package:DayOne/ui/pages/onboarding/widgets/onboarding_scaffold.dart';
+import 'package:DayOne/ui/pages/onboarding/widgets/onboarding_widgets.dart';
 
 /// Step 6 — goals.
 class GoalsStep extends StatefulWidget {

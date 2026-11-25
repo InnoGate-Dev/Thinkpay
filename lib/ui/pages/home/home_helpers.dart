@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:Thinkpay/core/utils/number_format.dart';
+import 'package:DayOne/core/utils/number_format.dart';
 
 String _dateStr(DateTime d) {
   final now = DateTime.now();

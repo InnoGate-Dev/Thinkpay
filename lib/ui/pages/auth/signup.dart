@@ -1,16 +1,17 @@
-import 'package:Thinkpay/core/repository/userRepo.dart';
+import 'dart:async';
+import 'package:DayOne/core/repository/userRepo.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:Thinkpay/core/errors/exceptions.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/errors/exceptions.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:Thinkpay/ui/component/google_auth_button.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
-import 'package:Thinkpay/services/notification_service.dart';
+import 'package:DayOne/model/onboarding/onboarding_draft.dart';
+import 'package:DayOne/services/notification_service.dart';
+import 'package:DayOne/ui/component/google_auth_button.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 
 enum _UserRole { member, leader }
@@ -39,53 +40,6 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
 
   late AnimationController _leaderCardController;
   late Animation<double> _leaderCardAnimation;
-
-  Future<void> _handleSignup() async {
-    if (!_formKey.currentState!.validate()) return;
-    setState(() => _isLoading = true);
-    try {
-      final response = await UserRepository().register(
-        name: _nameController.text.trim(),
-        email: _emailController.text.trim(),
-        password: _passwordController.text,
-        birthday: _birthday!,
-        isLeader: _selectedRole == _UserRole.leader,
-        socialMediaChannelName:
-            _selectedRole == _UserRole.leader &&
-                    _socialMediaController.text.trim().isNotEmpty
-                ? _socialMediaController.text.trim()
-                : null,
-      );
-      debugPrint('SIGNUP: registration completed for ${_nameController.text.trim()}');
-      if(!mounted) return;
-      if(response.token.isNotEmpty){
-         Navigator.pushReplacementNamed(context, '/onboarding');
-        // if(_selectedRole == _UserRole.leader){
-        //   Navigator.pushNamed(context, '/create-community');
-        // }else{
-        //   Navigator.pushReplacementNamed(context, '/onboarding');
-        // }
-      }else{
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sign-up failed: empty token received.'),
-            duration: Duration(seconds: 6),
-          ),
-        );
-      }
-    } on ApiException catch (e) {
-      debugPrint('SIGNUP API ERROR: $e');
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.message),
-          duration: const Duration(seconds: 6),
-        ),
-      );
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
-  }
 
   Future<void> _handleGoogleLogin() async {
     setState(() => _isLoading = true);
@@ -123,6 +77,14 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
       if (!mounted) return;
 
       if (response.token.isNotEmpty) {
+        unawaited(NotificationService().configureDailyTransactionReminder());
+        try {
+          final tz = (await FlutterTimezone.getLocalTimezone()).identifier;
+          await UserRepository().updateProfileConfig(timezone: tz);
+        } catch (e) {
+          debugPrint('Failed to save timezone in profile config: $e');
+        }
+        if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/onboarding');
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -156,8 +118,6 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
       if (mounted) setState(() => _isLoading = false);
     }
   }
-    
-
   @override
   void initState() {
     super.initState();
@@ -273,7 +233,6 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
         }
       }
 
-     // debugPrint('SIGNUP: registration completed for ${_nameController.text.trim()}');
       if (!mounted) return;
       if (temporaryToken.isNotEmpty) {
         final savedDraft = prefs.getString('onboarding_draft_v1');
@@ -285,17 +244,13 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
           // Refresh the device token immediately before building the profile
           // config payload, since notification initialization runs at startup.
           final fcmToken = await NotificationService().getFcmToken();
-          final localTimezone = await FlutterTimezone.getLocalTimezone();
-          draft.timezone = localTimezone.identifier;
           if (fcmToken?.trim().isNotEmpty == true) {
             draft.fcmToken = fcmToken!.trim();
+            await prefs.setString(
+              'onboarding_draft_v1',
+              jsonEncode(draft.toJson()),
+            );
           }
-          // Persist all refreshed onboarding values, including timezone, even
-          // when this device has no FCM token.
-          await prefs.setString(
-            'onboarding_draft_v1',
-            jsonEncode(draft.toJson()),
-          );
           await repository.submitOnboarding(
             draft: draft,
             name: name,
@@ -308,6 +263,15 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
         // Registration returns a short-lived onboarding token. Sign in after
         // onboarding to replace it with the normal session token.
         await repository.login(email: email, password: _passwordController.text);
+        unawaited(NotificationService().configureDailyTransactionReminder());
+        
+        try {
+          final tz = (await FlutterTimezone.getLocalTimezone()).identifier;
+          await repository.updateProfileConfig(timezone: tz);
+        } catch (e) {
+          debugPrint('Failed to save timezone in profile config: $e');
+        }
+
         await prefs.remove('onboarding_draft_v1');
         await prefs.remove('pending_onboarding_token_v1');
         await prefs.remove('pending_onboarding_complete_v1');
@@ -439,44 +403,6 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                   ],
                 ),
                 const SizedBox(height: 24),
-                // Text(
-                //   'Join a focused community building better financial habits together.',
-                //   style: AppTypography.bodyMd.copyWith(color: tc.text70),
-                // ),
-                // const SizedBox(height: 32),
-
-                // // ── Role Selector ──────────────────────────────────────────
-                // Text(
-                //   'I want to join as',
-                //   style: AppTypography.bodySm.copyWith(
-                //     color: tc.text70,
-                //     fontWeight: FontWeight.w600,
-                //   ),
-                // ),
-                // const SizedBox(height: 12),
-                // Row(
-                //   children: [
-                //     Expanded(
-                //       child: _RoleChip(
-                //         label: 'Member',
-                //         icon: Icons.person_rounded,
-                //         isSelected: _selectedRole == _UserRole.member,
-                //         onTap: () => _selectRole(_UserRole.member),
-                //         tc: tc,
-                //       ),
-                //     ),
-                //     const SizedBox(width: 12),
-                //     Expanded(
-                //       child: _RoleChip(
-                //         label: 'Community Leader',
-                //         icon: Icons.group_rounded,
-                //         isSelected: _selectedRole == _UserRole.leader,
-                //         onTap: () => _selectRole(_UserRole.leader),
-                //         tc: tc,
-                //       ),
-                //     ),
-                //   ],
-                // ),
 
                 // ── Leader Info Card (animated) ────────────────────────────
                 SizeTransition(
@@ -678,8 +604,6 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                   ),
                 ),
                 const SizedBox(height: 24),
-
-
 
                 Center(
                   child: Text.rich(

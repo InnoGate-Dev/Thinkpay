@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/model/onboarding/onboarding_draft.dart';
-import 'package:Thinkpay/ui/pages/onboarding/widgets/onboarding_widgets.dart';
-import 'package:Thinkpay/util/credit_card_format.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/model/onboarding/onboarding_draft.dart';
+import 'package:DayOne/ui/pages/onboarding/widgets/onboarding_widgets.dart';
+import 'package:DayOne/util/credit_card_format.dart';
 
 /// Opens the card editor. Pops with the saved [CardDraft], or null on cancel.
 Future<CardDraft?> showCardEditorSheet({

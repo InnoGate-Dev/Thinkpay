@@ -1,4 +1,4 @@
-package com.example.thinkpay
+package com.example.DayOne
 
 import io.flutter.embedding.android.FlutterActivity
 

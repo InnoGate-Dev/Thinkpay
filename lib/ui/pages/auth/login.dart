@@ -1,11 +1,14 @@
-import 'package:Thinkpay/core/repository/userRepo.dart';
-import 'package:Thinkpay/providers/profile_sync.dart';
+import 'dart:async';
+
+import 'package:DayOne/core/repository/userRepo.dart';
+import 'package:DayOne/providers/profile_sync.dart';
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:Thinkpay/core/errors/exceptions.dart';
-import 'package:Thinkpay/ui/component/google_auth_button.dart';
+import 'package:DayOne/core/errors/exceptions.dart';
+import 'package:DayOne/ui/component/google_auth_button.dart';
+import 'package:DayOne/services/notification_service.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -73,6 +76,7 @@ class _LoginState extends State<Login> {
       );
       if (!mounted) return;
       if (response.token.isNotEmpty) {
+        unawaited(NotificationService().configureDailyTransactionReminder());
         await _enterApp(response.deletionCancelled);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -151,6 +155,7 @@ class _LoginState extends State<Login> {
       if (!mounted) return;
 
       if (response.token.isNotEmpty) {
+        unawaited(NotificationService().configureDailyTransactionReminder());
         await _enterApp(response.deletionCancelled);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(

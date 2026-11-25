@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/constant/theme_provider.dart';
-import 'package:Thinkpay/providers/finance_provider.dart';
-import 'package:Thinkpay/providers/profile_sync.dart';
-import 'package:Thinkpay/providers/user_profile_store.dart';
-import 'package:Thinkpay/ui/pages/profile/ChangePassword.dart';
-import 'package:Thinkpay/ui/pages/profile/EditProfile.dart';
-import 'package:Thinkpay/ui/pages/profile/profile_settings.dart';
-import 'package:Thinkpay/ui/pages/profile/profile_widgets.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/theme_provider.dart';
+import 'package:DayOne/providers/finance_provider.dart';
+import 'package:DayOne/providers/profile_sync.dart';
+import 'package:DayOne/providers/user_profile_store.dart';
+import 'package:DayOne/ui/pages/profile/ChangePassword.dart';
+import 'package:DayOne/ui/pages/profile/EditProfile.dart';
+import 'package:DayOne/ui/pages/profile/profile_settings.dart';
+import 'package:DayOne/ui/pages/profile/profile_widgets.dart';
 
 import 'datepicker.dart';
 
@@ -295,7 +295,7 @@ class _ProfileState extends State<Profile> {
                 const SizedBox(height: AppSpacing.md),
                 Center(
                   child: Text(
-                    'DayOne · ThinkPay',
+                    'DayOne · DayOne',
                     style: AppTypography.labelCaps.copyWith(
                       color: tc.text20,
                       fontSize: 10,

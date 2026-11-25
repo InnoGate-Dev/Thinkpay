@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 import '../../../core/errors/exceptions.dart';
 import '../../../core/utils/number_format.dart';
 import '../../../model/credit_card_model.dart';

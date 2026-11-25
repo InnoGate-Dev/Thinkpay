@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/utils/number_format.dart';
-import 'package:Thinkpay/providers/user_profile_store.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/utils/number_format.dart';
+import 'package:DayOne/providers/user_profile_store.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Profile building blocks

@@ -1,10 +1,14 @@
 import '../core/constant/api_endpoints.dart';
 import '../core/constant/app_config.dart';
 import '../core/network/api_client.dart';
+import '../core/storage/token_storage.dart';
 import '../firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -61,6 +65,10 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 class NotificationService {
   static const String _channelId = 'high_importance_channel';
   static const String _channelName = 'High Importance Notifications';
+  static const int _dailyTransactionReminderId = 800;
+  static const String _dailyTransactionReminderTitle = 'Daily transaction reminder';
+  static const String _dailyTransactionReminderMessage =
+      'Take a moment to update today’s transactions.';
 
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _localNotifications = FlutterLocalNotificationsPlugin();
@@ -163,6 +171,80 @@ class NotificationService {
         }
       }
     });
+
+    if (allowed) {
+      await configureDailyTransactionReminder();
+    }
+  }
+
+  /// Schedules the daily 8 PM transaction reminder and stores one reminder
+  /// record for the signed-in user on the backend.
+  ///
+  /// The notification uses a stable local ID, so repeated calls replace the
+  /// existing schedule instead of creating additional daily notifications.
+  Future<void> configureDailyTransactionReminder() async {
+    try {
+      final token = await TokenStorage().getToken();
+      if (token == null || token.isEmpty) return;
+
+      tz_data.initializeTimeZones();
+      final timezone = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(timezone.identifier));
+
+      final now = tz.TZDateTime.now(tz.local);
+      var scheduledDate = tz.TZDateTime(
+        tz.local,
+        now.year,
+        now.month,
+        now.day,
+        20,
+      );
+      if (!scheduledDate.isAfter(now)) {
+        scheduledDate = tz.TZDateTime(
+          tz.local,
+          now.year,
+          now.month,
+          now.day + 1,
+          20,
+        );
+      }
+
+      await _localNotifications.zonedSchedule(
+        _dailyTransactionReminderId,
+        _dailyTransactionReminderTitle,
+        _dailyTransactionReminderMessage,
+        scheduledDate,
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelId,
+            _channelName,
+            channelDescription: 'Daily reminder to update transactions',
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+
+      final existingNotifications = await fetchNotifications();
+      final reminderAlreadyStored = existingNotifications.any((item) {
+        if (item is! Map) return false;
+        return item['title'] == _dailyTransactionReminderTitle &&
+            item['type'] == 'reminder';
+      });
+      if (!reminderAlreadyStored) {
+        await createNotification(
+          title: _dailyTransactionReminderTitle,
+          message: _dailyTransactionReminderMessage,
+          type: 'reminder',
+        );
+      }
+    } catch (e) {
+      // Reminder setup must not prevent sign-in or app startup.
+      print('Error configuring daily transaction reminder: $e');
+    }
   }
 
   bool _notificationsAllowed(AuthorizationStatus status) =>

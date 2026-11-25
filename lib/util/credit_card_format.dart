@@ -1,8 +1,8 @@
 // ── Formatting & date helpers shared across the credit card feature ──────────
 
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/utils/number_format.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/utils/number_format.dart';
 
 const List<String> _months = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',

@@ -22,6 +22,7 @@ class AuthService {
     required String email,
     required String password,
     required String birthday,
+    required String timezone,
     bool isLeader = false,
     String? socialMediaChannelName,
   }) async {
@@ -30,6 +31,7 @@ class AuthService {
       'email': email,
       'password': password,
       'birthday': birthday,
+      'timezone': timezone,
       'is_leader': isLeader,
       'social_media_channel_name': socialMediaChannelName,
     }..removeWhere((_, v) => v == null);

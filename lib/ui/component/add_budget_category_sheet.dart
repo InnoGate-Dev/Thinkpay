@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/errors/exceptions.dart';
-import 'package:Thinkpay/core/repository/categoryRepo.dart';
-import 'package:Thinkpay/core/utils/number_format.dart';
-import 'package:Thinkpay/model/budget_model.dart';
-import 'package:Thinkpay/model/categoryModel.dart';
-import 'package:Thinkpay/model/transaction_model.dart';
-import 'package:Thinkpay/providers/finance_provider.dart';
+import 'package:DayOne/core/errors/exceptions.dart';
+import 'package:DayOne/core/repository/categoryRepo.dart';
+import 'package:DayOne/core/utils/number_format.dart';
+import 'package:DayOne/model/budget_model.dart';
+import 'package:DayOne/model/categoryModel.dart';
+import 'package:DayOne/model/transaction_model.dart';
+import 'package:DayOne/providers/finance_provider.dart';
 
 import '../../core/constant/app_colors.dart';
 

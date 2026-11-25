@@ -49,6 +49,7 @@ class UserRepository {
       email: email,
       password: password,
       birthday: birthday.toUtc().toIso8601String(),
+      timezone: (await FlutterTimezone.getLocalTimezone()).identifier,
       isLeader: isLeader,
       socialMediaChannelName: socialMediaChannelName,
     );
@@ -56,6 +57,9 @@ class UserRepository {
   }
 
   Future<void> submitOnboarding({required OnboardingDraft draft, required String name, required DateTime birthday, required String temporaryToken}) async {
+    final timezone = draft.timezone?.trim().isNotEmpty == true
+        ? draft.timezone!.trim()
+        : (await FlutterTimezone.getLocalTimezone()).identifier;
     final categories = <Map<String, dynamic>>[
       ...draft.incomes.map((e) => {'name': e.label, 'type': 'INCOME', 'actual_amount': '0.00', 'expected_amount': e.amount.toStringAsFixed(2)}),
       ...draft.expenses.map((e) => {'name': e.label, 'type': 'EXPENSE', 'actual_amount': '0.00', 'expected_amount': e.amount.toStringAsFixed(2)}),
@@ -67,6 +71,7 @@ class UserRepository {
           'country': draft.countryName.trim(),
         if (draft.currencyCode.trim().isNotEmpty)
           'currency': draft.currencyCode.trim().toUpperCase(),
+        'timezone': timezone,
         if (draft.monthlyPayDay != null)
           'monthly_pay_day': draft.monthlyPayDay,
         if (draft.fcmToken?.trim().isNotEmpty == true)

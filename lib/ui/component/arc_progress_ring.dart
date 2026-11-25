@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 
 class ArcProgressRing extends StatelessWidget {
   const ArcProgressRing({super.key, required this.pct, this.size = 80, this.label = 'paid'});

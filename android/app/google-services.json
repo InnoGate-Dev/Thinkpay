@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:499963627211:android:7b7b71bcafbd94e5b0fd4e",
         "android_client_info": {
-          "package_name": "com.example.thinkpay"
+          "package_name": "com.example.DayOne"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "499963627211-shdh7t8m7eeniggc050ed16nf556pdpm.apps.googleusercontent.comm",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.thinkpay",
+            "package_name": "com.example.DayOne",
             "certificate_hash": "206ef7c2d143bd39107bc1225b9468a3f36bc484"
           }
         },
@@ -42,7 +42,7 @@
               "client_id": "499963627211-b1q2dnd2fhqjvbdvhce18tmk98stojg6.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.thinkpay"
+                "bundle_id": "com.example.DayOne"
               }
             }
           ]

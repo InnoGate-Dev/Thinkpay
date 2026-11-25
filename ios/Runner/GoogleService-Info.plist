@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.thinkpay</string>
+	<string>com.example.DayOne</string>
 	<key>PROJECT_ID</key>
 	<string>dayone-78b6c</string>
 	<key>STORAGE_BUCKET</key>

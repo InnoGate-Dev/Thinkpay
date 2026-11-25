@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 
 /// Bottom sheet for a community leader to create a new post.
 class CreatePostSheet extends StatefulWidget {

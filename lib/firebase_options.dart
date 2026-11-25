@@ -64,6 +64,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'dayone-78b6c.firebasestorage.app',
     androidClientId: '499963627211-28gj313me34jfa5mgg50qfq4mduhc1e7.apps.googleusercontent.com',
     iosClientId: '499963627211-b1q2dnd2fhqjvbdvhce18tmk98stojg6.apps.googleusercontent.com',
-    iosBundleId: 'com.example.thinkpay',
+    iosBundleId: 'com.example.DayOne',
   );
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 
 /// Frame shared by every onboarding step: progress header, scrolling body and a
 /// sticky footer that rides above the keyboard.

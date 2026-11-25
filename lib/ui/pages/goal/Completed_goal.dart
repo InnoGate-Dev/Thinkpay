@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/repository/goalRepo.dart';
-import 'package:Thinkpay/core/utils/number_format.dart';
-import 'package:Thinkpay/model/goal_model.dart';
-import 'package:Thinkpay/providers/finance_provider.dart';
-import 'package:Thinkpay/ui/component/add_goal_sheet.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/repository/goalRepo.dart';
+import 'package:DayOne/core/utils/number_format.dart';
+import 'package:DayOne/model/goal_model.dart';
+import 'package:DayOne/providers/finance_provider.dart';
+import 'package:DayOne/ui/component/add_goal_sheet.dart';
 
 class CompletedGoalPage extends StatefulWidget {
   const CompletedGoalPage({super.key, this.isEmbedded = false});

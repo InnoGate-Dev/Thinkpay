@@ -1,19 +1,19 @@
 
-import 'package:Thinkpay/model/categoryModel.dart';
-import 'package:Thinkpay/model/credit_card_model.dart';
-import 'package:Thinkpay/model/credit_card_transaction_model.dart';
-import 'package:Thinkpay/model/goal_model.dart';
-import 'package:Thinkpay/model/loan_model.dart';
+import 'package:DayOne/model/categoryModel.dart';
+import 'package:DayOne/model/credit_card_model.dart';
+import 'package:DayOne/model/credit_card_transaction_model.dart';
+import 'package:DayOne/model/goal_model.dart';
+import 'package:DayOne/model/loan_model.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/core/utils/number_format.dart';
-import 'package:Thinkpay/model/transaction_model.dart';
-import 'package:Thinkpay/providers/finance_provider.dart';
-import 'package:Thinkpay/ui/component/add_transaction_sheet.dart';
-import 'package:Thinkpay/ui/component/amount_text.dart';
-import 'package:Thinkpay/ui/component/transaction_detail_sheet.dart';
-import 'package:Thinkpay/ui/component/transaction_edit_sheet.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/core/utils/number_format.dart';
+import 'package:DayOne/model/transaction_model.dart';
+import 'package:DayOne/providers/finance_provider.dart';
+import 'package:DayOne/ui/component/add_transaction_sheet.dart';
+import 'package:DayOne/ui/component/amount_text.dart';
+import 'package:DayOne/ui/component/transaction_detail_sheet.dart';
+import 'package:DayOne/ui/component/transaction_edit_sheet.dart';
 
 import '../../../core/repository/categoryRepo.dart';
 import '../../../core/repository/creditCardRepo.dart';

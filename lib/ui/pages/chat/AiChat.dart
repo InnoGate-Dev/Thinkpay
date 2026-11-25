@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/model/chat_message_model.dart';
-import 'package:Thinkpay/providers/finance_provider.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/model/chat_message_model.dart';
+import 'package:DayOne/providers/finance_provider.dart';
 
 import '../../component/navbar.dart';
 import 'chathistory.dart';

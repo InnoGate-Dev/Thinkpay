@@ -1,12 +1,12 @@
-import 'package:Thinkpay/ui/pages/goal/Goal.dart';
+import 'package:DayOne/ui/pages/goal/Goal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constant/app_colors.dart';
 
-import 'package:Thinkpay/ui/pages/chat/AiChat.dart';
-import 'package:Thinkpay/ui/pages/home/home.dart';
-import 'package:Thinkpay/ui/pages/home/drawersection.dart';
+import 'package:DayOne/ui/pages/chat/AiChat.dart';
+import 'package:DayOne/ui/pages/home/home.dart';
+import 'package:DayOne/ui/pages/home/drawersection.dart';
 
 import '../pages/finance/finacedashboard.dart';
 import '../pages/loan/loan_hub_page.dart';
@@ -120,7 +120,7 @@ class _AppShellState extends State<AppShell>
         child: AnimatedOpacity(
           duration: const Duration(milliseconds: 200),
           opacity: _drawerOpen ? 0.0 : 1.0,
-          child: _ThinkPayNavBar(
+          child: _DayOneNavBar(
             currentIndex: _currentIndex,
             onTap: _onTabTapped,
           ),
@@ -131,8 +131,8 @@ class _AppShellState extends State<AppShell>
 }
 
 // ── Nav bar ───────────────────────────────────────────────────────────────────
-class _ThinkPayNavBar extends StatelessWidget {
-  const _ThinkPayNavBar({required this.currentIndex, required this.onTap});
+class _DayOneNavBar extends StatelessWidget {
+  const _DayOneNavBar({required this.currentIndex, required this.onTap});
 
   final int currentIndex;
   final ValueChanged<int> onTap;

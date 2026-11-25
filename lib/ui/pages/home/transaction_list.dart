@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
-import 'package:Thinkpay/model/transaction_model.dart';
-import 'package:Thinkpay/ui/pages/home/trasectiontitle.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:DayOne/model/transaction_model.dart';
+import 'package:DayOne/ui/pages/home/trasectiontitle.dart';
 
 // ── Transaction list (flush grouped style) ────────────────────────────────────
 class TransactionList extends StatelessWidget {

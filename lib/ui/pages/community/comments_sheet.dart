@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:Thinkpay/core/constant/app_colors.dart';
+import 'package:DayOne/core/constant/app_colors.dart';
 
 /// Bottom sheet that shows comments for a post and allows adding a new one.
 class CommentsSheet extends StatefulWidget {

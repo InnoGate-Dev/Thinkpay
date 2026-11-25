@@ -14,8 +14,8 @@ import '../../model/loan_model.dart';
 import '../../services/creditCardService.dart';
 import '../../services/creditCardTransactionService.dart';
 import '../../util/credit_card_format.dart';
-import 'package:Thinkpay/model/transaction_model.dart';
-import 'package:Thinkpay/providers/finance_provider.dart';
+import 'package:DayOne/model/transaction_model.dart';
+import 'package:DayOne/providers/finance_provider.dart';
 import 'add_goal_sheet.dart';
 
 // ── Transfer destination discriminator ────────────────────────────────────────

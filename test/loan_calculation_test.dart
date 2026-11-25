@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:Thinkpay/ui/pages/loan/add_loan_page.dart';
+import 'package:DayOne/ui/pages/loan/add_loan_page.dart';
 
 void main() {
   testWidgets('auto-calculates monthly payment when rate and duration are entered', (tester) async {

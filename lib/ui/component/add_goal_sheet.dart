@@ -1,12 +1,12 @@
-import 'package:Thinkpay/core/repository/goalTrasection.dart';
+import 'package:DayOne/core/repository/goalTrasection.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constant/app_colors.dart';
 import '../../core/utils/number_format.dart';
 import '../../core/repository/goalRepo.dart';
 import 'amount_text.dart';
-import 'package:Thinkpay/model/goal_model.dart';
-import 'package:Thinkpay/providers/finance_provider.dart';
+import 'package:DayOne/model/goal_model.dart';
+import 'package:DayOne/providers/finance_provider.dart';
 import 'package:lottie/lottie.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // Add / Edit Goal Bottom Sheet
