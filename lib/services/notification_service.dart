@@ -105,8 +105,7 @@ class NotificationService {
       print('Notification permission status: ${settings.authorizationStatus}');
     } else {
       print('Notification permission status: ${settings.authorizationStatus}');
-      final token = await getFcmToken();
-     // if (token != null) print('FCM Token: $token');
+      await getFcmToken();
     }
 
     // Initialize handlers even if permission is denied. This keeps the app
@@ -210,11 +209,11 @@ class NotificationService {
       }
 
       await _localNotifications.zonedSchedule(
-        _dailyTransactionReminderId,
-        _dailyTransactionReminderTitle,
-        _dailyTransactionReminderMessage,
-        scheduledDate,
-        const NotificationDetails(
+        id: _dailyTransactionReminderId,
+        title: _dailyTransactionReminderTitle,
+        body: _dailyTransactionReminderMessage,
+        scheduledDate: scheduledDate,
+        notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             _channelId,
             _channelName,
