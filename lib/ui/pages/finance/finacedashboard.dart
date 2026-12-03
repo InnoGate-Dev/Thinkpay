@@ -178,11 +178,11 @@ class _FinanceDashboardPageState extends State<FinanceDashboardPage> {
                     onManageBudget: _goToFinancePage,
                     onViewAll: _goToTransactions,
                   ),
-                  const SizedBox(height: 20),
-                  _CreditCardSectionCard(
-                    tc: tc,
-                    onTap: _goToCreditCardList,
-                  ),
+                  // const SizedBox(height: 20),
+                  // _CreditCardSectionCard(
+                  //   tc: tc,
+                  //   onTap: _goToCreditCardList,
+                  // ),
                   const SizedBox(height: 20),
                   _CashFlowCard(
                     income: totalIncome,

@@ -31,8 +31,8 @@ class LoanHubPage extends StatefulWidget {
 }
 
 class _LoanHubPageState extends State<LoanHubPage> with SingleTickerProviderStateMixin {
-  static const _tabs = ['Bank & Finance', 'Credit Card'];
-
+  //static const _tabs = ['Bank & Finance', 'Credit Card'];
+  static const _tabs = ['Bank & Finance'];
   late final TabController _tabController = TabController(length: _tabs.length, vsync: this);
 
   @override
@@ -63,21 +63,22 @@ class _LoanHubPageState extends State<LoanHubPage> with SingleTickerProviderStat
                     style: GoogleFonts.manrope(color: tc.text100, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.5),
                   ),
                   const SizedBox(height: 2),
-                  Text('Loans & credit cards in one place', style: GoogleFonts.inter(color: tc.text40, fontSize: 13)),
+                  Text('Manage your loans here', style: GoogleFonts.inter(color: tc.text40, fontSize: 13)),
+                  //Text('Loans & credit cards in one place', style: GoogleFonts.inter(color: tc.text40, fontSize: 13)),
                 ],
               ),
             ),
             const SizedBox(height: 16),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: SegmentedTabBar(
-                controller: _tabController,
-                tabs: _tabs,
-                height: 42,
-                fontSize: 13,
-              ),
-            ),
-            const SizedBox(height: 12),
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 20),
+            //   child: SegmentedTabBar(
+            //     controller: _tabController,
+            //     tabs: _tabs,
+            //     height: 42,
+            //     fontSize: 13,
+            //   ),
+            // ),
+            // const SizedBox(height: 12),
             Expanded(
               child: TabBarView(
                 controller: _tabController,

@@ -617,24 +617,24 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
             // ── Payment source (expenses only): cash/bank or a credit card.
             // Hidden when the user has no cards, so the sheet stays as short as
             // it used to be for anyone not using credit.
-            if (_type == TransactionType.expense &&
-                (_loadingCards || _cards.isNotEmpty)) ...[
-              _Label('Paid with', tc),
-              const SizedBox(height: 8),
-              _CreditCardPicker(
-                cards: _cards,
-                selectedCardId: _paidWithCardId,
-                loading: _loadingCards,
-                accentColor: accentColor,
-                tc: tc,
-                onChanged: (id) => setState(() => _paidWithCardId = id),
-              ),
-              if (_selectedCard != null) ...[
-                const SizedBox(height: 8),
-                _CardLimitHint(card: _selectedCard!, tc: tc),
-              ],
-              const SizedBox(height: 16),
-            ],
+            // if (_type == TransactionType.expense &&
+            //     (_loadingCards || _cards.isNotEmpty)) ...[
+            //   _Label('Paid with', tc),
+            //   const SizedBox(height: 8),
+            //   _CreditCardPicker(
+            //     cards: _cards,
+            //     selectedCardId: _paidWithCardId,
+            //     loading: _loadingCards,
+            //     accentColor: accentColor,
+            //     tc: tc,
+            //     onChanged: (id) => setState(() => _paidWithCardId = id),
+            //   ),
+            //   if (_selectedCard != null) ...[
+            //     const SizedBox(height: 8),
+            //     _CardLimitHint(card: _selectedCard!, tc: tc),
+            //   ],
+            //   const SizedBox(height: 16),
+            // ],
 
             // ── Date
             _Label('Date', tc),
