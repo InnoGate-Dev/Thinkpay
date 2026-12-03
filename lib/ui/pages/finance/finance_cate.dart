@@ -432,7 +432,7 @@ class _FinanceTab extends StatelessWidget {
     // Build virtual BudgetCategory entries for goals (Transfer tab only).
     final List<_VirtualTransferItem> virtualItems = [];
     if (type == TransactionType.transferOut) {
-      for (final g in goals) {
+      for (final g in goals.where((goal) => !goal.isCompleted)) {
         virtualItems.add(_VirtualTransferItem(
           label: g.name,
           subtitle: 'Goal · Transfer Out',
@@ -443,7 +443,7 @@ class _FinanceTab extends StatelessWidget {
           tc: tc,
         ));
       }
-      for (final l in loans) {
+      for (final l in loans.where((loan) => loan.status != LoanStatus.paidOff)) {
         virtualItems.add(_VirtualTransferItem(
           label: l.purpose,
           subtitle: 'Loan · Transfer Out',

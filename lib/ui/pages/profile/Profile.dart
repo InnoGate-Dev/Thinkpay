@@ -86,15 +86,7 @@ class _ProfileState extends State<Profile> {
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
-            ),
-            actions: [
-              IconButton(
-                onPressed: () => _open(const EditProfilePage()),
-                tooltip: 'Edit profile',
-                icon: Icon(Icons.edit_outlined, color: tc.lime, size: 21),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-            ],
+            )
           ),
           body: RefreshIndicator(
             color: tc.lime,
