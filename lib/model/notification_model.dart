@@ -90,7 +90,7 @@ class NotificationModel {
       title: _parseString(json['title']) ?? '',
       message: _parseString(json['message']) ?? '',
       type: NotifType.fromApi(_parseString(json['type'])),
-      isRead: json['read'] == true || json['is_read'] == true,
+      isRead: _parseBool(json['read']) || _parseBool(json['is_read']),
       createdAt: _parseDateTime(json['created_at']) ?? DateTime.now(),
       updatedAt: _parseDateTime(json['updated_at']) ?? DateTime.now(),
     );
@@ -155,6 +155,18 @@ class NotificationModel {
       return valid ? v['String'] as String? : null;
     }
     return v.toString();
+  }
+
+  static bool _parseBool(dynamic v) {
+    if (v is bool) return v;
+    if (v is num) return v != 0;
+    if (v is String) return v.toLowerCase() == 'true';
+    if (v is Map) {
+      // database/sql nullable values are JSON-encoded as {Bool: ..., Valid: ...}.
+      if (v['Valid'] != true) return false;
+      return _parseBool(v['Bool'] ?? v['Value']);
+    }
+    return false;
   }
 
   static DateTime? _parseDateTime(dynamic v) {

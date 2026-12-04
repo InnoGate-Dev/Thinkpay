@@ -273,12 +273,15 @@ class NotificationService {
     final response = await _apiClient.get(ApiEndpoints.unreadNotificationCount);
     if (response is Map<String, dynamic>) {
       final data = response['data'];
-      if (data is Map<String, dynamic> && data.containsKey('unread_count')) {
-        final count = data['unread_count'];
+      if (data is Map<String, dynamic>) {
+        // Go's JSON encoder uses the struct field name (unreadCount) unless
+        // explicitly tagged. Accept both spellings for API compatibility.
+        final count = data['unread_count'] ?? data['unreadCount'];
         if (count is int) return count;
         if (count is num) return count.toInt();
         if (count is String) return int.tryParse(count) ?? 0;
       }
+      if (data is num) return data.toInt();
     }
     return 0;
   }

@@ -8,6 +8,7 @@ import '../../component/loan_card.dart';
 import '../../component/pinned_fab.dart';
 import 'add_loan_page.dart';
 import 'loan_detail_page.dart';
+import 'paid_off_loans_page.dart';
 
 class BankFinanceTab extends StatefulWidget {
   BankFinanceTab({super.key, LoanService? service})
@@ -70,6 +71,20 @@ class _BankFinanceTabState extends State<BankFinanceTab> {
     if (mounted) await _refresh();
   }
 
+  Future<void> _openPaidOffLoans(List<LoanModel> loans) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PaidOffLoansPage(
+          loans: loans,
+          onOpenLoan: (loan) => _openDetail(loan),
+          onDeleteLoan: (loan) => _swipeDelete(loan),
+        ),
+      ),
+    );
+    if (mounted) await _refresh();
+  }
+
   /// Inline swipe-to-delete: confirms then calls the API; refreshes on success.
   Future<void> _swipeDelete(LoanModel loan) async {
     final confirmed = await showDialog<bool>(
@@ -116,19 +131,34 @@ class _BankFinanceTabState extends State<BankFinanceTab> {
               if (loans.isEmpty) {
                 return _EmptyState(onAddLoan: _openAddLoan);
               }
+              final paidOffLoans = loans.where(_isPaidOff).toList();
+              final activeLoans = loans.where((loan) => !_isPaidOff(loan)).toList();
               return ListView(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
                 children: [
                   HeroOverviewCard(loans: loans),
-                  const SizedBox(height: 20),
-                  Text('Your Loans', style: GoogleFonts.manrope(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 10),
-                  for (final loan in loans)
-                    _SwipeableLoanCard(
-                      loan: loan,
-                      onTap: () => _openDetail(loan),
-                      onDelete: () => _swipeDelete(loan),
+                  if (paidOffLoans.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        onPressed: () => _openPaidOffLoans(paidOffLoans),
+                        icon: const Icon(Icons.archive_outlined),
+                        label: Text('Paid off loans (${paidOffLoans.length})'),
+                      ),
                     ),
+                  ],
+                  if (activeLoans.isNotEmpty) ...[
+                    const SizedBox(height: 20),
+                    Text('Active Loans', style: GoogleFonts.manrope(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 10),
+                    for (final loan in activeLoans)
+                      _SwipeableLoanCard(
+                        loan: loan,
+                        onTap: () => _openDetail(loan),
+                        onDelete: () => _swipeDelete(loan),
+                      ),
+                  ],
                 ],
               );
             },
@@ -143,6 +173,9 @@ class _BankFinanceTabState extends State<BankFinanceTab> {
     );
   }
 }
+
+bool _isPaidOff(LoanModel loan) =>
+    loan.status == LoanStatus.paidOff || loan.remainingBalance <= 0;
 
 // ── Swipeable wrapper around LoanCard ─────────────────────────────────────
 class _SwipeableLoanCard extends StatelessWidget {

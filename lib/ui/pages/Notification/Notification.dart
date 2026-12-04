@@ -59,14 +59,24 @@ class NotificationStore extends ChangeNotifier {
   Future<void> markRead(int id) async {
     final idx = _items.indexWhere((n) => n.id == id);
     if (idx != -1 && !_items[idx].isRead) {
+      final previous = _items[idx];
       _items[idx] = _items[idx].copyWith(isRead: true);
       _unreadCount = _items.where((n) => !n.isRead).length;
       notifyListeners();
 
       try {
-        await _repository.markAsRead(id);
-      } catch (e) {
-        // Silent rollback on fail
+        final updated = await _repository.markAsRead(id);
+        if (updated != null) {
+          final currentIdx = _items.indexWhere((n) => n.id == id);
+          if (currentIdx != -1) _items[currentIdx] = updated;
+          _unreadCount = _items.where((n) => !n.isRead).length;
+          notifyListeners();
+        }
+      } catch (_) {
+        final currentIdx = _items.indexWhere((n) => n.id == id);
+        if (currentIdx != -1) _items[currentIdx] = previous;
+        _unreadCount = _items.where((n) => !n.isRead).length;
+        notifyListeners();
       }
     }
   }
@@ -81,9 +91,9 @@ class NotificationStore extends ChangeNotifier {
 
     try {
       await _repository.markAllAsRead();
-    } catch (e) {
+    } catch (_) {
       // Refresh to restore accurate state on error
-      fetchNotifications(forceRefresh: true);
+      await fetchNotifications(forceRefresh: true);
     }
   }
 
@@ -91,17 +101,13 @@ class NotificationStore extends ChangeNotifier {
   Future<void> delete(int id) async {
     final idx = _items.indexWhere((n) => n.id == id);
     if (idx != -1) {
-      final removed = _items.removeAt(idx);
-      _unreadCount = _items.where((n) => !n.isRead).length;
-      notifyListeners();
-
       try {
         await _repository.deleteNotification(id);
-      } catch (e) {
-        // Rollback on fail
-        _items.insert(idx, removed);
+        _items.removeWhere((n) => n.id == id);
         _unreadCount = _items.where((n) => !n.isRead).length;
         notifyListeners();
+      } catch (_) {
+        await fetchNotifications(forceRefresh: true);
       }
     }
   }

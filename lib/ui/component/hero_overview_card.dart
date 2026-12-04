@@ -21,7 +21,9 @@ class HeroOverviewCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final activeLoans = loans.where((l) => l.status != LoanStatus.paidOff).toList();
-    final totalPayable = loans.fold<double>(0, (s, l) => s + l.totalPayable);
+    // Show only the outstanding amount in the portfolio. Paid off loans
+    // contribute zero, so a fully repaid portfolio displays zero payable.
+    final totalPayable = loans.fold<double>(0, (s, l) => s + l.remainingBalance);
     final totalPaid = loans.fold<double>(0, (s, l) => s + l.amountPaid);
     final totalRemaining = loans.fold<double>(0, (s, l) => s + l.remainingBalance);
     final progress = totalPayable <= 0 ? 0.0 : clampD(totalPaid / totalPayable, 0, 1);

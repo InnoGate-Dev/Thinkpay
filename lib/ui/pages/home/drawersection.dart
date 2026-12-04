@@ -98,26 +98,26 @@ class _ProfileDrawerState extends State<ProfileDrawer> {
                     ProfileSettingsCard(
                       tc: tc,
                       children: [
-                        ProfileSettingsRow(
-                          tc: tc,
-                          leading: ProfileIconBadge(
-                            tc: tc,
-                            icon: isDark
-                                ? Icons.dark_mode_outlined
-                                : Icons.light_mode_outlined,
-                          ),
-                          title: 'Appearance',
-                          subtitle: isDark ? 'Dark theme' : 'Light theme',
-                          onTap: () => toggleProfileTheme(context),
-                          trailing: Switch.adaptive(
-                            value: isDark,
-                            onChanged: (_) => toggleProfileTheme(context),
-                            activeThumbColor: tc.background,
-                            activeTrackColor: tc.lime,
-                            inactiveThumbColor: tc.text40,
-                            inactiveTrackColor: tc.surface3,
-                          ),
-                        ),
+                        // ProfileSettingsRow(
+                        //   tc: tc,
+                        //   leading: ProfileIconBadge(
+                        //     tc: tc,
+                        //     icon: isDark
+                        //         ? Icons.dark_mode_outlined
+                        //         : Icons.light_mode_outlined,
+                        //   ),
+                        //   title: 'Appearance',
+                        //   subtitle: isDark ? 'Dark theme' : 'Light theme',
+                        //   onTap: () => toggleProfileTheme(context),
+                        //   trailing: Switch.adaptive(
+                        //     value: isDark,
+                        //     onChanged: (_) => toggleProfileTheme(context),
+                        //     activeThumbColor: tc.background,
+                        //     activeTrackColor: tc.lime,
+                        //     inactiveThumbColor: tc.text40,
+                        //     inactiveTrackColor: tc.surface3,
+                        //   ),
+                        // ),
                         ProfileSettingsRow(
                           tc: tc,
                           leading: ProfileIconBadge(

@@ -31,8 +31,8 @@ class LoanHubPage extends StatefulWidget {
 }
 
 class _LoanHubPageState extends State<LoanHubPage> with SingleTickerProviderStateMixin {
-  //static const _tabs = ['Bank & Finance', 'Credit Card'];
-  static const _tabs = ['Bank & Finance'];
+  static const _tabs = ['Bank & Finance', 'Credit Card'];
+ // static const _tabs = ['Bank & Finance'];
   late final TabController _tabController = TabController(length: _tabs.length, vsync: this);
 
   @override
