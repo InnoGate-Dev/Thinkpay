@@ -3,6 +3,7 @@ import 'package:DayOne/ui/pages/finance/finacedashboard.dart';
 import 'package:DayOne/ui/pages/finance/creditcardDetails.dart';
 import 'package:DayOne/ui/pages/finance/creditcardList.dart';
 import 'package:DayOne/ui/pages/loan/loan_hub_page.dart';
+import 'package:DayOne/ui/pages/profile/ChangePassword.dart';
 
 import '../../core/constant/app_colors.dart';
 import '../../core/constant/theme_provider.dart';
@@ -121,6 +122,7 @@ final routes = <String, WidgetBuilder>{
   '/transaction': (context) => Transection(),
   '/news': (context) => const NewsPage(),
   '/loan': (context) => LoanHubPage(),
+  '/chgpassword' : (context) => const ChangePasswordPage(),
   '/news-details': (context) => NewsDetailsPage(
     news: ModalRoute.of(context)!.settings.arguments as NewsModel,
   ),

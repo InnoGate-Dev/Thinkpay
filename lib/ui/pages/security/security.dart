@@ -72,7 +72,7 @@ class _SecurityPageState extends State<SecurityPage> {
           _SectionTitle('Password', tc),
           const SizedBox(height: 10),
           _SettingsCard(tc: tc, children: [
-            _NavRow(icon: Icons.lock_reset_rounded, label: 'Change Password', tc: tc, onTap: () {}),
+            _NavRow(icon: Icons.lock_reset_rounded, label: 'Change Password', tc: tc, onTap: () => Navigator.pushNamed(context, '/chgpassword')),
             // Divider(height: 1, color: tc.border, indent: 52),
             // _NavRow(icon: Icons.history_rounded, label: 'Login History', tc: tc, onTap: () {}),
           ]),
