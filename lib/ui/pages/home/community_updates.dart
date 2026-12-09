@@ -71,7 +71,7 @@ class CommunityUpdatesSection extends StatelessWidget {
               children: [
                 // Text(
                 //   'Community Updates',
-                //   style: GoogleFonts.manrope(
+                //   style: TextStyle(fontFamily: 'FiraSans',
                 //     color: tc.text100,
                 //     fontSize: 16,
                 //     fontWeight: FontWeight.w700,
@@ -102,7 +102,7 @@ class CommunityUpdatesSection extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         'LIVE',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: const Color(0xFFEF4444),
                           fontSize: 9,
                           fontWeight: FontWeight.w700,
@@ -118,7 +118,7 @@ class CommunityUpdatesSection extends StatelessWidget {
               onTap: () => Navigator.pushNamed(context, '/community'),
               child: Text(
                 'See all',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.coreAction,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -221,7 +221,7 @@ class _CommunityPostCard extends StatelessWidget {
                   child: Center(
                     child: Text(
                       post.channelInitial,
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: post.channelColor,
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
@@ -239,7 +239,7 @@ class _CommunityPostCard extends StatelessWidget {
                           Flexible(
                             child: Text(
                               post.channelName,
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                 color: tc.text100,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
@@ -260,7 +260,7 @@ class _CommunityPostCard extends StatelessWidget {
                       ),
                       Text(
                         post.timeAgo,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text40,
                           fontSize: 10,
                           fontWeight: FontWeight.w400,
@@ -281,7 +281,7 @@ class _CommunityPostCard extends StatelessWidget {
                   ),
                   child: Text(
                     post.tag,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: post.channelColor,
                       fontSize: 9,
                       fontWeight: FontWeight.w700,
@@ -297,7 +297,7 @@ class _CommunityPostCard extends StatelessWidget {
             Expanded(
               child: Text(
                 post.content,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text70,
                   fontSize: 12,
                   height: 1.55,
@@ -320,7 +320,7 @@ class _CommunityPostCard extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text(
                   '${post.likes}',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text40,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -335,7 +335,7 @@ class _CommunityPostCard extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text(
                   '${post.comments}',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text40,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -463,7 +463,7 @@ class _ChannelAvatarTile extends StatelessWidget {
                 child: Center(
                   child: Text(
                     channel.initial,
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: channel.color,
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
@@ -486,7 +486,7 @@ class _ChannelAvatarTile extends StatelessWidget {
                     child: Center(
                       child: Text(
                         '${channel.unread}',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: Colors.white,
                           fontSize: 8,
                           fontWeight: FontWeight.w700,
@@ -502,7 +502,7 @@ class _ChannelAvatarTile extends StatelessWidget {
             width: 50,
             child: Text(
               channel.label,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text70,
                 fontSize: 9,
                 fontWeight: FontWeight.w500,

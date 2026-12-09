@@ -51,12 +51,12 @@ class LoanCard extends StatelessWidget {
                     children: [
                       Text(
                         loan.purpose,
-                        style: GoogleFonts.manrope(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700),
+                        style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         '${fmtRs(loan.amount)} • ${loan.interestRate.toStringAsFixed(1)}% p.a.',
-                        style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                        style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
                       ),
                     ],
                   ),
@@ -80,11 +80,11 @@ class LoanCard extends StatelessWidget {
               children: [
                 Text(
                   'Monthly payment',
-                  style: GoogleFonts.inter(color: tc.text70, fontSize: 12, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text70, fontSize: 12, fontWeight: FontWeight.w600),
                 ),
                 Text(
                   '${fmtRs(loan.currentMonthlyAmount)} / ${fmtRs(monthlyTarget)}',
-                  style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
                 ),
               ],
             ),
@@ -104,9 +104,9 @@ class LoanCard extends StatelessWidget {
               children: [
                 Text(
                   'Remaining: ${fmtRs(loan.remainingBalance)}',
-                  style: GoogleFonts.inter(color: tc.text70, fontSize: 12, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text70, fontSize: 12, fontWeight: FontWeight.w600),
                 ),
-                Text('${loan.remainingMonths} mo left', style: GoogleFonts.inter(color: tc.text40, fontSize: 12)),
+                Text('${loan.remainingMonths} mo left', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12)),
               ],
             ),
           ],

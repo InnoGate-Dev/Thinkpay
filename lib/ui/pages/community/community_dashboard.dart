@@ -25,7 +25,7 @@ class CommunityDashboardPage extends StatelessWidget {
           children: [
             Text(
               'Community Dashboard',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -178,7 +178,7 @@ class _SectionHeader extends StatelessWidget {
       children: [
         Text(
           title,
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             fontSize: 15,
             fontWeight: FontWeight.w700,
             color: tc.text100,
@@ -248,7 +248,7 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             value,
-            style: GoogleFonts.manrope(
+            style: TextStyle(fontFamily: 'FiraSans',
               fontSize: 20,
               fontWeight: FontWeight.w800,
               color: tc.text100,

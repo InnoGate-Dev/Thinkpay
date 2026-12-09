@@ -53,12 +53,12 @@ class NextPaymentCard extends StatelessWidget {
                   children: [
                     Text(
                       isPaidOff ? 'Loan Complete' : 'Next Payment Due',
-                      style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                      style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       isPaidOff ? 'All payments made' : fmtDate(loan.nextPaymentDate),
-                      style: GoogleFonts.manrope(color: tc.text100, fontSize: 15, fontWeight: FontWeight.w700),
+                      style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 15, fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
@@ -67,11 +67,11 @@ class NextPaymentCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('Amount', style: GoogleFonts.inter(color: tc.text40, fontSize: 11)),
+                    Text('Amount', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11)),
                     const SizedBox(height: 3),
                     Text(
                       fmtRs(loan.monthlyPayment),
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.coreAction,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,

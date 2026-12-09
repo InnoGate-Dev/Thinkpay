@@ -60,11 +60,11 @@ class _LoanHubPageState extends State<LoanHubPage> with SingleTickerProviderStat
                 children: [
                   Text(
                     'Loans',
-                    style: GoogleFonts.manrope(color: tc.text100, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.5),
+                    style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.5),
                   ),
                   const SizedBox(height: 2),
-                  Text('Manage your loans here', style: GoogleFonts.inter(color: tc.text40, fontSize: 13)),
-                  //Text('Loans & credit cards in one place', style: GoogleFonts.inter(color: tc.text40, fontSize: 13)),
+                  Text('Manage your loans here', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 13)),
+                  //Text('Loans & credit cards in one place', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 13)),
                 ],
               ),
             ),

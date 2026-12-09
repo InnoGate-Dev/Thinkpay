@@ -145,7 +145,7 @@ class _LoanDetailPageState extends State<LoanDetailPage> with SingleTickerProvid
                         Expanded(
                           child: Text(
                             _loan.purpose,
-                            style: GoogleFonts.manrope(color: tc.text100, fontSize: 18, fontWeight: FontWeight.w800),
+                            style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 18, fontWeight: FontWeight.w800),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -213,11 +213,11 @@ class _DeleteConfirmDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: Text(
         'Delete Loan?',
-        style: GoogleFonts.manrope(color: tc.text100, fontSize: 17, fontWeight: FontWeight.w700),
+        style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 17, fontWeight: FontWeight.w700),
       ),
       content: Text(
         'This will permanently delete "$loanPurpose" and all its payment history. This action cannot be undone.',
-        style: GoogleFonts.inter(color: tc.text70, fontSize: 13, height: 1.5),
+        style: TextStyle(fontFamily: 'FiraSans',color: tc.text70, fontSize: 13, height: 1.5),
       ),
       actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       actions: [
@@ -228,7 +228,7 @@ class _DeleteConfirmDialog extends StatelessWidget {
             side: BorderSide(color: tc.border),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           ),
-          child: Text('Cancel', style: GoogleFonts.manrope(fontWeight: FontWeight.w600)),
+          child: Text('Cancel', style: TextStyle(fontFamily: 'FiraSans',fontWeight: FontWeight.w600)),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(context, true),
@@ -237,7 +237,7 @@ class _DeleteConfirmDialog extends StatelessWidget {
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           ),
-          child: Text('Delete', style: GoogleFonts.manrope(fontWeight: FontWeight.w700)),
+          child: Text('Delete', style: TextStyle(fontFamily: 'FiraSans',fontWeight: FontWeight.w700)),
         ),
       ],
     );
@@ -273,16 +273,16 @@ class _DetailHeroCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Total Payable', style: GoogleFonts.inter(color: tc.text40, fontSize: 11)),
+                Text('Total Payable', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11)),
                 const SizedBox(height: 3),
                 AmountText(
                   fmtRs(loan.totalPayable),
-                  style: GoogleFonts.manrope(color: tc.text100, fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5),
                 ),
                 const SizedBox(height: 10),
-                AmountText('Paid: ${fmtRs(loan.amountPaid)}', style: GoogleFonts.inter(color: tc.coreAction, fontSize: 12, fontWeight: FontWeight.w600)),
+                AmountText('Paid: ${fmtRs(loan.amountPaid)}', style: TextStyle(fontFamily: 'FiraSans',color: tc.coreAction, fontSize: 12, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
-                AmountText('Remaining: ${fmtRs(loan.remainingBalance)}', style: GoogleFonts.inter(color: tc.text40, fontSize: 12)),
+                AmountText('Remaining: ${fmtRs(loan.remainingBalance)}', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12)),
               ],
             ),
           ),
@@ -382,7 +382,7 @@ class _RepaymentTab extends StatelessWidget {
           ),
         ] else if (!loading) ...[
           const SizedBox(height: 16),
-          Center(child: Text('No payments recorded yet', style: GoogleFonts.inter(color: tc.text40, fontSize: 12))),
+          Center(child: Text('No payments recorded yet', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12))),
         ],
       ],
     );

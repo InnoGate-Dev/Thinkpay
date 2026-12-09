@@ -738,7 +738,7 @@ void showGoalCompletedDialog(BuildContext context, GoalModel goal) {
             Text(
               'Goal Completed! 🎉',
               textAlign: TextAlign.center,
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
@@ -751,7 +751,7 @@ void showGoalCompletedDialog(BuildContext context, GoalModel goal) {
             Text(
               'Congratulations! You have successfully completed your goal for "${goal.name}".',
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text70,
                 fontSize: 13,
                 height: 1.45,
@@ -778,7 +778,7 @@ void showGoalCompletedDialog(BuildContext context, GoalModel goal) {
                     children: [
                       Text(
                         'Total Saved',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text40,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
@@ -788,7 +788,7 @@ void showGoalCompletedDialog(BuildContext context, GoalModel goal) {
                         child: AmountText(
                           compactMoney(goal.savedAmount),
                           textAlign: TextAlign.right,
-                          style: GoogleFonts.manrope(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.coreAction,
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
@@ -819,7 +819,7 @@ void showGoalCompletedDialog(BuildContext context, GoalModel goal) {
                       const SizedBox(width: 6),
                       Text(
                         '100% Target Reached',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.coreAction,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -848,7 +848,7 @@ void showGoalCompletedDialog(BuildContext context, GoalModel goal) {
                 ),
                 child: Text(
                   'Awesome!',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),

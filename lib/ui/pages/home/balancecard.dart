@@ -87,7 +87,7 @@ class BalanceCard extends StatelessWidget {
                         children: [
                           Text(
                             'TOTAL BALANCE',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text40,
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
@@ -97,7 +97,7 @@ class BalanceCard extends StatelessWidget {
                           const SizedBox(height: 8),
                           AmountText(
                             compactMoney(balance),
-                            style: GoogleFonts.manrope(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text100,
                               fontSize: 28,
                               fontWeight: FontWeight.w800,
@@ -136,7 +136,7 @@ class BalanceCard extends StatelessWidget {
                                     isHealthy
                                         ? 'Savings Rate: ${savingsRate.toStringAsFixed(0)}%'
                                         : 'Expenses exceed income',
-                                    style: GoogleFonts.inter(
+                                    style: TextStyle(fontFamily: 'FiraSans',
                                       color: isHealthy
                                           ? tc.coreAction
                                           : tc.accentExpense,
@@ -177,7 +177,7 @@ class BalanceCard extends StatelessWidget {
                               children: [
                                 Text(
                                   '${(goalProgress.isNaN ? 0 : goalProgress * 100).toInt()}%',
-                                  style: GoogleFonts.manrope(
+                                  style: TextStyle(fontFamily: 'FiraSans',
                                     color: tc.text100,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w800,
@@ -185,7 +185,7 @@ class BalanceCard extends StatelessWidget {
                                 ),
                                 Text(
                                   'Goals',
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(fontFamily: 'FiraSans',
                                     color: tc.text40,
                                     fontSize: 8,
                                     fontWeight: FontWeight.w600,
@@ -272,7 +272,7 @@ class _StatColumn extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text40,
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
@@ -281,7 +281,7 @@ class _StatColumn extends StatelessWidget {
               const SizedBox(height: 2),
               AmountText(
                 compactMoney(amount),
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text100,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,

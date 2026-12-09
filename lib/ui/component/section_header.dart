@@ -18,7 +18,7 @@ class SectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: GoogleFonts.manrope(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700),
+            style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700),
           ),
         ),
         ?trailing,

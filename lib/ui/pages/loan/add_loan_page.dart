@@ -136,7 +136,7 @@ class _AddLoanPageState extends State<AddLoanPage> {
       appBar: AppBar(
         backgroundColor: tc.background,
         elevation: 0,
-        title: Text('Add Loan', style: GoogleFonts.manrope(color: tc.text100, fontSize: 17, fontWeight: FontWeight.w700)),
+        title: Text('Add Loan', style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 17, fontWeight: FontWeight.w700)),
         iconTheme: IconThemeData(color: tc.text100),
       ),
       body: Form(
@@ -240,7 +240,7 @@ class _AddLoanPageState extends State<AddLoanPage> {
                     const SizedBox(width: 10),
                     Text(
                       '${_startDate.year}-${_startDate.month.toString().padLeft(2, '0')}-${_startDate.day.toString().padLeft(2, '0')}',
-                      style: GoogleFonts.inter(color: tc.text100, fontSize: 13),
+                      style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 13),
                     ),
                   ],
                 ),
@@ -249,7 +249,7 @@ class _AddLoanPageState extends State<AddLoanPage> {
 
             if (_error != null) ...[
               const SizedBox(height: 14),
-              Text(_error!, style: GoogleFonts.inter(color: tc.accentExpense, fontSize: 12)),
+              Text(_error!, style: TextStyle(fontFamily: 'FiraSans',color: tc.accentExpense, fontSize: 12)),
             ],
 
             const SizedBox(height: 28),
@@ -280,7 +280,7 @@ class _AddLoanPageState extends State<AddLoanPage> {
 
   Widget _label(ThemeColors tc, String text) => Padding(
         padding: const EdgeInsets.only(bottom: 6),
-        child: Text(text, style: GoogleFonts.inter(color: tc.text70, fontSize: 12, fontWeight: FontWeight.w600)),
+        child: Text(text, style: TextStyle(fontFamily: 'FiraSans',color: tc.text70, fontSize: 12, fontWeight: FontWeight.w600)),
       );
 
   Widget _textField(
@@ -300,12 +300,12 @@ class _AddLoanPageState extends State<AddLoanPage> {
       validator: validator,
       onChanged: onChanged,
       readOnly: readOnly,
-      style: GoogleFonts.manrope(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w600),
+      style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 14, fontWeight: FontWeight.w600),
       decoration: InputDecoration(
         hintText: hint,
         prefixText: prefix,
         suffixText: suffix,
-        hintStyle: GoogleFonts.inter(color: tc.text20, fontSize: 13),
+        hintStyle: TextStyle(fontFamily: 'FiraSans',color: tc.text20, fontSize: 13),
         filled: true,
         fillColor: tc.surface2,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),

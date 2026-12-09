@@ -150,7 +150,7 @@ class _BankFinanceTabState extends State<BankFinanceTab> {
                   ],
                   if (activeLoans.isNotEmpty) ...[
                     const SizedBox(height: 20),
-                    Text('Active Loans', style: GoogleFonts.manrope(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700)),
+                    Text('Active Loans', style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 14, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 10),
                     for (final loan in activeLoans)
                       _SwipeableLoanCard(
@@ -210,7 +210,7 @@ class _SwipeableLoanCard extends StatelessWidget {
           children: [
             Icon(Icons.delete_outline_rounded, color: tc.accentExpense, size: 22),
             const SizedBox(height: 4),
-            Text('Delete', style: GoogleFonts.inter(color: tc.accentExpense, fontSize: 11, fontWeight: FontWeight.w600)),
+            Text('Delete', style: TextStyle(fontFamily: 'FiraSans',color: tc.accentExpense, fontSize: 11, fontWeight: FontWeight.w600)),
           ],
         ),
       ),
@@ -237,11 +237,11 @@ class _SwipeDeleteDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: Text(
         'Delete Loan?',
-        style: GoogleFonts.manrope(color: tc.text100, fontSize: 17, fontWeight: FontWeight.w700),
+        style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 17, fontWeight: FontWeight.w700),
       ),
       content: Text(
         'Permanently delete "$loanPurpose" and all its payment history?',
-        style: GoogleFonts.inter(color: tc.text70, fontSize: 13, height: 1.5),
+        style: TextStyle(fontFamily: 'FiraSans',color: tc.text70, fontSize: 13, height: 1.5),
       ),
       actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       actions: [
@@ -252,7 +252,7 @@ class _SwipeDeleteDialog extends StatelessWidget {
             side: BorderSide(color: tc.border),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           ),
-          child: Text('Cancel', style: GoogleFonts.manrope(fontWeight: FontWeight.w600)),
+          child: Text('Cancel', style: TextStyle(fontFamily: 'FiraSans',fontWeight: FontWeight.w600)),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(context, true),
@@ -261,7 +261,7 @@ class _SwipeDeleteDialog extends StatelessWidget {
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           ),
-          child: Text('Delete', style: GoogleFonts.manrope(fontWeight: FontWeight.w700)),
+          child: Text('Delete', style: TextStyle(fontFamily: 'FiraSans',fontWeight: FontWeight.w700)),
         ),
       ],
     );
@@ -281,13 +281,13 @@ class _EmptyState extends StatelessWidget {
         SizedBox(height: MediaQuery.of(context).size.height * 0.12),
         Icon(Icons.account_balance_outlined, size: 56, color: tc.text20),
         const SizedBox(height: 16),
-        Center(child: Text('No loans yet', style: GoogleFonts.manrope(color: tc.text100, fontSize: 16, fontWeight: FontWeight.w700))),
+        Center(child: Text('No loans yet', style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 16, fontWeight: FontWeight.w700))),
         const SizedBox(height: 6),
         Center(
           child: Text(
             'Add your first loan to start tracking repayments and interest.',
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(color: tc.text40, fontSize: 13),
+            style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 13),
           ),
         ),
         const SizedBox(height: 20),
@@ -322,9 +322,9 @@ class _ErrorState extends StatelessWidget {
         SizedBox(height: MediaQuery.of(context).size.height * 0.12),
         Icon(Icons.error_outline_rounded, size: 48, color: tc.accentExpense),
         const SizedBox(height: 16),
-        Center(child: Text('Could not load loans', style: GoogleFonts.manrope(color: tc.text100, fontSize: 15, fontWeight: FontWeight.w700))),
+        Center(child: Text('Could not load loans', style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 15, fontWeight: FontWeight.w700))),
         const SizedBox(height: 6),
-        Center(child: Text('Check your connection and try again.', style: GoogleFonts.inter(color: tc.text40, fontSize: 13))),
+        Center(child: Text('Check your connection and try again.', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 13))),
         const SizedBox(height: 16),
         Center(
           child: OutlinedButton(

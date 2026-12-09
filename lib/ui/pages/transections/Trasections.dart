@@ -386,7 +386,7 @@ class _TransectionState extends State<Transection> {
         ),
         title: Text(
           'Delete this record?',
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: tc.text100,
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -395,7 +395,7 @@ class _TransectionState extends State<Transection> {
         content: Text(
           '${t.category} · ${groupedMoney(t.amount)} will be removed '
           'permanently. This cannot be undone.',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: tc.text70,
             fontSize: 13,
             height: 1.4,
@@ -406,14 +406,14 @@ class _TransectionState extends State<Transection> {
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
               'Cancel',
-              style: GoogleFonts.inter(color: tc.text40, fontSize: 13),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 13),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
               'Delete',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.accentExpense,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -477,7 +477,7 @@ class _TransectionState extends State<Transection> {
                   Expanded(
                     child: Text(
                       'Transactions',
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text100,
                         fontSize: 24,
                         fontWeight: FontWeight.w800,
@@ -487,7 +487,7 @@ class _TransectionState extends State<Transection> {
                   ),
                   Text(
                     '${filtered.length} records',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.text40,
                       fontSize: 12,
                     ),
@@ -522,11 +522,11 @@ class _TransectionState extends State<Transection> {
                   Expanded(
                     child: TextField(
                       controller: _searchCtrl,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text100, fontSize: 14),
                       decoration: InputDecoration(
                         hintText: 'Search transactions…',
-                        hintStyle: GoogleFonts.inter(
+                        hintStyle: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text40, fontSize: 14),
                         border: InputBorder.none,
                         isDense: true,
@@ -619,14 +619,14 @@ class _TransectionState extends State<Transection> {
                           color: tc.accentExpense, size: 36),
                       const SizedBox(height: 12),
                       Text(_error!,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text40, fontSize: 13),
                           textAlign: TextAlign.center),
                       const SizedBox(height: 12),
                       TextButton(
                         onPressed: _loadTrasections,
                         child: Text('Retry',
-                            style: GoogleFonts.inter(color: tc.coreAction)),
+                            style: TextStyle(fontFamily: 'FiraSans',color: tc.coreAction)),
                       ),
                     ],
                   ),
@@ -644,7 +644,7 @@ class _TransectionState extends State<Transection> {
                             const SizedBox(height: 12),
                             Text(
                               'No transactions found.',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                   color: tc.text40, fontSize: 14),
                             ),
                           ],
@@ -668,7 +668,7 @@ class _TransectionState extends State<Transection> {
                                           Expanded(
                                             child: Text(
                                               entry.key,
-                                              style: GoogleFonts.inter(
+                                              style: TextStyle(fontFamily: 'FiraSans',
                                                 color: tc.text40,
                                                 fontSize: 11,
                                                 fontWeight: FontWeight.w600,
@@ -1057,7 +1057,7 @@ class _TxTile extends StatelessWidget {
                         child: Text(
                           t.category,
                           maxLines: 1,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text100,
                               fontSize: 13,
                               fontWeight: FontWeight.w600),
@@ -1075,7 +1075,7 @@ class _TxTile extends StatelessWidget {
                           ),
                           child: Text(
                             t.sourceBadge,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: color,
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
@@ -1091,7 +1091,7 @@ class _TxTile extends StatelessWidget {
                     t.subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                    style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
                   ),
                 ],
               ),
@@ -1100,7 +1100,7 @@ class _TxTile extends StatelessWidget {
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               AmountText(
                 '${t.isIncome ? '+' : t.isTransfer ? '⇄ ' : '− '}${compactMoney(t.amount)}',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: color,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -1110,7 +1110,7 @@ class _TxTile extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 _timeStr(t.date),
-                style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
               ),
             ]),
             const SizedBox(width: 2),
@@ -1142,7 +1142,7 @@ class _DayTotals extends StatelessWidget {
       }
     }
 
-    final style = GoogleFonts.inter(
+    final style = TextStyle(fontFamily: 'FiraSans',
       fontSize: 10.5,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.4,
@@ -1205,7 +1205,7 @@ class _Chip extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: selected ? chipColor : tc.text40,
             fontSize: 12,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w500,

@@ -8,7 +8,6 @@ import 'package:DayOne/ui/pages/profile/ChangePassword.dart';
 import '../../core/constant/app_colors.dart';
 import '../../core/constant/theme_provider.dart';
 import 'package:DayOne/ui/component/navbar.dart';
-import 'package:DayOne/ui/pages/Splash_screen.dart';
 import 'package:DayOne/ui/pages/auth/forgetpass.dart';
 import 'package:DayOne/ui/pages/auth/login.dart';
 import 'package:DayOne/ui/pages/auth/signup.dart';
@@ -30,7 +29,6 @@ import 'package:DayOne/ui/pages/Notification/Notification.dart';
 import 'package:DayOne/ui/pages/transections/Trasections.dart';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -67,10 +65,6 @@ void main() async {
     debugPrint('Google Sign-In initialization error: $e');
   }
 
-  FlutterNativeSplash.preserve(
-    widgetsBinding: widgetsBinding,
-  );
-
   runApp(const DayOne());
 
   // Initialize notifications after the first frame.
@@ -97,7 +91,7 @@ class DayOne extends StatelessWidget {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode: ThemeNotifier().mode,
-          home: const SplashScreen(),
+          home: const StartupScreen(),
           routes: routes,
         );
       },

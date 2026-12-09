@@ -72,7 +72,7 @@ class _CreateCommunityPageState extends State<CreateCommunityPage> {
         elevation: 0,
         title: Text(
           'Create Your Community',
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: tc.text100,
             fontSize: 16,
             fontWeight: FontWeight.w700,

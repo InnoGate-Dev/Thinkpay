@@ -40,7 +40,7 @@ class _LoginState extends State<Login> {
     await ProfileSync.ensureLoaded(force: true);
     if (!mounted) return;
     _announceRestoredAccount(deletionCancelled);
-    Navigator.pushReplacementNamed(context, '/home');
+    Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false);
   }
 
   /// Tells the user their account is back when this sign-in landed inside the

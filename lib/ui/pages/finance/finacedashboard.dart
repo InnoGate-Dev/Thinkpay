@@ -138,7 +138,7 @@ class _FinanceDashboardPageState extends State<FinanceDashboardPage> {
             icon: const Icon(Icons.add_rounded, size: 20),
             label: Text(
               "",
-              style: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14),
+              style: TextStyle(fontFamily: 'FiraSans',fontWeight: FontWeight.w600, fontSize: 14),
             ),
           ),
           backgroundColor: tc.background,
@@ -242,7 +242,7 @@ class _Header extends StatelessWidget {
           children: [
             Text(
               'Finance',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
@@ -252,7 +252,7 @@ class _Header extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               '${months[now.month - 1]} overview',
-              style: GoogleFonts.inter(color: tc.text40, fontSize: 13),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 13),
             ),
           ],
         ),
@@ -298,7 +298,7 @@ class _NetBalanceCard extends StatelessWidget {
             children: [
               Text(
                 'Net Balance',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: Colors.white.withValues(alpha: 0.75),
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
@@ -317,7 +317,7 @@ class _NetBalanceCard extends StatelessWidget {
           const SizedBox(height: 8),
           AmountText(
             compactMoney(netBalance), // "-Rs. 1.25M" when overspent
-            style: GoogleFonts.manrope(
+            style: TextStyle(fontFamily: 'FiraSans',
               color: Colors.white,
               fontSize: 30,
               fontWeight: FontWeight.w800,
@@ -329,7 +329,7 @@ class _NetBalanceCard extends StatelessWidget {
             positive
                 ? 'You\'re in good shape this month'
                 : 'Spending is outpacing income',
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'FiraSans',
               color: Colors.white.withValues(alpha: 0.7),
               fontSize: 12,
             ),
@@ -449,12 +449,12 @@ class _StatTile extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               label,
-              style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
             ),
             const SizedBox(height: 2),
             AmountText(
               compactMoney(value),
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
@@ -552,7 +552,7 @@ class _CreditCardSectionCard extends StatelessWidget {
                 children: [
                   Text(
                     'Credit Cards',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.text100,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -561,7 +561,7 @@ class _CreditCardSectionCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     'Manage limit, interest rates, closing & due dates',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.text40,
                       fontSize: 11,
                     ),
@@ -621,7 +621,7 @@ class _QuickActionCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.text100,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -629,7 +629,7 @@ class _QuickActionCard extends StatelessWidget {
                   ),
                   Text(
                     subtitle,
-                    style: GoogleFonts.inter(color: tc.text40, fontSize: 10),
+                    style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 10),
                   ),
                 ],
               ),
@@ -683,7 +683,7 @@ class _CashFlowCard extends StatelessWidget {
         children: [
           Text(
             'Cash Flow',
-            style: GoogleFonts.manrope(
+            style: TextStyle(fontFamily: 'FiraSans',
               color: tc.text100,
               fontSize: 14,
               fontWeight: FontWeight.w700,
@@ -757,7 +757,7 @@ class _LegendDot extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 6),
-        Text(label, style: GoogleFonts.inter(color: tc.text70, fontSize: 12)),
+        Text(label, style: TextStyle(fontFamily: 'FiraSans',color: tc.text70, fontSize: 12)),
       ],
     );
   }
@@ -806,7 +806,7 @@ class _TopCategoriesCard extends StatelessWidget {
             children: [
               Text(
                 'Top Categories',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text100,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -816,7 +816,7 @@ class _TopCategoriesCard extends StatelessWidget {
                 onTap: onSeeAll,
                 child: Text(
                   'Manage',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.coreAction,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -831,7 +831,7 @@ class _TopCategoriesCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: Text(
                 'No expenses recorded yet.',
-                style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
               ),
             )
           else
@@ -854,7 +854,7 @@ class _TopCategoriesCard extends StatelessWidget {
                             e.key,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text70,
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
@@ -864,7 +864,7 @@ class _TopCategoriesCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         AmountText(
                           compactMoney(e.value),
-                          style: GoogleFonts.manrope(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text100,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -930,7 +930,7 @@ class _RecentActivityCard extends StatelessWidget {
             children: [
               Text(
                 'Recent Activity',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text100,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -940,7 +940,7 @@ class _RecentActivityCard extends StatelessWidget {
                 onTap: onSeeAll,
                 child: Text(
                   'See all',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.coreAction,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -956,7 +956,7 @@ class _RecentActivityCard extends StatelessWidget {
               child: Center(
                 child: Text(
                   'No transactions yet.',
-                  style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
                 ),
               ),
             )
@@ -1023,14 +1023,14 @@ class _TxnTile extends StatelessWidget {
 
                 Text(
                   '${t.category} · ${_formatDate(t.date)}',
-                  style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
                 ),
               ],
             ),
           ),
           AmountText(
             '${_sign()}${compactMoney(t.amount)}',
-            style: GoogleFonts.manrope(
+            style: TextStyle(fontFamily: 'FiraSans',
               color: color,
               fontSize: 13,
               fontWeight: FontWeight.w700,

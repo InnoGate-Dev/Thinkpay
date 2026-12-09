@@ -229,7 +229,7 @@ class _FinancePageState extends State<FinancePage>
                       const SizedBox(width: 4),
                       Text(
                         'Manage Budgets',
-                        style: GoogleFonts.manrope(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text100,
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
@@ -360,11 +360,11 @@ class _SegmentedControl extends StatelessWidget {
         padding: const EdgeInsets.all(3),
         labelColor: tc.text100,
         unselectedLabelColor: tc.text40,
-        labelStyle: GoogleFonts.inter(
+        labelStyle: TextStyle(fontFamily: 'FiraSans',
           fontWeight: FontWeight.w600,
           fontSize: 13,
         ),
-        unselectedLabelStyle: GoogleFonts.inter(
+        unselectedLabelStyle: TextStyle(fontFamily: 'FiraSans',
           fontWeight: FontWeight.w400,
           fontSize: 13,
         ),
@@ -497,7 +497,7 @@ class _FinanceTab extends StatelessWidget {
                 children: [
                   Text(
                     chartTitle,
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.text100,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -524,7 +524,7 @@ class _FinanceTab extends StatelessWidget {
                                 children: [
                                   Text(
                                     '${pieSections.length}',
-                                    style: GoogleFonts.manrope(
+                                    style: TextStyle(fontFamily: 'FiraSans',
                                       color: tc.text100,
                                       fontSize: 22,
                                       fontWeight: FontWeight.w800,
@@ -534,7 +534,7 @@ class _FinanceTab extends StatelessWidget {
                                     pieSections.length == 1
                                         ? 'category'
                                         : 'categories',
-                                    style: GoogleFonts.inter(
+                                    style: TextStyle(fontFamily: 'FiraSans',
                                       color: tc.text40,
                                       fontSize: 10,
                                     ),
@@ -567,7 +567,7 @@ class _FinanceTab extends StatelessWidget {
                                     const SizedBox(width: 8),
                                     Text(
                                       legendLabels[i],
-                                      style: GoogleFonts.inter(
+                                      style: TextStyle(fontFamily: 'FiraSans',
                                         color: tc.text70,
                                         fontSize: 12,
                                       ),
@@ -580,7 +580,7 @@ class _FinanceTab extends StatelessWidget {
                                 padding: const EdgeInsets.only(top: 4),
                                 child: Text(
                                   '+$hiddenLegendCount more',
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(fontFamily: 'FiraSans',
                                     color: tc.text40,
                                     fontSize: 11,
                                   ),
@@ -603,7 +603,7 @@ class _FinanceTab extends StatelessWidget {
             children: [
               Text(
                 'Categories',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text100,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -611,7 +611,7 @@ class _FinanceTab extends StatelessWidget {
               ),
               Text(
                 '${budgets.length + virtualItems.length} total',
-                style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
               ),
             ],
           ),
@@ -637,7 +637,7 @@ class _FinanceTab extends StatelessWidget {
                     Text(
                       'No budget categories yet.\nTap + to create one.',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 13,
                         height: 1.6,
@@ -711,19 +711,19 @@ class _FinanceCard extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: Text(
           'Delete Category',
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: tc.text100,
             fontWeight: FontWeight.w700,
           ),
         ),
         content: Text(
           'Remove "${b.name}" from your budget?',
-          style: GoogleFonts.inter(color: tc.text70),
+          style: TextStyle(fontFamily: 'FiraSans',color: tc.text70),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Cancel', style: GoogleFonts.inter(color: tc.text40)),
+            child: Text('Cancel', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40)),
           ),
           TextButton(
             onPressed: () {
@@ -732,7 +732,7 @@ class _FinanceCard extends StatelessWidget {
             },
             child: Text(
               'Delete',
-              style: GoogleFonts.inter(color: tc.accentExpense),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.accentExpense),
             ),
           ),
         ],
@@ -788,7 +788,7 @@ class _FinanceCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         b.name,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text100,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -807,7 +807,7 @@ class _FinanceCard extends StatelessWidget {
                         ),
                         child: Text(
                           'Over budget',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.accentExpense,
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
@@ -843,7 +843,7 @@ class _FinanceCard extends StatelessWidget {
                               const SizedBox(width: 8),
                               Text(
                                 'Edit',
-                                style: GoogleFonts.inter(color: tc.text100),
+                                style: TextStyle(fontFamily: 'FiraSans',color: tc.text100),
                               ),
                             ],
                           ),
@@ -861,7 +861,7 @@ class _FinanceCard extends StatelessWidget {
                               Text(
                                 'Delete',
                                 style:
-                                    GoogleFonts.inter(color: tc.accentExpense),
+                                    TextStyle(fontFamily: 'FiraSans',color: tc.accentExpense),
                               ),
                             ],
                           ),
@@ -889,7 +889,7 @@ class _FinanceCard extends StatelessWidget {
                     const SizedBox(width: 10),
                     Text(
                       hasTarget ? '${(pct * 100).toStringAsFixed(0)}%' : '—',
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: bar,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -904,7 +904,7 @@ class _FinanceCard extends StatelessWidget {
                   children: [
                     Text(
                       '${_fmt(actual)} ${b.type == TransactionType.expense ? 'spent' : 'received'}',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: bar,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -917,7 +917,7 @@ class _FinanceCard extends StatelessWidget {
                           hasTarget
                               ? 'of ${_fmt(expected)}'
                               : 'no planned amount',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text40,
                             fontSize: 12,
                           ),
@@ -1011,7 +1011,7 @@ class _VirtualTransferItem extends StatelessWidget {
                     children: [
                       Text(
                         label,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text100,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -1019,7 +1019,7 @@ class _VirtualTransferItem extends StatelessWidget {
                       ),
                       Text(
                         subtitle,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text40,
                           fontSize: 11,
                         ),
@@ -1038,7 +1038,7 @@ class _VirtualTransferItem extends StatelessWidget {
                   ),
                   child: Text(
                     'Transfer Out',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: color,
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
@@ -1064,7 +1064,7 @@ class _VirtualTransferItem extends StatelessWidget {
                 const SizedBox(width: 10),
                 Text(
                   '${(pct * 100).toStringAsFixed(0)}%',
-                  style: GoogleFonts.manrope(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: color,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -1078,7 +1078,7 @@ class _VirtualTransferItem extends StatelessWidget {
               children: [
                 Text(
                   '${_fmt(actual)} transferred',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: color,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -1086,7 +1086,7 @@ class _VirtualTransferItem extends StatelessWidget {
                 ),
                 Text(
                   'of ${_fmt(target)}',
-                  style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
                 ),
               ],
             ),
@@ -1148,12 +1148,12 @@ class _SummaryRow extends StatelessWidget {
               children: [
                 Text(
                   'Planned',
-                  style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   _fmt(totalExpected),
-                  style: GoogleFonts.manrope(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text100,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
@@ -1185,7 +1185,7 @@ class _SummaryRow extends StatelessWidget {
                     children: [
                       Text(
                         'Actual',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text40,
                           fontSize: 11,
                         ),
@@ -1200,7 +1200,7 @@ class _SummaryRow extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     _fmt(totalActual),
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: accent,
                       fontSize: 18,
                       fontWeight: FontWeight.w700,

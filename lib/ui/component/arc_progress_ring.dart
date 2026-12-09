@@ -32,9 +32,9 @@ class ArcProgressRing extends StatelessWidget {
               children: [
                 Text(
                   '${(value * 100).toStringAsFixed(0)}%',
-                  style: GoogleFonts.manrope(color: tc.text100, fontSize: 14, fontWeight: FontWeight.w800),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 14, fontWeight: FontWeight.w800),
                 ),
-                Text(label, style: GoogleFonts.inter(color: tc.text40, fontSize: 9)),
+                Text(label, style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 9)),
               ],
             ),
           ),

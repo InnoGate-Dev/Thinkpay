@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:video_player/video_player.dart';
+import '../../core/repository/userRepo.dart';
+import '../../providers/profile_sync.dart';
 
 /// DayOne – redesigned startup screen with video background loop and bottom fade.
 class StartupScreen extends StatefulWidget {
@@ -25,10 +26,12 @@ class _C {
 class _StartupScreenState extends State<StartupScreen> {
   late final VideoPlayerController _controller;
   bool _isInitialized = false;
+  bool _checkingSession = true;
 
   @override
   void initState() {
     super.initState();
+    _checkSession();
     _controller = VideoPlayerController.asset('lib/assets/video/1125.mp4')
       ..initialize().then((_) {
         if (!mounted) return;
@@ -39,6 +42,17 @@ class _StartupScreenState extends State<StartupScreen> {
           _isInitialized = true;
         });
       });
+  }
+
+  Future<void> _checkSession() async {
+    final loggedIn = await UserRepository().isLoggedIn;
+    if (!mounted) return;
+    if (loggedIn) {
+      Navigator.of(context).pushReplacementNamed('/home');
+      ProfileSync.ensureLoaded();
+      return;
+    }
+    setState(() => _checkingSession = false);
   }
 
   @override
@@ -54,6 +68,14 @@ class _StartupScreenState extends State<StartupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_checkingSession) {
+      return const Scaffold(
+        backgroundColor: _C.forestBottom,
+        body: Center(
+          child: CircularProgressIndicator(color: _C.marigold),
+        ),
+      );
+    }
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(
         statusBarColor: Colors.transparent,
@@ -109,7 +131,7 @@ class _StartupScreenState extends State<StartupScreen> {
                     const Spacer(),
                     Text(
                       'Money that grows\nwhen you do.',
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         fontSize: 36,
                         height: 1.1,
                         fontWeight: FontWeight.w800,
@@ -120,7 +142,7 @@ class _StartupScreenState extends State<StartupScreen> {
                     const SizedBox(height: 12),
                     Text(
                       'Track spending, reach your goals, and get AI insights that help you improve a little every day.',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         fontSize: 15,
                         height: 1.5,
                         color: _C.ivoryMuted,
@@ -169,7 +191,7 @@ class _Logo extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(
               '1',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
                 color: _C.ink,
@@ -180,7 +202,7 @@ class _Logo extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             'DayOne',
-            style: GoogleFonts.manrope(
+            style: TextStyle(fontFamily: 'FiraSans',
               fontSize: 20,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.4,
@@ -216,7 +238,7 @@ class _PrimaryButton extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             fontSize: 16,
             fontWeight: FontWeight.w800,
           ),
@@ -247,7 +269,7 @@ class _SecondaryButton extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'FiraSans',
             fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
@@ -272,7 +294,7 @@ class _TrustLine extends StatelessWidget {
         Flexible(
           child: Text(
             'We only get what you add.',
-            style: GoogleFonts.inter(fontSize: 12, color: _C.ivoryMuted),
+            style: TextStyle(fontFamily: 'FiraSans',fontSize: 12, color: _C.ivoryMuted),
           ),
         ),
       ],

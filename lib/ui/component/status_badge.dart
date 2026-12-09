@@ -32,7 +32,7 @@ class StatusBadge extends StatelessWidget {
           const SizedBox(width: 5),
           Text(
             status.label,
-            style: GoogleFonts.inter(color: color, fontSize: dense ? 11 : 12, fontWeight: FontWeight.w600),
+            style: TextStyle(fontFamily: 'FiraSans',color: color, fontSize: dense ? 11 : 12, fontWeight: FontWeight.w600),
           ),
         ],
       ),

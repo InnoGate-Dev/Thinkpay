@@ -42,7 +42,7 @@ class TransactionTile extends StatelessWidget {
               children: [
                 Text(
                   transaction.category,
-                  style: GoogleFonts.manrope(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text100,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -52,7 +52,7 @@ class TransactionTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     transaction.notes!,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.text40,
                       fontSize: 11,
                       fontWeight: FontWeight.w400,
@@ -71,7 +71,7 @@ class TransactionTile extends StatelessWidget {
             children: [
               Text(
                 '${isIncome ? '+' : '−'} ${formatAmount(transaction.amount)}',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: isIncome ? tc.coreAction : tc.text100,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -81,7 +81,7 @@ class TransactionTile extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 formatDate(transaction.date),
-                style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
               ),
             ],
           ),

@@ -141,7 +141,7 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
                   Expanded(
                     child: Text(
                       'Edit Loan',
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text100,
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
@@ -235,7 +235,7 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
                     const SizedBox(height: 4),
                     Text(
                       'Auto-suggested from principal, rate & duration — adjust if needed.',
-                      style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                      style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
                     ),
                     const SizedBox(height: 16),
 
@@ -269,7 +269,7 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
                             const SizedBox(width: 10),
                             Text(
                               '${_startDate.year}-${_startDate.month.toString().padLeft(2, '0')}-${_startDate.day.toString().padLeft(2, '0')}',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                   color: tc.text100, fontSize: 13),
                             ),
                           ],
@@ -292,7 +292,7 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
                           dropdownColor: tc.surface2,
                           icon: Icon(Icons.keyboard_arrow_down,
                               color: tc.text70, size: 18),
-                          style: GoogleFonts.manrope(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text100,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -315,7 +315,7 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
                     if (_error != null) ...[
                       const SizedBox(height: 14),
                       Text(_error!,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.accentExpense, fontSize: 12)),
                     ],
                     const SizedBox(height: 8),
@@ -341,7 +341,7 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
                       ),
                       child: Text(
                         'Cancel',
-                        style: GoogleFonts.manrope(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text70,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -371,7 +371,7 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
                       )
                           : Text(
                         'Save Changes',
-                        style: GoogleFonts.manrope(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),
@@ -402,7 +402,7 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
     padding: const EdgeInsets.only(bottom: 6),
     child: Text(
       text,
-      style: GoogleFonts.inter(
+      style: TextStyle(fontFamily: 'FiraSans',
           color: tc.text70, fontSize: 12, fontWeight: FontWeight.w600),
     ),
   );
@@ -421,12 +421,12 @@ class _EditLoanDialogState extends State<EditLoanDialog> {
       keyboardType: keyboardType,
       validator: validator,
       onChanged: onChanged,
-      style: GoogleFonts.manrope(
+      style: TextStyle(fontFamily: 'FiraSans',
           color: tc.text100, fontSize: 14, fontWeight: FontWeight.w600),
       decoration: InputDecoration(
         hintText: hint,
         prefixText: prefix,
-        hintStyle: GoogleFonts.inter(color: tc.text20, fontSize: 13),
+        hintStyle: TextStyle(fontFamily: 'FiraSans',color: tc.text20, fontSize: 13),
         filled: true,
         fillColor: tc.surface2,
         border: OutlineInputBorder(

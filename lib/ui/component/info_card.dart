@@ -68,7 +68,7 @@ class InfoRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: GoogleFonts.inter(color: tc.text70, fontSize: 13, fontWeight: FontWeight.w500),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.text70, fontSize: 13, fontWeight: FontWeight.w500),
             ),
           ),
           Flexible(
@@ -76,7 +76,7 @@ class InfoRow extends StatelessWidget {
               value,
               textAlign: TextAlign.right,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: valueColor ?? tc.text100,
                 fontSize: 13,
                 fontWeight: valueBold ? FontWeight.w700 : FontWeight.w600,

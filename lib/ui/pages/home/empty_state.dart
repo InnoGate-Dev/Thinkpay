@@ -23,7 +23,7 @@ class EmptyState extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'FiraSans',
               color: tc.text40,
               fontSize: 14,
               height: 1.6,

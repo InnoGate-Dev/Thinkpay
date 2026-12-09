@@ -57,8 +57,8 @@ class SegmentedTabBar extends StatelessWidget {
         padding: const EdgeInsets.all(3),
         labelColor: tc.text100,
         unselectedLabelColor: tc.text40,
-        labelStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: fontSize),
-        unselectedLabelStyle: GoogleFonts.inter(fontWeight: FontWeight.w400, fontSize: fontSize),
+        labelStyle: TextStyle(fontFamily: 'FiraSans',fontWeight: FontWeight.w600, fontSize: fontSize),
+        unselectedLabelStyle: TextStyle(fontFamily: 'FiraSans',fontWeight: FontWeight.w400, fontSize: fontSize),
         tabs: [
           for (final label in tabs) Tab(text: label, height: tabHeight),
         ],

@@ -49,11 +49,11 @@ class MetricCard extends StatelessWidget {
             child: Icon(icon, color: accentColor, size: 16),
           ),
           const SizedBox(height: 10),
-          Text(label, style: GoogleFonts.inter(color: tc.text40, fontSize: 11, fontWeight: FontWeight.w500)),
+          Text(label, style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11, fontWeight: FontWeight.w500)),
           const SizedBox(height: 3),
           AmountText(
             value,
-            style: GoogleFonts.manrope(
+            style: TextStyle(fontFamily: 'FiraSans',
               color: accentColor,
               fontSize: 14,
               fontWeight: FontWeight.w800,

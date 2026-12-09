@@ -138,7 +138,7 @@ class _SetGoalPageState extends State<SetGoalPage>
             icon: const Icon(Icons.add_rounded, size: 20),
             label: Text(
               'New Goal',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'FiraSans',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
               ),
@@ -160,7 +160,7 @@ class _SetGoalPageState extends State<SetGoalPage>
                           children: [
                             Text(
                               'My Goals',
-                              style: GoogleFonts.manrope(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                 color: tc.text100,
                                 fontSize: 24,
                                 fontWeight: FontWeight.w800,
@@ -170,7 +170,7 @@ class _SetGoalPageState extends State<SetGoalPage>
                             const SizedBox(height: 2),
                             Text(
                               'Track savings & investments',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                 color: tc.text40,
                                 fontSize: 13,
                               ),
@@ -205,7 +205,7 @@ class _SetGoalPageState extends State<SetGoalPage>
                           Expanded(
                             child: Text(
                               'Failed to load goals. Tap ↺ to retry.',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                   color: tc.accentExpense, fontSize: 12),
                             ),
                           ),
@@ -329,7 +329,7 @@ class _GoalOverviewTabState extends State<_GoalOverviewTab> {
             const SizedBox(height: 14),
             Text(
               'No goals yet',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text70,
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -338,7 +338,7 @@ class _GoalOverviewTabState extends State<_GoalOverviewTab> {
             const SizedBox(height: 6),
             Text(
               'Tap + New Goal to start tracking',
-              style: GoogleFonts.inter(color: tc.text40, fontSize: 13),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 13),
             ),
           ],
         ),
@@ -398,7 +398,7 @@ class _GoalOverviewTabState extends State<_GoalOverviewTab> {
                   children: [
                     Text(
                       'Overall Progress',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -408,7 +408,7 @@ class _GoalOverviewTabState extends State<_GoalOverviewTab> {
                     const SizedBox(height: 6),
                     Text(
                       _fmt(totalSaved),
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.coreAction,
                         fontSize: 24,
                         fontWeight: FontWeight.w800,
@@ -418,7 +418,7 @@ class _GoalOverviewTabState extends State<_GoalOverviewTab> {
                     const SizedBox(height: 2),
                     Text(
                       'of ${_fmt(totalTarget)} target',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 12,
                       ),
@@ -443,7 +443,7 @@ class _GoalOverviewTabState extends State<_GoalOverviewTab> {
                     const SizedBox(height: 6),
                     Text(
                       '${completed.length} of ${displayGoals.length} goals completed',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text70,
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
@@ -653,7 +653,7 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title.toUpperCase(),
-      style: GoogleFonts.inter(
+      style: TextStyle(fontFamily: 'FiraSans',
         color: tc.text40,
         fontSize: 10,
         fontWeight: FontWeight.w700,
@@ -727,7 +727,7 @@ class _OverviewStatChip extends StatelessWidget {
                   children: [
                     Text(
                       value,
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text100,
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
@@ -735,7 +735,7 @@ class _OverviewStatChip extends StatelessWidget {
                     ),
                     Text(
                       label,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
@@ -744,7 +744,7 @@ class _OverviewStatChip extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       sub,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: iconColor,
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
@@ -822,7 +822,7 @@ class _CategorySplitBar extends StatelessWidget {
             Expanded(
               child: Text(
                 'Savings',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text70,
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
@@ -831,7 +831,7 @@ class _CategorySplitBar extends StatelessWidget {
             ),
             Text(
               '${(savingsFrac * 100).toStringAsFixed(0)}%',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.coreAction,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -843,7 +843,7 @@ class _CategorySplitBar extends StatelessWidget {
             Expanded(
               child: Text(
                 'Investments',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text70,
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
@@ -852,7 +852,7 @@ class _CategorySplitBar extends StatelessWidget {
             ),
             Text(
               '${(investFrac * 100).toStringAsFixed(0)}%',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: const Color(0xFF7C86F5),
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -932,7 +932,7 @@ class _SpotlightGoalRow extends StatelessWidget {
                   Expanded(
                     child: Text(
                       goal.name,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text100,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -948,7 +948,7 @@ class _SpotlightGoalRow extends StatelessWidget {
                   ],
                   Text(
                     '$pct%',
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: _accent,
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
@@ -979,7 +979,7 @@ class _SpotlightGoalRow extends StatelessWidget {
                   Expanded(
                     child: AmountText(
                       '${compactMoney(goal.savedAmount)} of ${compactMoney(goal.targetAmount)}',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 11,
                       ),
@@ -988,7 +988,7 @@ class _SpotlightGoalRow extends StatelessWidget {
                   if (!goal.isCompleted) ...[
                     Text(
                       'Tap to add',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: _accent.withValues(alpha: 0.7),
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
@@ -1025,7 +1025,7 @@ class _BreakdownRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: tc.text70,
             fontSize: 13,
             fontWeight: FontWeight.w500,
@@ -1033,7 +1033,7 @@ class _BreakdownRow extends StatelessWidget {
         ),
         Text(
           value,
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: valueColor,
             fontSize: 13,
             fontWeight: FontWeight.w700,
@@ -1074,7 +1074,7 @@ class _ArcProgressRing extends StatelessWidget {
           child: Center(
             child: Text(
               '${(value * 100).toStringAsFixed(0)}%',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
@@ -1165,11 +1165,11 @@ class _GoalTabBar extends StatelessWidget {
         padding: const EdgeInsets.all(3),
         labelColor: tc.text100,
         unselectedLabelColor: tc.text40,
-        labelStyle: GoogleFonts.inter(
+        labelStyle: TextStyle(fontFamily: 'FiraSans',
           fontWeight: FontWeight.w600,
           fontSize: 12,
         ),
-        unselectedLabelStyle: GoogleFonts.inter(
+        unselectedLabelStyle: TextStyle(fontFamily: 'FiraSans',
           fontWeight: FontWeight.w400,
           fontSize: 12,
         ),
@@ -1228,12 +1228,12 @@ class _GoalListState extends State<_GoalList> {
                 const SizedBox(height: 12),
                 Text(
                   widget.emptyLabel,
-                  style: GoogleFonts.inter(color: widget.tc.text40, fontSize: 14),
+                  style: TextStyle(fontFamily: 'FiraSans',color: widget.tc.text40, fontSize: 14),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Tap + New Goal to get started',
-                  style: GoogleFonts.inter(color: widget.tc.text20, fontSize: 12),
+                  style: TextStyle(fontFamily: 'FiraSans',color: widget.tc.text20, fontSize: 12),
                 ),
               ],
             ),
@@ -1302,19 +1302,19 @@ class _GoalCard extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: Text(
           'Delete Goal',
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: tc.text100,
             fontWeight: FontWeight.w700,
           ),
         ),
         content: Text(
           'Are you sure you want to delete "${goal.name}"?',
-          style: GoogleFonts.inter(color: tc.text70),
+          style: TextStyle(fontFamily: 'FiraSans',color: tc.text70),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Cancel', style: GoogleFonts.inter(color: tc.text40)),
+            child: Text('Cancel', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40)),
           ),
           TextButton(
             onPressed: () {
@@ -1323,7 +1323,7 @@ class _GoalCard extends StatelessWidget {
             },
             child: Text(
               'Delete',
-              style: GoogleFonts.inter(color: tc.accentExpense),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.accentExpense),
             ),
           ),
         ],
@@ -1395,7 +1395,7 @@ class _GoalCard extends StatelessWidget {
                         children: [
                           Text(
                             goal.name,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text100,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -1415,7 +1415,7 @@ class _GoalCard extends StatelessWidget {
                                 ),
                                 child: Text(
                                   _typeLabel,
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(fontFamily: 'FiraSans',
                                     color: _accentColor,
                                     fontSize: 10,
                                     fontWeight: FontWeight.w600,
@@ -1433,7 +1433,7 @@ class _GoalCard extends StatelessWidget {
                                 const SizedBox(width: 3),
                                 Text(
                                   'Completed',
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(fontFamily: 'FiraSans',
                                     color: _accentColor,
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
@@ -1474,7 +1474,7 @@ class _GoalCard extends StatelessWidget {
                                 const SizedBox(width: 8),
                                 Text(
                                   'Add Amount',
-                                  style: GoogleFonts.inter(color: tc.text100),
+                                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text100),
                                 ),
                               ],
                             ),
@@ -1491,7 +1491,7 @@ class _GoalCard extends StatelessWidget {
                               const SizedBox(width: 8),
                               Text(
                                 'Edit Goal',
-                                style: GoogleFonts.inter(color: tc.text100),
+                                style: TextStyle(fontFamily: 'FiraSans',color: tc.text100),
                               ),
                             ],
                           ),
@@ -1508,7 +1508,7 @@ class _GoalCard extends StatelessWidget {
                               const SizedBox(width: 8),
                               Text(
                                 'Delete',
-                                style: GoogleFonts.inter(
+                                style: TextStyle(fontFamily: 'FiraSans',
                                   color: tc.accentExpense,
                                 ),
                               ),
@@ -1529,7 +1529,7 @@ class _GoalCard extends StatelessWidget {
                   children: [
                     Text(
                       'Target Progress',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text70,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -1537,7 +1537,7 @@ class _GoalCard extends StatelessWidget {
                     ),
                     Text(
                       '${(goal.progress * 100).toStringAsFixed(0)}%',
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: _accentColor,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -1574,14 +1574,14 @@ class _GoalCard extends StatelessWidget {
                       children: [
                         Text(
                           'Saved',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text40,
                             fontSize: 10,
                           ),
                         ),
                         Text(
                           _fmt(goal.savedAmount),
-                          style: GoogleFonts.manrope(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: _accentColor,
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -1600,7 +1600,7 @@ class _GoalCard extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '${_fmt(goal.remaining)} left',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text20,
                               fontSize: 11,
                             ),
@@ -1612,14 +1612,14 @@ class _GoalCard extends StatelessWidget {
                       children: [
                         Text(
                           'Target',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text40,
                             fontSize: 10,
                           ),
                         ),
                         Text(
                           _fmt(goal.targetAmount),
-                          style: GoogleFonts.manrope(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text70,
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -1643,7 +1643,7 @@ class _GoalCard extends StatelessWidget {
                   children: [
                     Text(
                       'Monthly Contribution',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text70,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -1651,7 +1651,7 @@ class _GoalCard extends StatelessWidget {
                     ),
                     Text(
                       '${(goal.monthlyProgress * 100).toStringAsFixed(0)}%',
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.intelligenceAccent,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -1690,14 +1690,14 @@ class _GoalCard extends StatelessWidget {
                       children: [
                         Text(
                           'Monthly Spent',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text40,
                             fontSize: 10,
                           ),
                         ),
                         Text(
                           _fmt(goal.currentBalance),
-                          style: GoogleFonts.manrope(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.intelligenceAccent,
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -1710,14 +1710,14 @@ class _GoalCard extends StatelessWidget {
                       children: [
                         Text(
                           'Expected Monthly',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text40,
                             fontSize: 10,
                           ),
                         ),
                         Text(
                           _fmt(goal.expectedMonthlySpend),
-                          style: GoogleFonts.manrope(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text70,
                             fontSize: 13,
                             fontWeight: FontWeight.w700,

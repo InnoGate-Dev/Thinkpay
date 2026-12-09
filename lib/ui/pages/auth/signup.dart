@@ -809,7 +809,7 @@ class _LeaderInfoCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 'Community Leader Requirements',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: tc.coreAction,

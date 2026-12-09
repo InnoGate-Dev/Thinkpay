@@ -87,7 +87,7 @@ class _CommunityUpdatePageState extends State<CommunityUpdatePage> {
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
                   child: Text(
                     'Community',
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: colors.text100,
                       fontSize: 24,
                       fontWeight: FontWeight.w800,

@@ -1,52 +1,51 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 // ── Typography ──────────────────────────────────────────────────────────────
 class AppTypography {
-  static TextStyle get display => GoogleFonts.manrope(
+  static TextStyle get display => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 40,
     fontWeight: FontWeight.w700,
     height: 48 / 40,
     letterSpacing: -0.02 * 40,
   );
-  static TextStyle get headlineLg => GoogleFonts.manrope(
+  static TextStyle get headlineLg => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 32,
     fontWeight: FontWeight.w600,
     height: 40 / 32,
     letterSpacing: -0.01 * 32,
   );
-  static TextStyle get headlineLgMobile => GoogleFonts.manrope(
+  static TextStyle get headlineLgMobile => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 24,
     fontWeight: FontWeight.w600,
     height: 32 / 24,
   );
-  static TextStyle get headlineMd => GoogleFonts.manrope(
+  static TextStyle get headlineMd => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 20,
     fontWeight: FontWeight.w600,
     height: 28 / 20,
   );
-  static TextStyle get bodyLg => GoogleFonts.inter(
+  static TextStyle get bodyLg => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 18,
     fontWeight: FontWeight.w400,
     height: 28 / 18,
   );
-  static TextStyle get bodyMd => GoogleFonts.inter(
+  static TextStyle get bodyMd => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 16,
     fontWeight: FontWeight.w400,
     height: 24 / 16,
   );
-  static TextStyle get bodySm => GoogleFonts.inter(
+  static TextStyle get bodySm => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 14,
     fontWeight: FontWeight.w400,
     height: 20 / 14,
   );
-  static TextStyle get labelCaps => GoogleFonts.inter(
+  static TextStyle get labelCaps => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 12,
     fontWeight: FontWeight.w600,
     height: 16 / 12,
     letterSpacing: 0.05 * 12,
   );
-  static TextStyle get dataMono => GoogleFonts.jetBrainsMono(
+  static TextStyle get dataMono => const TextStyle(fontFamily: 'FiraSans',
     fontSize: 14,
     fontWeight: FontWeight.w500,
     height: 20 / 14,
@@ -86,6 +85,9 @@ class _Brand {
   static const forestTop    = Color(0xFF17513A);
   static const forestBottom = Color(0xFF0B2218);
   static const forestRaised = Color(0xFF1F5C43);
+  static const orange = Color(0xFFF47A20);
+  static const orangeLight = Color(0xFFFFA14A);
+  static const orangeDark = Color(0xFFD95F0E);
 
   // Ivory (light canvas + text on forest)
   static const ivory       = Color(0xFFF6F2E7);
@@ -97,7 +99,7 @@ class _Brand {
   static const inkMuted = Color(0xFF5E7266);
 
   // Accents
-  static const marigold = Color(0xFFF2B84B); // primary action
+  static const marigold = orange; // primary action
   static const growth   = Color(0xFF1E7A4E); // positive / income (light mode)
   static const mint     = Color(0xFF7FD6A3); // positive / income (dark mode)
   static const mintTint = Color(0xFFD7EDDD);
@@ -267,18 +269,18 @@ class ThemeColors {
     text40:                  _Brand.inkMuted,
     text20:                  Color(0xFFB9C4BB),
     text10:                  Color(0x1A12281D),
-    lime:                    _Brand.forestTop,
-    limeAccent:              _Brand.forestBottom,
-    limeDim:                 _Brand.mintTint,
-    limeBorder:              Color(0xFFA9CDB7),
+    lime:                    _Brand.orange,
+    limeAccent:              _Brand.orangeDark,
+    limeDim:                 Color(0x1AF47A20),
+    limeBorder:              Color(0x66F47A20),
     red:                     _Brand.terracotta,
     redDim:                  Color(0xFFFBE0DB),
     intelligenceAccent:      _Brand.growth,
     intelligenceAccentDim:   _Brand.mintTint,
     cardGradientStart:       _Brand.ivoryWarm,
     cardGradientEnd:         _Brand.ivory,
-    coreAction:              _Brand.forestTop,
-    coreActionDim:           _Brand.mintTint,
+    coreAction:              _Brand.orange,
+    coreActionDim:           Color(0x1AF47A20),
     accentExpense:           _Brand.terracotta,
     accentExpenseDim:        Color(0xFFFBE0DB),
     accent:                  _Brand.marigold,
@@ -333,7 +335,7 @@ class AppTheme {
         centerTitle: false,
       ),
       dividerColor: const Color(0xFF1F4231),
-      fontFamily: 'Inter',
+      fontFamily: 'FiraSans',
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: _Brand.marigold,
@@ -343,7 +345,7 @@ class AppTheme {
               borderRadius: BorderRadius.circular(AppRadius.lg)),
           padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-          textStyle: GoogleFonts.manrope(
+          textStyle: const TextStyle(fontFamily: 'FiraSans',
               fontSize: 16, fontWeight: FontWeight.w800),
           elevation: 0,
         ),
@@ -400,10 +402,10 @@ class AppTheme {
 
   static ThemeData light() {
     const colorScheme = ColorScheme.light(
-      primary: _Brand.forestTop,
-      onPrimary: Colors.white,
-      primaryContainer: _Brand.mintTint,
-      onPrimaryContainer: _Brand.forestBottom,
+      primary: _Brand.orange,
+      onPrimary: Color(0xFF542000),
+      primaryContainer: Color(0xFFFFE4CF),
+      onPrimaryContainer: Color(0xFF542000),
       secondary: _Brand.growth,
       onSecondary: Colors.white,
       secondaryContainer: _Brand.mintTint,
@@ -428,7 +430,7 @@ class AppTheme {
         centerTitle: false,
       ),
       dividerColor: const Color(0xFFE6E1D2),
-      fontFamily: 'Inter',
+      fontFamily: 'FiraSans',
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: _Brand.marigold,
@@ -438,7 +440,7 @@ class AppTheme {
               borderRadius: BorderRadius.circular(AppRadius.lg)),
           padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-          textStyle: GoogleFonts.manrope(
+          textStyle: const TextStyle(fontFamily: 'FiraSans',
               fontSize: 16, fontWeight: FontWeight.w800),
           elevation: 0,
         ),

@@ -223,7 +223,7 @@ class _CategoryTransactionsPageState extends State<CategoryTransactionsPage> {
                   widget.categoryName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.manrope(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text100,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -235,7 +235,7 @@ class _CategoryTransactionsPageState extends State<CategoryTransactionsPage> {
                   subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                  style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
                 ),
               ],
             ),
@@ -266,7 +266,7 @@ class _CategoryTransactionsPageState extends State<CategoryTransactionsPage> {
               Text(
                 _error!,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text40,
                   fontSize: 13,
                   height: 1.5,
@@ -277,7 +277,7 @@ class _CategoryTransactionsPageState extends State<CategoryTransactionsPage> {
                 onPressed: _load,
                 child: Text(
                   'Retry',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.coreAction,
                     fontWeight: FontWeight.w600,
                   ),
@@ -311,7 +311,7 @@ class _CategoryTransactionsPageState extends State<CategoryTransactionsPage> {
             children: [
               Text(
                 'Transactions',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text100,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -319,7 +319,7 @@ class _CategoryTransactionsPageState extends State<CategoryTransactionsPage> {
               ),
               Text(
                 '${_entries.length} total',
-                style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
               ),
             ],
           ),
@@ -345,7 +345,7 @@ class _CategoryTransactionsPageState extends State<CategoryTransactionsPage> {
                     Text(
                       'No transactions in this category yet.',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 13,
                         height: 1.6,
@@ -364,7 +364,7 @@ class _CategoryTransactionsPageState extends State<CategoryTransactionsPage> {
                     Expanded(
                       child: Text(
                         group.key,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text40,
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -464,14 +464,14 @@ class _SummaryCard extends StatelessWidget {
                       type == TransactionType.income
                           ? 'Total received'
                           : 'Total spent',
-                      style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                      style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
                     ),
                     const SizedBox(height: 3),
                     // Compact form matches the category card that opened this
                     // page; the detail sheet carries the exact figure.
                     AmountText(
                       compactMoney(actual),
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: accent,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -493,7 +493,7 @@ class _SummaryCard extends StatelessWidget {
                   ),
                   child: Text(
                     'Over budget',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.accentExpense,
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
@@ -519,7 +519,7 @@ class _SummaryCard extends StatelessWidget {
               const SizedBox(width: 10),
               Text(
                 hasTarget ? '${(pct * 100).toStringAsFixed(0)}%' : '—',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: bar,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -533,14 +533,14 @@ class _SummaryCard extends StatelessWidget {
             children: [
               Text(
                 hasTarget ? '${compactMoney(planned)} planned' : 'No planned amount',
-                style: GoogleFonts.inter(color: tc.text40, fontSize: 12),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12),
               ),
               if (hasTarget)
                 Text(
                   remaining >= 0
                       ? '${compactMoney(remaining)} left'
                       : '${compactMoney(-remaining)} over',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: remaining >= 0 ? tc.text40 : tc.accentExpense,
                     fontSize: 12,
                   ),
@@ -657,7 +657,7 @@ class _EntryTile extends StatelessWidget {
                             entry.typeLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text100,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -677,7 +677,7 @@ class _EntryTile extends StatelessWidget {
                             ),
                             child: Text(
                               'Card',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                 color: color,
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
@@ -694,7 +694,7 @@ class _EntryTile extends StatelessWidget {
                         subtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text40,
                           fontSize: 11,
                         ),
@@ -709,7 +709,7 @@ class _EntryTile extends StatelessWidget {
                 children: [
                   AmountText(
                     '${entry.amountPrefix}${compactMoney(entry.amount)}',
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: color,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -719,7 +719,7 @@ class _EntryTile extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     _timeLabel(entry.date),
-                    style: GoogleFonts.inter(color: tc.text40, fontSize: 11),
+                    style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11),
                   ),
                 ],
               ),
@@ -752,7 +752,7 @@ class _DayTotals extends StatelessWidget {
       }
     }
 
-    final style = GoogleFonts.inter(
+    final style = TextStyle(fontFamily: 'FiraSans',
       fontSize: 10.5,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.4,

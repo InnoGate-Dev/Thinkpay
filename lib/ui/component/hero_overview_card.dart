@@ -60,16 +60,16 @@ class HeroOverviewCard extends StatelessWidget {
                   children: [
                     Text(
                       '${activeLoans.length} Active Loan${activeLoans.length == 1 ? '' : 's'}',
-                      style: GoogleFonts.manrope(color: tc.text100, fontSize: 16, fontWeight: FontWeight.w700),
+                      style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 3),
-                    Text('${loans.length} total in portfolio', style: GoogleFonts.inter(color: tc.text40, fontSize: 12)),
+                    Text('${loans.length} total in portfolio', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12)),
                     const SizedBox(height: 12),
-                    Text('Total Payable', style: GoogleFonts.inter(color: tc.text40, fontSize: 11)),
+                    Text('Total Payable', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 11)),
                     const SizedBox(height: 3),
                     Text(
                       fmtRs(totalPayable),
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text100,
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
@@ -103,9 +103,9 @@ class HeroOverviewCard extends StatelessWidget {
             children: [
               Text(
                 'Paid: ${fmtRs(totalPaid)}',
-                style: GoogleFonts.inter(color: tc.coreAction, fontSize: 12, fontWeight: FontWeight.w600),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.coreAction, fontSize: 12, fontWeight: FontWeight.w600),
               ),
-              Text('Remaining: ${fmtRs(totalRemaining)}', style: GoogleFonts.inter(color: tc.text40, fontSize: 12)),
+              Text('Remaining: ${fmtRs(totalRemaining)}', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12)),
             ],
           ),
         ],

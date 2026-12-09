@@ -271,7 +271,7 @@ class _AiCenterTab extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'AI',
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'FiraSans',
               fontSize: 10,
               fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
               color: isActive ? tc.intelligenceAccent : tc.text40,
@@ -328,7 +328,7 @@ class _NavTab extends StatelessWidget {
             const SizedBox(height: 4),
             AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 180),
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'FiraSans',
                 fontSize: 10,
                 fontWeight: _isSelected ? FontWeight.w600 : FontWeight.w400,
                 color: _isSelected ? tc.coreAction : tc.text40,

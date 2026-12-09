@@ -100,7 +100,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
                         children: [
                           Text(
                             'Completed Goals',
-                            style: GoogleFonts.manrope(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text100,
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
@@ -109,7 +109,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
                           ),
                           Text(
                             'Achieved financial milestones',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text40,
                               fontSize: 12,
                             ),
@@ -150,7 +150,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
                       Expanded(
                         child: Text(
                           'Failed to load goals. Tap ↺ to retry.',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.accentExpense, fontSize: 12),
                         ),
                       ),
@@ -175,7 +175,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
                             const SizedBox(height: 16),
                             Text(
                               'ALL COMPLETED GOALS (${completedGoals.length})',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                 color: tc.text40,
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
@@ -259,7 +259,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
               children: [
                 Text(
                   '$count ${count == 1 ? 'Goal' : 'Goals'} Accomplished',
-                  style: GoogleFonts.manrope(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text100,
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -268,7 +268,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
                 const SizedBox(height: 4),
                 Text(
                   'Total saved: ${_fmt(totalSaved)}',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.intelligenceAccent,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -277,7 +277,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
                 const SizedBox(height: 2),
                 Text(
                   'Congratulations on achieving your financial targets!',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text40,
                     fontSize: 11,
                   ),
@@ -313,7 +313,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
             const SizedBox(height: 16),
             Text(
               'No completed goals yet',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
@@ -323,7 +323,7 @@ class _CompletedGoalPageState extends State<CompletedGoalPage> {
             Text(
               'When you reach your savings or investment target, your finished goals will appear here.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text40,
                 fontSize: 13,
                 height: 1.4,
@@ -369,19 +369,19 @@ class _CompletedGoalCard extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: Text(
           'Delete Completed Goal',
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: tc.text100,
             fontWeight: FontWeight.w700,
           ),
         ),
         content: Text(
           'Are you sure you want to delete "${goal.name}"?',
-          style: GoogleFonts.inter(color: tc.text70),
+          style: TextStyle(fontFamily: 'FiraSans',color: tc.text70),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Cancel', style: GoogleFonts.inter(color: tc.text40)),
+            child: Text('Cancel', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40)),
           ),
           TextButton(
             onPressed: () {
@@ -390,7 +390,7 @@ class _CompletedGoalCard extends StatelessWidget {
             },
             child: Text(
               'Delete',
-              style: GoogleFonts.inter(color: tc.accentExpense),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.accentExpense),
             ),
           ),
         ],
@@ -454,7 +454,7 @@ class _CompletedGoalCard extends StatelessWidget {
                     children: [
                       Text(
                         goal.name,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.text100,
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -474,7 +474,7 @@ class _CompletedGoalCard extends StatelessWidget {
                             ),
                             child: Text(
                               _typeLabel,
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                 color: _accentColor,
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
@@ -490,7 +490,7 @@ class _CompletedGoalCard extends StatelessWidget {
                           const SizedBox(width: 3),
                           Text(
                             'Completed',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: _accentColor,
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -528,7 +528,7 @@ class _CompletedGoalCard extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             'Edit Goal',
-                            style: GoogleFonts.inter(color: tc.text100),
+                            style: TextStyle(fontFamily: 'FiraSans',color: tc.text100),
                           ),
                         ],
                       ),
@@ -545,7 +545,7 @@ class _CompletedGoalCard extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             'Delete',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.accentExpense,
                             ),
                           ),
@@ -575,7 +575,7 @@ class _CompletedGoalCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 Text(
                   '100%',
-                  style: GoogleFonts.manrope(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: _accentColor,
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
@@ -594,14 +594,14 @@ class _CompletedGoalCard extends StatelessWidget {
                   children: [
                     Text(
                       'Achieved Amount',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 10,
                       ),
                     ),
                     Text(
                       _fmt(goal.savedAmount),
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: _accentColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
@@ -614,14 +614,14 @@ class _CompletedGoalCard extends StatelessWidget {
                   children: [
                     Text(
                       'Target Goal',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 10,
                       ),
                     ),
                     Text(
                       _fmt(goal.targetAmount),
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text70,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,

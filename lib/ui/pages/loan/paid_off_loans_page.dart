@@ -23,13 +23,13 @@ class PaidOffLoansPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: tc.background,
       appBar: AppBar(
-        title: Text('Paid Off Loans', style: GoogleFonts.manrope(fontWeight: FontWeight.w700)),
+        title: Text('Paid Off Loans', style: TextStyle(fontFamily: 'FiraSans',fontWeight: FontWeight.w700)),
       ),
       body: loans.isEmpty
           ? Center(
               child: Text(
                 'No paid off loans',
-                style: GoogleFonts.inter(color: tc.text40, fontSize: 14),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 14),
               ),
             )
           : ListView.builder(

@@ -92,6 +92,27 @@ flutter:
     - lib/assets/animations/
     - lib/assets/policyAgreement/
     - lib/assets/video/
+  fonts:
+    - family: FiraSans
+      fonts:
+        - asset: lib/assets/font/FiraSans-Thin.ttf
+          weight: 100
+        - asset: lib/assets/font/FiraSans-ExtraLight.ttf
+          weight: 200
+        - asset: lib/assets/font/FiraSans-Light.ttf
+          weight: 300
+        - asset: lib/assets/font/FiraSans-Regular.ttf
+          weight: 400
+        - asset: lib/assets/font/FiraSans-Medium.ttf
+          weight: 500
+        - asset: lib/assets/font/FiraSans-SemiBold.ttf
+          weight: 600
+        - asset: lib/assets/font/FiraSans-Bold.ttf
+          weight: 700
+        - asset: lib/assets/font/FiraSans-ExtraBold.ttf
+          weight: 800
+        - asset: lib/assets/font/FiraSans-Black.ttf
+          weight: 900
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

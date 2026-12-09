@@ -209,7 +209,7 @@ class _CommunityAppBar extends StatelessWidget {
         title: innerBoxIsScrolled
             ? Text(
                 communityName,
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text100,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -333,7 +333,7 @@ class _CommunityHeader extends StatelessWidget {
                               children: [
                                 Text(
                                   communityName,
-                                  style: GoogleFonts.manrope(
+                                  style: TextStyle(fontFamily: 'FiraSans',
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
                                     color: tc.text100,

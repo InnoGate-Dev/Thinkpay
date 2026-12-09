@@ -156,7 +156,7 @@ class _NotificationPageState extends State<NotificationPage> {
               children: [
                 Text(
                   'Notifications',
-                  style: GoogleFonts.manrope(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text100,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -166,7 +166,7 @@ class _NotificationPageState extends State<NotificationPage> {
                 if (_store.unreadCount > 0)
                   Text(
                     '${_store.unreadCount} unread',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.coreAction,
                       fontSize: 11,
                     ),
@@ -179,7 +179,7 @@ class _NotificationPageState extends State<NotificationPage> {
                   onPressed: _store.markAllRead,
                   child: Text(
                     'Mark all read',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.coreAction,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -223,7 +223,7 @@ class _NotificationPageState extends State<NotificationPage> {
               const SizedBox(height: 16),
               Text(
                 'Failed to load notifications',
-                style: GoogleFonts.manrope(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.text100,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -233,7 +233,7 @@ class _NotificationPageState extends State<NotificationPage> {
               Text(
                 _store.errorMessage!,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(color: tc.text40, fontSize: 13),
+                style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 13),
               ),
               const SizedBox(height: 20),
               ElevatedButton.icon(
@@ -247,7 +247,7 @@ class _NotificationPageState extends State<NotificationPage> {
                 icon: Icon(Icons.refresh_rounded, color: tc.background, size: 18),
                 label: Text(
                   'Retry',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.background,
                     fontWeight: FontWeight.w600,
                   ),
@@ -317,7 +317,7 @@ class _SectionHeader extends StatelessWidget {
           children: [
             Text(
               title.toUpperCase(),
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text40,
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
@@ -334,7 +334,7 @@ class _SectionHeader extends StatelessWidget {
                 ),
                 child: Text(
                   '$count',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.coreAction,
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
@@ -430,7 +430,7 @@ class _NotifTile extends StatelessWidget {
                         Expanded(
                           child: Text(
                             notif.title,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.text100,
                               fontSize: 14,
                               fontWeight: notif.isRead
@@ -453,7 +453,7 @@ class _NotifTile extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       notif.message,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text70,
                         fontSize: 13,
                         height: 1.4,
@@ -462,7 +462,7 @@ class _NotifTile extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       _timeAgo(notif.createdAt),
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 11,
                       ),
@@ -505,7 +505,7 @@ class _EmptyState extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               "You're all caught up!",
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -514,7 +514,7 @@ class _EmptyState extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               "No notifications at the moment.",
-              style: GoogleFonts.inter(color: tc.text40, fontSize: 14),
+              style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 14),
             ),
           ],
         ),

@@ -218,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Text(
                   '$greeting, $name',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text40,
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
@@ -226,7 +226,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 Text(
                   'DayOne',
-                  style: GoogleFonts.manrope(
+                  style: TextStyle(fontFamily: 'FiraSans',
                     color: tc.text100,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -473,7 +473,7 @@ class _ActionButton extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'FiraSans',
               color: tc.text70,
               fontSize: 11,
               fontWeight: FontWeight.w500,
@@ -585,7 +585,7 @@ class _FinancialInsightCard extends StatelessWidget {
                   children: [
                     Text(
                       'AI USER INSIGHT',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text40,
                         fontSize: 9,
                         fontWeight: FontWeight.w700,
@@ -595,7 +595,7 @@ class _FinancialInsightCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       insightTitle,
-                      style: GoogleFonts.manrope(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text100,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -618,7 +618,7 @@ class _FinancialInsightCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         'Advisor',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'FiraSans',
                           color: tc.intelligenceAccent,
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -633,7 +633,7 @@ class _FinancialInsightCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             insightBody,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'FiraSans',
               color: tc.text70,
               fontSize: 12,
               height: 1.5,
@@ -654,7 +654,7 @@ class _FinancialInsightCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       'Highest spend: $topCategory',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'FiraSans',
                         color: tc.text70,
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
@@ -663,7 +663,7 @@ class _FinancialInsightCard extends StatelessWidget {
                   ),
                   Text(
                     formatAmount(topCategoryAmount),
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: tc.text100,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -713,7 +713,7 @@ class _HomeGoalsSection extends StatelessWidget {
           children: [
             Text(
               'Financial Goals',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -724,7 +724,7 @@ class _HomeGoalsSection extends StatelessWidget {
               onTap: () => appShellIndexNotifier.value = 3,
               child: Text(
                 'See all (${totalCount > incompleteGoals.length ? totalCount : incompleteGoals.length})',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.coreAction,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -762,7 +762,7 @@ class _HomeGoalsSection extends StatelessWidget {
                       children: [
                         Text(
                           'Set your first Financial Goal',
-                          style: GoogleFonts.manrope(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text100,
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -771,7 +771,7 @@ class _HomeGoalsSection extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           'Save for emergencies, gadgets, or travel.',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'FiraSans',
                             color: tc.text40,
                             fontSize: 11,
                           ),
@@ -815,7 +815,7 @@ class _HomeGoalsSection extends StatelessWidget {
                           Expanded(
                             child: Text(
                               goal.name,
-                              style: GoogleFonts.manrope(
+                              style: TextStyle(fontFamily: 'FiraSans',
                                 color: tc.text100,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
@@ -826,7 +826,7 @@ class _HomeGoalsSection extends StatelessWidget {
                           ),
                           Text(
                             '${(progress * 100).toInt()}%',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'FiraSans',
                               color: tc.coreAction,
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -852,7 +852,7 @@ class _HomeGoalsSection extends StatelessWidget {
                             children: [
                               Text(
                                 'Saved: ${formatAmount(goal.savedAmount)}',
-                                style: GoogleFonts.inter(
+                                style: TextStyle(fontFamily: 'FiraSans',
                                   color: tc.text70,
                                   fontSize: 10,
                                   fontWeight: FontWeight.w500,
@@ -860,7 +860,7 @@ class _HomeGoalsSection extends StatelessWidget {
                               ),
                               Text(
                                 'Target: ${formatAmount(goal.targetAmount)}',
-                                style: GoogleFonts.inter(
+                                style: TextStyle(fontFamily: 'FiraSans',
                                   color: tc.text40,
                                   fontSize: 10,
                                 ),
@@ -910,7 +910,7 @@ class _HomeLoansSection extends StatelessWidget {
           children: [
             Text(
               'Active Loans & Liabilities',
-              style: GoogleFonts.manrope(
+              style: TextStyle(fontFamily: 'FiraSans',
                 color: tc.text100,
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -923,7 +923,7 @@ class _HomeLoansSection extends StatelessWidget {
                 totalCount > activeLoans.length
                     ? 'Manage ($totalCount)'
                     : 'Manage',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'FiraSans',
                   color: tc.coreAction,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -962,7 +962,7 @@ class _RecentTransactionsHeader extends StatelessWidget {
       children: [
         Text(
           'Recent Activity',
-          style: GoogleFonts.manrope(
+          style: TextStyle(fontFamily: 'FiraSans',
             color: tc.text100,
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -983,7 +983,7 @@ class _RecentTransactionsHeader extends StatelessWidget {
                   ),
                   child: Text(
                     f,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       color: selectedFilter == f ? tc.background : tc.text70,
                       fontSize: 11,
                       fontWeight: selectedFilter == f ? FontWeight.w600 : FontWeight.w400,

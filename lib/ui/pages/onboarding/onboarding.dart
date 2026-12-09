@@ -127,7 +127,7 @@ class _WelcomeStep extends StatelessWidget {
                 children: [
                   Text(
                     'DayOne',
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(fontFamily: 'FiraSans',
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
                       color: tc.text100,
@@ -206,7 +206,8 @@ class _SuccessScreen extends StatelessWidget {
               _PrimaryButton(
                 label: 'Go to Dashboard',
                 onPressed: () =>
-                    Navigator.of(context).pushReplacementNamed('/home'),
+                    Navigator.of(context)
+                        .pushNamedAndRemoveUntil('/home', (_) => false),
                 tc: tc,
               ),
             ],

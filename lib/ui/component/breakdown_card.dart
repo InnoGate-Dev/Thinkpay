@@ -70,15 +70,15 @@ class BreakdownCard extends StatelessWidget {
       children: [
         Container(width: 10, height: 10, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
         const SizedBox(width: 8),
-        Expanded(child: Text(label, style: GoogleFonts.inter(color: tc.text70, fontSize: 12))),
-        Text('${(pct * 100).toStringAsFixed(1)}%', style: GoogleFonts.inter(color: tc.text40, fontSize: 12)),
+        Expanded(child: Text(label, style: TextStyle(fontFamily: 'FiraSans',color: tc.text70, fontSize: 12))),
+        Text('${(pct * 100).toStringAsFixed(1)}%', style: TextStyle(fontFamily: 'FiraSans',color: tc.text40, fontSize: 12)),
         const SizedBox(width: 10),
         SizedBox(
           width: 90,
           child: Text(
             value,
             textAlign: TextAlign.right,
-            style: GoogleFonts.manrope(color: tc.text100, fontSize: 12, fontWeight: FontWeight.w600),
+            style: TextStyle(fontFamily: 'FiraSans',color: tc.text100, fontSize: 12, fontWeight: FontWeight.w600),
           ),
         ),
       ],
