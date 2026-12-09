@@ -1,10 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:video_player/video_player.dart';
 import '../../core/repository/userRepo.dart';
 import '../../providers/profile_sync.dart';
 
-/// DayOne – redesigned startup screen with video background loop and bottom fade.
+/// Antly – startup screen with an image carousel, synced copy and a pill CTA.
 class StartupScreen extends StatefulWidget {
   const StartupScreen({super.key});
 
@@ -15,33 +16,69 @@ class StartupScreen extends StatefulWidget {
 // ── Palette ──────────────────────────────────────────────────────────────────
 class _C {
   _C._();
-  static const forestBottom = Color(0xFF0B2218);
-  static const ivory = Color(0xFFF6F2E7);
-  static const ivoryMuted = Color(0xFFB9CBBF);
-  static const ink = Color(0xFF12281D);
-  static const marigold = Color(0xFFF2B84B);
-  static const line = Color(0x33F6F2E7);
+  static const bgTop = Color(0xFFEEEEF2);
+  static const bgBottom = Color(0xFFFFFFFF);
+  static const ink = Color(0xFF16130F);
+  static const muted = Color(0xFF6E625A);
+  static const orange = Color(0xFFE4631A);
+  static const pill = Color(0xFFE9E6DB);
+  static const dotIdle = Color(0xFFC8C5BC);
 }
 
+class _Slide {
+  const _Slide({
+    required this.image,
+    required this.title,
+    required this.body,
+  });
+  final String image;
+  final String title;
+  final String body;
+}
+
+// Replace the image paths with your own carousel artwork
+// (and declare them in pubspec.yaml under `assets:`).
+const _slides = <_Slide>[
+  _Slide(
+    image: 'lib/assets/images/1.png',
+    title: 'Money Circles\nThat Move',
+    body:
+    'Share group goals, settle trips in one tap, and celebrate milestones in your feed.',
+  ),
+  _Slide(
+    image: 'lib/assets/images/2.png',
+    title: 'Spending,\nSorted Out',
+    body:
+    'Track every expense automatically and see exactly where your money goes.',
+  ),
+  _Slide(
+    image: 'lib/assets/images/3.png',
+    title: 'Insights That\nKeep You Moving',
+    body:
+    'Set goals and get AI insights that help you improve a little every day.',
+  ),
+];
+
 class _StartupScreenState extends State<StartupScreen> {
-  late final VideoPlayerController _controller;
-  bool _isInitialized = false;
+  final PageController _pageController = PageController();
+  Timer? _autoPlay;
+  int _page = 0;
   bool _checkingSession = true;
+
+  bool get _isLast => _page == _slides.length - 1;
 
   @override
   void initState() {
     super.initState();
     _checkSession();
-    _controller = VideoPlayerController.asset('lib/assets/video/1125.mp4')
-      ..initialize().then((_) {
-        if (!mounted) return;
-        _controller.setLooping(true);
-        _controller.setVolume(0.0);
-        _controller.play();
-        setState(() {
-          _isInitialized = true;
-        });
-      });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    for (final s in _slides) {
+      precacheImage(AssetImage(s.image), context).catchError((_) {});
+    }
   }
 
   Future<void> _checkSession() async {
@@ -53,194 +90,166 @@ class _StartupScreenState extends State<StartupScreen> {
       return;
     }
     setState(() => _checkingSession = false);
+    _startAutoPlay();
   }
+
+  // ── Carousel auto-play ─────────────────────────────────────────────────────
+  void _startAutoPlay() {
+    _autoPlay?.cancel();
+    _autoPlay = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (!_pageController.hasClients) return;
+      final next = (_page + 1) % _slides.length;
+      _pageController.animateToPage(
+        next,
+        duration: const Duration(milliseconds: 550),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  void _stopAutoPlay() => _autoPlay?.cancel();
 
   @override
   void dispose() {
-    _controller.dispose();
+    _autoPlay?.cancel();
+    _pageController.dispose();
     super.dispose();
   }
 
+  // ── Actions ────────────────────────────────────────────────────────────────
   void _go(String route) {
     HapticFeedback.lightImpact();
     Navigator.of(context).pushNamed(route);
+  }
+
+  void _skip() {
+    HapticFeedback.selectionClick();
+    _startAutoPlay();
+    _pageController.animateToPage(
+      _slides.length - 1,
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     if (_checkingSession) {
       return const Scaffold(
-        backgroundColor: _C.forestBottom,
-        body: Center(
-          child: CircularProgressIndicator(color: _C.marigold),
-        ),
+        backgroundColor: _C.bgBottom,
+        body: Center(child: CircularProgressIndicator(color: _C.orange)),
       );
     }
+
+    final slide = _slides[_page];
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(
+      value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor: Colors.transparent,
-        systemNavigationBarColor: _C.forestBottom,
+        systemNavigationBarColor: _C.bgBottom,
+        systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: _C.forestBottom,
-        body: Stack(
-          fit: StackFit.expand,
-          children: [
-            // Video background loop
-            if (_isInitialized)
-              SizedBox.expand(
-                child: FittedBox(
-                  fit: BoxFit.cover,
-                  child: SizedBox(
-                    width: _controller.value.size.width,
-                    height: _controller.value.size.height,
-                    child: VideoPlayer(_controller),
-                  ),
-                ),
-              )
-            else
-              Container(color: _C.forestBottom),
-
-            // Bottom gradient fade effect
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.transparent,
-                      Colors.black.withValues(alpha: 0.2),
-                      Colors.black.withValues(alpha: 0.75),
-                      Colors.black.withValues(alpha: 0.95),
-                    ],
-                    stops: const [0.3, 0.55, 0.8, 1.0],
-                  ),
-                ),
-              ),
+        backgroundColor: _C.bgBottom,
+        body: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [_C.bgTop, _C.bgBottom],
+              stops: [0.0, 0.62],
             ),
-
-            // Foreground UI content
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const _Logo(),
-                    const Spacer(),
-                    Text(
-                      'Money that grows\nwhen you do.',
-                      style: TextStyle(fontFamily: 'FiraSans',
-                        fontSize: 36,
-                        height: 1.1,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -1.2,
-                        color: _C.ivory,
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // ── Image carousel (full bleed, fades into background) ─────────
+              Column(
+                children: [
+                  Expanded(
+                    child: Listener(
+                      onPointerDown: (_) => _stopAutoPlay(),
+                      onPointerUp: (_) => _startAutoPlay(),
+                      onPointerCancel: (_) => _startAutoPlay(),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          PageView.builder(
+                            controller: _pageController,
+                            itemCount: _slides.length,
+                            onPageChanged: (i) => setState(() => _page = i),
+                            itemBuilder: (_, i) =>
+                                _SlideImage(path: _slides[i].image),
+                          ),
+                          // Bottom fade so the image melts into the page.
+                          const Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            height: 140,
+                            child: IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [Color(0x00FFFFFF), _C.bgBottom],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      'Track spending, reach your goals, and get AI insights that help you improve a little every day.',
-                      style: TextStyle(fontFamily: 'FiraSans',
-                        fontSize: 15,
-                        height: 1.5,
-                        color: _C.ivoryMuted,
-                      ),
+                  ),
+
+                  // ── Dots + copy + CTA ──────────────────────────────────────
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _Dots(count: _slides.length, index: _page),
+                        const SizedBox(height: 22),
+                        SizedBox(
+                          height: 136,
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 300),
+                            switchInCurve: Curves.easeOut,
+                            switchOutCurve: Curves.easeIn,
+                            transitionBuilder: (child, anim) => FadeTransition(
+                              opacity: anim,
+                              child: child,
+                            ),
+                            layoutBuilder: (current, previous) => Stack(
+                              alignment: Alignment.topLeft,
+                              children: [...previous, if (current != null) current],
+                            ),
+                            child: _Copy(
+                              key: ValueKey(_page),
+                              title: slide.title,
+                              body: slide.body,
+                            ),
+                          ),
+                        ),
+                        _GetStartedButton(
+                          label: 'Get Started',
+                          onPressed: () => _go('/onboarding'),
+                        ),
+                        const SizedBox(height: 10),
+                        Center(
+                          child: _LoginLink(onPressed: () => _go('/login')),
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).padding.bottom + 4,
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 28),
-                    _PrimaryButton(
-                      label: 'Create account',
-                      onPressed: () => _go('/onboarding'),
-                    ),
-                    const SizedBox(height: 12),
-                    _SecondaryButton(
-                      label: 'I already have an account',
-                      onPressed: () => _go('/login'),
-                    ),
-                    const SizedBox(height: 16),
-                    const _TrustLine(),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ── Logo ─────────────────────────────────────────────────────────────────────
-class _Logo extends StatelessWidget {
-  const _Logo();
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: 'DayOne',
-      child: Row(
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: _C.marigold,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              '1',
-              style: TextStyle(fontFamily: 'FiraSans',
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: _C.ink,
-                height: 1,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            'DayOne',
-            style: TextStyle(fontFamily: 'FiraSans',
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.4,
-              color: _C.ivory,
-            ),
-          ),
-        ],
-      )
-    );
-  }
-}
-
-// ── Buttons ──────────────────────────────────────────────────────────────────
-class _PrimaryButton extends StatelessWidget {
-  const _PrimaryButton({required this.label, required this.onPressed});
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 56,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: _C.marigold,
-          foregroundColor: _C.ink,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(fontFamily: 'FiraSans',
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
+            ],
           ),
         ),
       ),
@@ -248,56 +257,180 @@ class _PrimaryButton extends StatelessWidget {
   }
 }
 
-class _SecondaryButton extends StatelessWidget {
-  const _SecondaryButton({required this.label, required this.onPressed});
-  final String label;
-  final VoidCallback onPressed;
+
+// ── Slide image ──────────────────────────────────────────────────────────────
+class _SlideImage extends StatelessWidget {
+  const _SlideImage({required this.path});
+  final String path;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 52,
-      child: OutlinedButton(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: _C.ivory,
-          side: const BorderSide(color: _C.line, width: 1.5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(fontFamily: 'FiraSans',
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+    return Image.asset(
+      path,
+      fit: BoxFit.cover,
+      alignment: Alignment.topCenter,
+      errorBuilder: (_, __, ___) => const Center(
+        child: Icon(Icons.image_outlined, size: 48, color: _C.dotIdle),
       ),
     );
   }
 }
 
-// ── Trust line ───────────────────────────────────────────────────────────────
-class _TrustLine extends StatelessWidget {
-  const _TrustLine();
+// ── Page dots ────────────────────────────────────────────────────────────────
+class _Dots extends StatelessWidget {
+  const _Dots({required this.count, required this.index});
+  final int count;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(count, (i) {
+        final active = i == index;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+          margin: const EdgeInsets.only(right: 6),
+          width: active ? 24 : 6,
+          height: 6,
+          decoration: BoxDecoration(
+            color: active ? _C.orange : _C.dotIdle,
+            borderRadius: BorderRadius.circular(3),
+          ),
+        );
+      }),
+    );
+  }
+}
+
+// ── Headline + body ──────────────────────────────────────────────────────────
+class _Copy extends StatelessWidget {
+  const _Copy({super.key, required this.title, required this.body});
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.lock_outline_rounded,
-            size: 14, color: _C.ivoryMuted),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Text(
-            'We only get what you add.',
-            style: TextStyle(fontFamily: 'FiraSans',fontSize: 12, color: _C.ivoryMuted),
+        Text(
+          title,
+          style: const TextStyle(
+            fontFamily: 'FiraSans',
+            fontSize: 30,
+            height: 1.12,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.9,
+            color: _C.ink,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          body,
+          style: const TextStyle(
+            fontFamily: 'FiraSans',
+            fontSize: 14,
+            height: 1.5,
+            color: _C.muted,
           ),
         ),
       ],
+    );
+  }
+}
+
+// ── "Get Started" pill button ────────────────────────────────────────────────
+class _GetStartedButton extends StatelessWidget {
+  const _GetStartedButton({required this.label, required this.onPressed});
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: _C.pill,
+        borderRadius: BorderRadius.circular(40),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(40),
+          onTap: onPressed,
+          child: SizedBox(
+            height: 64,
+            child: Row(
+              children: [
+                const SizedBox(width: 8),
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: const BoxDecoration(
+                    color: _C.orange,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.account_balance_wallet_rounded,
+                    size: 22,
+                    color: Colors.white,
+                  ),
+                ),
+                Expanded(
+                  child: Center(
+                    child: Text(
+                      label,
+                      style: const TextStyle(
+                        fontFamily: 'FiraSans',
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: _C.ink,
+                      ),
+                    ),
+                  ),
+                ),
+                const Icon(
+                  Icons.keyboard_double_arrow_right_rounded,
+                  size: 22,
+                  color: _C.ink,
+                ),
+                const SizedBox(width: 22),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── Login link ───────────────────────────────────────────────────────────────
+class _LoginLink extends StatelessWidget {
+  const _LoginLink({required this.onPressed});
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: _C.orange,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        minimumSize: const Size(0, 36),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      child: Text.rich(
+        const TextSpan(
+          text: 'Already have an account? ',
+          style: TextStyle(color: _C.muted, fontWeight: FontWeight.w500),
+          children: [
+            TextSpan(
+              text: 'Log in',
+              style: TextStyle(color: _C.orange, fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
+        style: const TextStyle(fontFamily: 'FiraSans', fontSize: 13),
+      ),
     );
   }
 }

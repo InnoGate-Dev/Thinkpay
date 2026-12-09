@@ -90,8 +90,8 @@ flutter:
   assets:
     - lib/assets/
     - lib/assets/animations/
+    - lib/assets/images/
     - lib/assets/policyAgreement/
-    - lib/assets/video/
   fonts:
     - family: FiraSans
       fonts:
