@@ -45,77 +45,88 @@ class _ForgotPasswordState extends State<ForgotPassword> {
           icon: Icon(Icons.arrow_back_ios_new_rounded, color: tc.text100, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        backgroundColor: Colors.transparent,
+        backgroundColor: tc.background,
         elevation: 0,
+        scrolledUnderElevation: 0,
       ),
-      body: SafeArea(
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [tc.cardGradientStart, tc.background],
+            stops: const [0, .62],
+          ),
+        ),
+        child: SafeArea(
         child: FutureBuilder<bool>(
           future: _hasAuthToken,
           builder: (context, snapshot) {
             final hasAuthToken = snapshot.data ?? false;
             return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.gutter, AppSpacing.md, AppSpacing.gutter, AppSpacing.gutter),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 32),
+                const SizedBox(height: AppSpacing.sm),
                 Container(
-                  width: 56,
-                  height: 56,
+                  width: 54,
+                  height: 54,
                   decoration: BoxDecoration(
-                    color: tc.intelligenceAccentDim,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: tc.intelligenceAccent.withValues(alpha: 0.3)),
+                    color: tc.accentDim,
+                    shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.lock_reset_rounded, color: tc.intelligenceAccent, size: 28),
+                  child: Icon(Icons.lock_reset_rounded, color: tc.accent, size: 27),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: AppSpacing.md),
                 Text(
-                  _submitted ? 'Check your inbox.' : 'Forgot password?',
+                  _submitted ? 'Check your inbox' : 'Forgot password?',
                   style: AppTypography.headlineLg.copyWith(
                     color: tc.text100,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: -1,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
                   _submitted
                       ? 'We sent a password reset link to ${_emailController.text.trim()}. Check your inbox to continue.'
                       : "Enter the email address linked to your account and we'll send you a reset link.",
                   style: AppTypography.bodyMd.copyWith(color: tc.text70),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: AppSpacing.lg),
                 if (!_submitted) ...[
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.done,
                     onFieldSubmitted: (_) => _handleSubmit(),
+                    autofillHints: const [AutofillHints.email],
                     style: AppTypography.bodyMd.copyWith(color: tc.text100),
                     decoration: InputDecoration(
                       labelText: 'Email address',
                       labelStyle: AppTypography.bodySm.copyWith(color: tc.text70),
                       prefixIcon: Icon(Icons.email_outlined, color: tc.text70, size: 22),
+                      filled: true,
+                      fillColor: tc.surface,
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
                         borderSide: BorderSide(color: tc.border),
                       ),
                       focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(color: tc.intelligenceAccent, width: 2),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
+                        borderSide: BorderSide(color: tc.accent, width: 2),
                       ),
                       errorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
                         borderSide: BorderSide(color: tc.red),
                       ),
                       focusedErrorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
                         borderSide: BorderSide(color: tc.red, width: 2),
                       ),
-                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                      contentPadding: const EdgeInsets.symmetric(vertical: AppSpacing.md, horizontal: AppSpacing.md),
                     ),
                     validator: (value) {
                       final email = value?.trim() ?? '';
@@ -126,31 +137,31 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.md),
                   SizedBox(
                     width: double.infinity,
                     height: 56,
                     child: ElevatedButton(
                       onPressed: _handleSubmit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: tc.intelligenceAccent,
-                        foregroundColor: Colors.white,
+                        backgroundColor: tc.accent,
+                        foregroundColor: tc.onAccent,
                         elevation: 0,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.full)),
                       ),
                       child: Text(
                         'Send reset link',
-                        style: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.w700, color: Colors.white),
+                        style: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.w700, color: tc.onAccent),
                       ),
                     ),
                   ),
                 ] else ...[
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(18),
+                    padding: const EdgeInsets.all(AppSpacing.md),
                     decoration: BoxDecoration(
                       color: tc.intelligenceAccentDim,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
                       border: Border.all(color: tc.intelligenceAccent.withValues(alpha: 0.35)),
                     ),
                     child: Row(
@@ -168,7 +179,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                     ),
                   ),
                 ],
-                const SizedBox(height: 32),
+                const SizedBox(height: AppSpacing.md),
                 if (!hasAuthToken) ...[
                   Row(
                     children: [
@@ -180,7 +191,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                       Expanded(child: Divider(color: tc.border)),
                     ],
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: AppSpacing.md),
                   SizedBox(
                     width: double.infinity,
                     height: 56,
@@ -188,7 +199,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                       onPressed: () => Navigator.pushNamed(context, '/login'),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(color: tc.border),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.full)),
                         foregroundColor: tc.text100,
                       ),
                       child: Text(
@@ -198,12 +209,13 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                     ),
                   ),
                 ],
-                const SizedBox(height: 32),
+                const SizedBox(height: AppSpacing.md),
               ],
             ),
             ));
           },
         ),
+      ),
       ),
     );
   }

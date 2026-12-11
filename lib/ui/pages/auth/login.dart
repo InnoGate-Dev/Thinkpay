@@ -3,12 +3,23 @@ import 'dart:async';
 import 'package:DayOne/core/repository/userRepo.dart';
 import 'package:DayOne/providers/profile_sync.dart';
 import 'package:flutter/material.dart';
-import 'package:DayOne/core/constant/app_colors.dart';
+import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:DayOne/core/errors/exceptions.dart';
 import 'package:DayOne/ui/component/google_auth_button.dart';
 import 'package:DayOne/services/notification_service.dart';
+
+// ── Palette (unchanged) ──────────────────────────────────────────────────────
+class _C {
+  _C._();
+  static const pageTop = Color(0xFFEEEEF2);
+  static const pageBottom = Color(0xFFFFFFFF);
+  static const ink = Color(0xFF16130F);
+  static const muted = Color(0xFF6E625A);
+  static const orange = Color(0xFFE4631A);
+  static const border = Color(0xFFE4E0D8);
+}
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -21,13 +32,31 @@ class _LoginState extends State<Login> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _passwordFocus = FocusNode();
+
   bool _isLoading = false;
+  bool _obscurePassword = true;
+
+  /// Inline error shown above the form. Unlike a SnackBar it can't be hidden
+  /// behind the keyboard and it stays until the user starts fixing things.
+  String? _error;
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _passwordFocus.dispose();
     super.dispose();
+  }
+
+  void _showError(String message) {
+    if (!mounted) return;
+    HapticFeedback.mediumImpact();
+    setState(() => _error = message);
+  }
+
+  void _clearError() {
+    if (_error != null) setState(() => _error = null);
   }
 
   /// Fetches the saved profile preferences and ends the sign-in afterwards.
@@ -54,7 +83,7 @@ class _LoginState extends State<Login> {
         const SnackBar(
           content: Text(
             'Welcome back — your scheduled deletion was cancelled and your '
-            'profile is active again.',
+                'profile is active again.',
           ),
           duration: Duration(seconds: 6),
         ),
@@ -62,8 +91,13 @@ class _LoginState extends State<Login> {
   }
 
   Future<void> _handleEmailLogin() async {
+    if (_isLoading) return;
+    FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
     try {
       final response = await UserRepository().login(
         email: _emailController.text.trim(),
@@ -71,39 +105,22 @@ class _LoginState extends State<Login> {
       );
       // Login succeeded if we received a non-empty token.
       // Token is already persisted inside UserRepository.login via TokenStorage.
-      debugPrint(
-        'LOGIN: token="${response.token}" user=${response.user?.name}',
-      );
+      debugPrint('LOGIN: ok user=${response.user?.name}');
       if (!mounted) return;
       if (response.token.isNotEmpty) {
+        // Lets the OS offer to save the credentials.
+        TextInput.finishAutofillContext();
         unawaited(NotificationService().configureDailyTransactionReminder());
         await _enterApp(response.deletionCancelled);
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sign-in failed: empty token received.'),
-            duration: Duration(seconds: 6),
-          ),
-        );
+        _showError('Sign-in failed. Please try again.');
       }
     } on ApiException catch (e) {
       debugPrint('LOGIN API ERROR: $e');
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.message),
-          duration: const Duration(seconds: 6),
-        ),
-      );
+      _showError(e.message);
     } catch (e, st) {
       debugPrint('LOGIN ERROR: $e\n$st');
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Sign-in failed: ${e.toString()}'),
-          duration: const Duration(seconds: 6),
-        ),
-      );
+      _showError('Sign-in failed: ${e.toString()}');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -120,11 +137,16 @@ class _LoginState extends State<Login> {
   ///   3. Call [UserRepository.googleSignIn] with the Firebase UID, email and
   ///      display name so the backend can create-or-link the account.
   Future<void> _handleGoogleLogin() async {
-    setState(() => _isLoading = true);
+    if (_isLoading) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
     try {
       // Step 1 – Google account chooser.
       final GoogleSignInAccount googleUser =
-          await GoogleSignIn.instance.authenticate();
+      await GoogleSignIn.instance.authenticate();
 
       // Step 2 – Exchange for a Firebase credential and sign into Firebase.
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
@@ -133,8 +155,8 @@ class _LoginState extends State<Login> {
         idToken: googleAuth.idToken,
       );
 
-      final UserCredential firebaseCredential = await FirebaseAuth.instance
-          .signInWithCredential(credential);
+      final UserCredential firebaseCredential =
+      await FirebaseAuth.instance.signInWithCredential(credential);
 
       final User? firebaseUser = firebaseCredential.user;
       if (firebaseUser == null) {
@@ -158,33 +180,18 @@ class _LoginState extends State<Login> {
         unawaited(NotificationService().configureDailyTransactionReminder());
         await _enterApp(response.deletionCancelled);
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Sign-in failed. Please try again.')),
-        );
+        _showError('Sign-in failed. Please try again.');
       }
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         // User cancelled the picker — nothing to do.
         return;
       }
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Sign-in failed: ${e.description ?? e.code.name}',
-          ),
-        ),
-      );
+      _showError('Sign-in failed: ${e.description ?? e.code.name}');
     } on ApiException catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.message)));
+      _showError(e.message);
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Sign-in failed: ${e.toString()}')),
-      );
+      _showError('Sign-in failed: ${e.toString()}');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -192,278 +199,489 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
-    final tc = ThemeColors.of(context);
-
-    return Scaffold(
-      backgroundColor: tc.background,
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: tc.text100,
-            size: 20,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: _C.pageBottom,
+        systemNavigationBarIconBrightness: Brightness.dark,
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 40),
-                // Brand icon (unchanged)
-                SizedBox(
-                  width: 56,
-                  height: 56,
-                  child: Center(
-                    child: Text(
-                      'D1',
-                      style: AppTypography.headlineLg.copyWith(
-                        color: tc.text100,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -1.0,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                Text(
-                  'Welcome back.',
-                  style: AppTypography.headlineLg.copyWith(
-                    color: tc.text100,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -1.0,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Sign in with email or Google to continue your journey.',
-                  style: AppTypography.bodyMd.copyWith(color: tc.text70),
-                ),
-                const SizedBox(height: 48),
+      child: Scaffold(
+        backgroundColor: _C.pageBottom,
+        body: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [_C.pageTop, _C.pageBottom],
+              stops: [0, .62],
+            ),
+          ),
+          child: SafeArea(
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: () => FocusScope.of(context).unfocus(),
+              child: CustomScrollView(
+                keyboardDismissBehavior:
+                ScrollViewKeyboardDismissBehavior.onDrag,
+                slivers: [
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 24),
 
-                // --- Email & Password fields ---
-                TextFormField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  style: AppTypography.bodyMd.copyWith(color: tc.text100),
-                  decoration: InputDecoration(
-                    labelText: 'Email address',
-                    labelStyle: AppTypography.bodySm.copyWith(color: tc.text70),
-                    prefixIcon: Icon(
-                      Icons.email_outlined,
-                      color: tc.text70,
-                      size: 22,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: tc.border),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: tc.intelligenceAccent,
-                        width: 2,
-                      ),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Colors.red.shade400),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: Colors.red.shade400,
-                        width: 2,
-                      ),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      vertical: 16,
-                      horizontal: 16,
-                    ),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter your email';
-                    }
-                    if (!RegExp(
-                      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                    ).hasMatch(value)) {
-                      return 'Enter a valid email address';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 20),
-
-                TextFormField(
-                  controller: _passwordController,
-                  obscureText: true,
-                  style: AppTypography.bodyMd.copyWith(color: tc.text100),
-                  decoration: InputDecoration(
-                    labelText: 'Password',
-                    labelStyle: AppTypography.bodySm.copyWith(color: tc.text70),
-                    prefixIcon: Icon(
-                      Icons.lock_outline_rounded,
-                      color: tc.text70,
-                      size: 22,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: tc.border),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: tc.intelligenceAccent,
-                        width: 2,
-                      ),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Colors.red.shade400),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: Colors.red.shade400,
-                        width: 2,
-                      ),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      vertical: 16,
-                      horizontal: 16,
-                    ),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter your password';
-                    }
-                    if (value.length < 8) {
-                      return 'Password must be at least 8 characters';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 8),
-
-                // Forgot password link
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, '/forgetpass');
-                    },
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    child: Text(
-                      'Forgot password?',
-                      style: AppTypography.bodySm.copyWith(
-                        color: tc.intelligenceAccent,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-
-                // Sign In button (email/password)
-                SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: ElevatedButton(
-                    onPressed: _isLoading ? null : _handleEmailLogin,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: tc.intelligenceAccent,
-                      foregroundColor: Colors.white,
-                      disabledBackgroundColor: tc.intelligenceAccent
-                          .withValues(alpha: 0.6),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      elevation: 0,
-                    ),
-                    child: _isLoading
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.5,
-                              color: Colors.white,
+                          // ── Header ───────────────────────────────────────
+                          Container(
+                            width: 56,
+                            height: 56,
+                            decoration: const BoxDecoration(
+                              color: _C.orange,
+                              shape: BoxShape.circle,
                             ),
-                          )
-                        : Text(
-                            'Sign In',
-                            style: AppTypography.bodyMd.copyWith(
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.2,
+                            child: const Icon(
+                              Icons.account_balance_wallet_rounded,
                               color: Colors.white,
+                              size: 26,
                             ),
                           ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-
-                // Divider with "or"
-                Row(
-                  children: [
-                    Expanded(child: Divider(thickness: 1, color: tc.border)),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(
-                        'or continue with',
-                        style: AppTypography.bodySm.copyWith(color: tc.text70),
-                      ),
-                    ),
-                    Expanded(child: Divider(thickness: 1, color: tc.border)),
-                  ],
-                ),
-                const SizedBox(height: 32),
-
-                // Google button (unchanged, but using the same style)
-                GoogleAuthButton(
-                  label: 'Continue with Google',
-                  // TODO: implement Google sign-in once google_sign_in is configured
-                  onPressed: () async => await _handleGoogleLogin(),
-                ),
-                const SizedBox(height: 48),
-
-                // Sign up prompt
-                Center(
-                  child: GestureDetector(
-                    onTap: () => Navigator.pushNamed(context, '/signup'),
-                    child: RichText(
-                      text: TextSpan(
-                        style: AppTypography.bodySm.copyWith(color: tc.text70),
-                        children: [
-                          const TextSpan(text: "Don't have an account? "),
-                          TextSpan(
-                            text: 'Create Account',
+                          const SizedBox(height: 22),
+                          const Text(
+                            'Welcome back',
                             style: TextStyle(
-                              color: tc.intelligenceAccent,
-                              fontWeight: FontWeight.w700,
+                              fontFamily: 'FiraSans',
+                              fontSize: 32,
+                              height: 1.1,
+                              color: _C.ink,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -.8,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Sign in to pick up where you left off.',
+                            style: TextStyle(
+                              fontFamily: 'FiraSans',
+                              fontSize: 15,
+                              height: 1.5,
+                              color: _C.muted,
+                            ),
+                          ),
+                          const SizedBox(height: 28),
+
+                          // ── Inline error ─────────────────────────────────
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutCubic,
+                            alignment: Alignment.topCenter,
+                            child: _error == null
+                                ? const SizedBox(width: double.infinity)
+                                : Padding(
+                              padding: const EdgeInsets.only(bottom: 18),
+                              child: _ErrorBanner(message: _error!),
+                            ),
+                          ),
+
+                          // ── Form ─────────────────────────────────────────
+                          Form(
+                            key: _formKey,
+                            autovalidateMode:
+                            AutovalidateMode.onUserInteraction,
+                            child: AutofillGroup(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _Field(
+                                    label: 'Email address',
+                                    hint: 'you@example.com',
+                                    icon: Icons.email_outlined,
+                                    controller: _emailController,
+                                    enabled: !_isLoading,
+                                    keyboardType: TextInputType.emailAddress,
+                                    textInputAction: TextInputAction.next,
+                                    autofillHints: const [AutofillHints.email],
+                                    onChanged: (_) => _clearError(),
+                                    onSubmitted: (_) =>
+                                        _passwordFocus.requestFocus(),
+                                    validator: (value) {
+                                      final v = value?.trim() ?? '';
+                                      if (v.isEmpty) {
+                                        return 'Enter your email address';
+                                      }
+                                      if (!RegExp(
+                                        r'^[\w\-.+]+@([\w\-]+\.)+[\w\-]{2,}$',
+                                      ).hasMatch(v)) {
+                                        return 'Enter a valid email address';
+                                      }
+                                      return null;
+                                    },
+                                  ),
+                                  const SizedBox(height: 18),
+                                  _Field(
+                                    label: 'Password',
+                                    hint: 'Enter your password',
+                                    icon: Icons.lock_outline_rounded,
+                                    controller: _passwordController,
+                                    focusNode: _passwordFocus,
+                                    enabled: !_isLoading,
+                                    obscureText: _obscurePassword,
+                                    textInputAction: TextInputAction.done,
+                                    autofillHints: const [
+                                      AutofillHints.password,
+                                    ],
+                                    onChanged: (_) => _clearError(),
+                                    onSubmitted: (_) => _handleEmailLogin(),
+                                    suffix: IconButton(
+                                      tooltip: _obscurePassword
+                                          ? 'Show password'
+                                          : 'Hide password',
+                                      onPressed: () => setState(
+                                            () => _obscurePassword =
+                                        !_obscurePassword,
+                                      ),
+                                      icon: Icon(
+                                        _obscurePassword
+                                            ? Icons.visibility_outlined
+                                            : Icons.visibility_off_outlined,
+                                        color: _C.muted,
+                                        size: 20,
+                                      ),
+                                    ),
+                                    // Only require input here; the server is
+                                    // the source of truth for credentials.
+                                    validator: (value) =>
+                                    (value == null || value.isEmpty)
+                                        ? 'Enter your password'
+                                        : null,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          // ── Forgot password ──────────────────────────────
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: _isLoading
+                                  ? null
+                                  : () => Navigator.pushNamed(
+                                  context, '/forgetpass'),
+                              style: TextButton.styleFrom(
+                                foregroundColor: _C.orange,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                  vertical: 10,
+                                ),
+                                minimumSize: const Size(0, 44),
+                                tapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              child: const Text(
+                                'Forgot password?',
+                                style: TextStyle(
+                                  fontFamily: 'FiraSans',
+                                  fontSize: 13,
+                                  color: _C.orange,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+
+                          // ── Primary action ───────────────────────────────
+                          SizedBox(
+                            width: double.infinity,
+                            height: 58,
+                            child: ElevatedButton(
+                              onPressed: _isLoading ? null : _handleEmailLogin,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: _C.orange,
+                                foregroundColor: Colors.white,
+                                disabledBackgroundColor:
+                                _C.orange.withValues(alpha: 0.6),
+                                disabledForegroundColor: Colors.white,
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(32),
+                                ),
+                              ),
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 200),
+                                child: _isLoading
+                                    ? const SizedBox(
+                                  key: ValueKey('loading'),
+                                  width: 22,
+                                  height: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                    color: Colors.white,
+                                  ),
+                                )
+                                    : const Text(
+                                  'Sign in',
+                                  key: ValueKey('label'),
+                                  style: TextStyle(
+                                    fontFamily: 'FiraSans',
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 26),
+
+                          // ── Divider ──────────────────────────────────────
+                          const Row(
+                            children: [
+                              Expanded(
+                                child: Divider(
+                                  thickness: 1,
+                                  height: 1,
+                                  color: _C.border,
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16),
+                                child: Text(
+                                  'or',
+                                  style: TextStyle(
+                                    fontFamily: 'FiraSans',
+                                    fontSize: 13,
+                                    color: _C.muted,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Divider(
+                                  thickness: 1,
+                                  height: 1,
+                                  color: _C.border,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 22),
+
+                          // ── Google ───────────────────────────────────────
+                          Opacity(
+                            opacity: _isLoading ? .5 : 1,
+                            child: IgnorePointer(
+                              ignoring: _isLoading,
+                              child: GoogleAuthButton(
+                                label: 'Continue with Google',
+                                onPressed: () async =>
+                                await _handleGoogleLogin(),
+                              ),
+                            ),
+                          ),
+
+                          // Pushes the sign-up prompt to the bottom on tall
+                          // screens; scrolls normally when the keyboard is up.
+                          const Spacer(),
+                          const SizedBox(height: 24),
+
+                          // ── Sign-up prompt ───────────────────────────────
+                          Center(
+                            child: TextButton(
+                              onPressed: _isLoading
+                                  ? null
+                                  : () =>
+                                  Navigator.pushNamed(context, '/signup'),
+                              style: TextButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 10,
+                                ),
+                                minimumSize: const Size(0, 44),
+                                tapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              child: const Text.rich(
+                                TextSpan(
+                                  text: "Don't have an account? ",
+                                  style: TextStyle(
+                                    color: _C.muted,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  children: [
+                                    TextSpan(
+                                      text: 'Create account',
+                                      style: TextStyle(
+                                        color: _C.orange,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                style: TextStyle(
+                                  fontFamily: 'FiraSans',
+                                  fontSize: 14,
+                                ),
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 32),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+// ── Error banner ─────────────────────────────────────────────────────────────
+class _ErrorBanner extends StatelessWidget {
+  const _ErrorBanner({required this.message});
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final red = Colors.red.shade400;
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        decoration: BoxDecoration(
+          color: red.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: red.withValues(alpha: 0.45)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.error_outline_rounded, color: red, size: 20),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                message,
+                style: const TextStyle(
+                  fontFamily: 'FiraSans',
+                  fontSize: 13.5,
+                  height: 1.4,
+                  color: _C.ink,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ── Labelled text field ──────────────────────────────────────────────────────
+class _Field extends StatelessWidget {
+  const _Field({
+    required this.label,
+    required this.hint,
+    required this.icon,
+    required this.controller,
+    this.focusNode,
+    this.keyboardType,
+    this.textInputAction,
+    this.autofillHints,
+    this.obscureText = false,
+    this.enabled = true,
+    this.suffix,
+    this.validator,
+    this.onChanged,
+    this.onSubmitted,
+  });
+
+  final String label;
+  final String hint;
+  final IconData icon;
+  final TextEditingController controller;
+  final FocusNode? focusNode;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final Iterable<String>? autofillHints;
+  final bool obscureText;
+  final bool enabled;
+  final Widget? suffix;
+  final String? Function(String?)? validator;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+
+  OutlineInputBorder _border(Color color, [double width = 1.5]) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: color, width: width),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final red = Colors.red.shade400;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontFamily: 'FiraSans',
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: _C.ink,
+          ),
+        ),
+        const SizedBox(height: 8),
+        TextFormField(
+          controller: controller,
+          focusNode: focusNode,
+          enabled: enabled,
+          obscureText: obscureText,
+          keyboardType: keyboardType,
+          textInputAction: textInputAction,
+          autofillHints: autofillHints,
+          onChanged: onChanged,
+          onFieldSubmitted: onSubmitted,
+          validator: validator,
+          cursorColor: _C.orange,
+          style: const TextStyle(
+            fontFamily: 'FiraSans',
+            fontSize: 16,
+            color: _C.ink,
+          ),
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(
+              fontFamily: 'FiraSans',
+              fontSize: 15,
+              color: _C.muted.withValues(alpha: 0.7),
+            ),
+            errorStyle: TextStyle(
+              fontFamily: 'FiraSans',
+              fontSize: 12.5,
+              color: red,
+            ),
+            filled: true,
+            fillColor: _C.pageBottom,
+            prefixIcon: Icon(icon, color: _C.muted, size: 22),
+            suffixIcon: suffix,
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 18,
+              horizontal: 16,
+            ),
+            enabledBorder: _border(_C.border),
+            disabledBorder: _border(_C.border),
+            focusedBorder: _border(_C.orange, 2),
+            errorBorder: _border(red),
+            focusedErrorBorder: _border(red, 2),
+          ),
+        ),
+      ],
     );
   }
 }

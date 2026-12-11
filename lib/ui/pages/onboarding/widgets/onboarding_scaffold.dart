@@ -39,25 +39,35 @@ class OnboardingScaffold extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: tc.background,
-      body: SafeArea(
-        bottom: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: Column(
-              children: [
-                _Header(
-                  stepIndex: stepIndex,
-                  stepLabel: stepLabel,
-                  totalSteps: totalSteps,
-                  onBack: onBack,
-                  onSkip: onSkip,
-                  showBack: showBack,
-                  showSkip: showSkip,
-                ),
-                Expanded(child: content),
-                if (footer != null) _Footer(child: footer!),
-              ],
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [tc.cardGradientStart, tc.background],
+            stops: const [0, .62],
+          ),
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: Column(
+                children: [
+                  _Header(
+                    stepIndex: stepIndex,
+                    stepLabel: stepLabel,
+                    totalSteps: totalSteps,
+                    onBack: onBack,
+                    onSkip: onSkip,
+                    showBack: showBack,
+                    showSkip: showSkip,
+                  ),
+                  Expanded(child: content),
+                  if (footer != null) _Footer(child: footer!),
+                ],
+              ),
             ),
           ),
         ),
@@ -135,7 +145,7 @@ class _Header extends StatelessWidget {
                             margin: const EdgeInsets.symmetric(horizontal: 2),
                             decoration: BoxDecoration(
                               color: i < filled
-                                  ? tc.intelligenceAccent
+                                  ? tc.accent
                                   : tc.border,
                               borderRadius: BorderRadius.circular(
                                 AppRadius.full,

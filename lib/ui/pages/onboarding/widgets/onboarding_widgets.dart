@@ -124,7 +124,6 @@ class PrimaryCta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tc = ThemeColors.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final enabled = onTap != null;
 
     return SizedBox(
@@ -133,8 +132,8 @@ class PrimaryCta extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: tc.intelligenceAccent,
-          foregroundColor: isDark ? tc.background : Colors.white,
+          backgroundColor: tc.accent,
+          foregroundColor: tc.onAccent,
           disabledBackgroundColor: tc.surface2,
           disabledForegroundColor: tc.text40,
           elevation: 0,
@@ -148,7 +147,7 @@ class PrimaryCta extends StatelessWidget {
             fontWeight: FontWeight.w700,
             letterSpacing: 0.2,
             color: enabled
-                ? (isDark ? tc.background : Colors.white)
+                ? tc.onAccent
                 : tc.text40,
           ),
         ),
@@ -255,7 +254,7 @@ class InfoNote extends StatelessWidget {
     }
 
     final iconColor = switch (tone) {
-      NoteTone.positive => tc.intelligenceAccent,
+      NoteTone.positive => tc.accent,
       NoteTone.caution => tc.accent,
       NoteTone.neutral => tc.text40,
     };
@@ -345,10 +344,10 @@ class GateOption extends StatelessWidget {
         curve: Curves.easeOut,
         padding: const EdgeInsets.all(AppSpacing.marginMobile),
         decoration: BoxDecoration(
-          color: selected ? tc.intelligenceAccentDim : tc.surface2,
+          color: selected ? tc.accentDim : tc.surface,
           borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
-            color: selected ? tc.intelligenceAccent : tc.divider,
+            color: selected ? tc.accent : tc.border,
             width: selected ? 1.5 : 1,
           ),
         ),
@@ -360,14 +359,14 @@ class GateOption extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: selected
-                    ? tc.intelligenceAccent.withValues(alpha: 0.18)
+                    ? tc.accent.withValues(alpha: 0.18)
                     : tc.surface3,
                 borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(
                 icon,
                 size: 20,
-                color: selected ? tc.intelligenceAccent : tc.text40,
+                color: selected ? tc.accent : tc.text40,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -620,7 +619,7 @@ class MiniProgress extends StatelessWidget {
             widthFactor: value.clamp(0.0, 1.0),
             child: Container(
               height: height,
-              color: color ?? tc.intelligenceAccent,
+              color: color ?? tc.accent,
             ),
           ),
         ],
@@ -813,7 +812,7 @@ class SheetTextField extends StatelessWidget {
         prefixStyle: AppTypography.bodySm.copyWith(color: tc.text70),
         suffixStyle: AppTypography.bodySm.copyWith(color: tc.text70),
         filled: true,
-        fillColor: tc.surface2,
+        fillColor: tc.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide.none,
@@ -824,7 +823,7 @@ class SheetTextField extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide(color: tc.intelligenceAccent, width: 1.5),
+          borderSide: BorderSide(color: tc.accent, width: 1.5),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.marginMobile,

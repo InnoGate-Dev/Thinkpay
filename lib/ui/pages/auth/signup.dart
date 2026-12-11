@@ -11,7 +11,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:DayOne/model/onboarding/onboarding_draft.dart';
 import 'package:DayOne/services/notification_service.dart';
 import 'package:DayOne/ui/component/google_auth_button.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 
 enum _UserRole { member, leader }
@@ -24,6 +23,12 @@ class SignUp extends StatefulWidget {
 }
 
 class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
+  static const _pageTop = Color(0xFFEEEEF2);
+  static const _pageBottom = Color(0xFFFFFFFF);
+  static const _ink = Color(0xFF16130F);
+  static const _muted = Color(0xFF6E625A);
+  static const _orange = Color(0xFFE4631A);
+  static const _border = Color(0xFFE4E0D8);
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -314,17 +319,17 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
 
     if (_isLoading) {
       return Scaffold(
-        backgroundColor: tc.background,
+        backgroundColor: _pageBottom,
         body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircularProgressIndicator(color: tc.intelligenceAccent),
+              const CircularProgressIndicator(color: _orange),
               const SizedBox(height: 20),
               Text(
                 'Creating your account and setting things up…',
                 textAlign: TextAlign.center,
-                style: AppTypography.bodyMd.copyWith(color: tc.text70),
+                style: const TextStyle(fontFamily: 'FiraSans', color: _muted),
               ),
             ],
           ),
@@ -333,51 +338,70 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
     }
 
     return Scaffold(
-      backgroundColor: tc.background,
+      backgroundColor: _pageBottom,
       appBar: AppBar(
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: tc.text100,
+            color: _ink,
             size: 20,
           ),
           onPressed: () => Navigator.pop(context),
         ),
-        backgroundColor: Colors.transparent,
+        backgroundColor: _pageTop,
         elevation: 0,
+        scrolledUnderElevation: 0,
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [_pageTop, _pageBottom],
+            stops: [0, .62],
+          ),
+        ),
+        child: SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 40),
+                const SizedBox(height: 8),
                 Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: tc.intelligenceAccentDim,
-                    borderRadius: BorderRadius.circular(16),
+                  width: 54,
+                  height: 54,
+                  decoration: const BoxDecoration(
+                    color: _orange,
+                    shape: BoxShape.circle,
                   ),
                   child: Center(
                     child: Icon(
-                      Icons.auto_awesome_rounded,
-                      color: tc.intelligenceAccent,
-                      size: 28,
+                      Icons.account_balance_wallet_rounded,
+                      color: Colors.white,
+                      size: 25,
                     ),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 20),
                 Text(
-                  'Create account.',
-                  style: AppTypography.headlineLg.copyWith(
-                    color: tc.text100,
+                  'Create your account',
+                  style: const TextStyle(
+                    fontFamily: 'FiraSans',
+                    fontSize: 32,
+                    height: 1.1,
+                    color: _ink,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: -1.0,
+                    letterSpacing: -.8,
                   ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'A few details to get your money moving.',
+                  style: TextStyle(fontFamily: 'FiraSans', fontSize: 15, height: 1.5, color: _muted),
                 ),
                 const SizedBox(height: 24),
 
@@ -386,23 +410,23 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                   label: 'Sign up with Google',
                   onPressed: () async => await _handleGoogleLogin(),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 18),
 
                 // Divider with "or"
                 Row(
                   children: [
-                    Expanded(child: Divider(thickness: 1, color: tc.border)),
+                    const Expanded(child: Divider(thickness: 1, color: _border)),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
                         'or continue with email',
-                        style: AppTypography.bodySm.copyWith(color: tc.text70),
+                        style: const TextStyle(fontFamily: 'FiraSans', fontSize: 13, color: _muted),
                       ),
                     ),
-                    Expanded(child: Divider(thickness: 1, color: tc.border)),
+                    const Expanded(child: Divider(thickness: 1, color: _border)),
                   ],
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
 
                 // ── Leader Info Card (animated) ────────────────────────────
                 SizeTransition(
@@ -428,7 +452,7 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                     return null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
 
                 // ── Email ─────────────────────────────────────────────────
                 _buildField(
@@ -446,30 +470,30 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                     return null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
 
                 // ── Birthday ──────────────────────────────────────────────
                 TextFormField(
                   controller: _birthdayController,
                   readOnly: true,
                   onTap: _pickBirthday,
-                  style: AppTypography.bodyMd.copyWith(color: tc.text100),
+                  style: const TextStyle(fontFamily: 'FiraSans', color: _ink),
                   decoration: _fieldDecoration(
-                    label: 'Birthday (YYYY-MM-DD)',
+                    label: 'Birthday',
                     icon: Icons.cake_outlined,
                     tc: tc,
                   ).copyWith(
                     hintText: 'Tap to select birthday',
-                    hintStyle: AppTypography.bodySm.copyWith(color: tc.text40),
+                    hintStyle: const TextStyle(fontFamily: 'FiraSans', color: _muted),
                     suffixIcon: _birthday != null
                         ? Icon(
                             Icons.check_circle_rounded,
-                            color: tc.intelligenceAccent,
+                            color: _orange,
                             size: 20,
                           )
                         : Icon(
                             Icons.calendar_today_outlined,
-                            color: tc.text70,
+                            color: _muted,
                             size: 20,
                           ),
                   ),
@@ -480,13 +504,13 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                     return null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
 
                 // ── Password ──────────────────────────────────────────────
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _obscurePassword,
-                  style: AppTypography.bodyMd.copyWith(color: tc.text100),
+                  style: const TextStyle(fontFamily: 'FiraSans', color: _ink),
                   decoration: _fieldDecoration(
                     label: 'Password',
                     icon: Icons.lock_outline_rounded,
@@ -497,7 +521,7 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                         _obscurePassword
                             ? Icons.visibility_off_outlined
                             : Icons.visibility_outlined,
-                        color: tc.text70,
+                        color: _muted,
                         size: 20,
                       ),
                       onPressed: () =>
@@ -512,13 +536,13 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                     return null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
 
                 // ── Confirm Password ──────────────────────────────────────
                 TextFormField(
                   controller: _confirmPasswordController,
                   obscureText: _obscureConfirm,
-                  style: AppTypography.bodyMd.copyWith(color: tc.text100),
+                  style: const TextStyle(fontFamily: 'FiraSans', color: _ink),
                   decoration: _fieldDecoration(
                     label: 'Confirm password',
                     icon: Icons.lock_outline_rounded,
@@ -529,7 +553,7 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                         _obscureConfirm
                             ? Icons.visibility_off_outlined
                             : Icons.visibility_outlined,
-                        color: tc.text70,
+                        color: _muted,
                         size: 20,
                       ),
                       onPressed: () =>
@@ -546,7 +570,7 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                     return null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
 
                 // ── Social Media (leader only, animated) ──────────────────
                 SizeTransition(
@@ -562,7 +586,7 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                           icon: Icons.link_rounded,
                           tc: tc,
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 14),
                       ],
                     ),
                   ),
@@ -575,12 +599,12 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _handleSignUp,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: tc.intelligenceAccent,
+                      backgroundColor: _orange,
                       foregroundColor: Colors.white,
                       disabledBackgroundColor:
-                          tc.intelligenceAccent.withValues(alpha: 0.6),
+                          _orange.withValues(alpha: 0.6),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(32),
                       ),
                       elevation: 0,
                     ),
@@ -595,29 +619,31 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                           )
                         : Text(
                             'Create Account',
-                            style: AppTypography.bodyMd.copyWith(
+                            style: const TextStyle(
+                              fontFamily: 'FiraSans',
+                              fontSize: 16,
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 0.2,
                               color: Colors.white,
                             ),
                           ),
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 18),
 
                 Center(
                   child: Text.rich(
                     TextSpan(
                       text: 'By creating an account, you agree to our ',
-                      style: AppTypography.bodySm.copyWith(
-                        color: tc.text40,
+                      style: const TextStyle(
+                        fontFamily: 'FiraSans',
+                        color: _muted,
                         fontSize: 12,
                       ),
                       children: [
                         TextSpan(
                           text: 'Terms',
                           style: TextStyle(
-                            color: tc.intelligenceAccent,
+                            color: _orange,
                             fontWeight: FontWeight.w600,
                             decoration: TextDecoration.underline,
                           ),
@@ -633,7 +659,7 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                         TextSpan(
                           text: 'Privacy Policy',
                           style: TextStyle(
-                            color: tc.intelligenceAccent,
+                            color: _orange,
                             fontWeight: FontWeight.w600,
                             decoration: TextDecoration.underline,
                           ),
@@ -648,19 +674,19 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                     textAlign: TextAlign.center,
                   ),
                 ),
-                const SizedBox(height: 48),
+                const SizedBox(height: 24),
                 Center(
                   child: GestureDetector(
                     onTap: () => Navigator.pushNamed(context, '/login'),
                     child: RichText(
                       text: TextSpan(
-                        style: AppTypography.bodySm.copyWith(color: tc.text70),
+                        style: const TextStyle(fontFamily: 'FiraSans', fontSize: 13, color: _muted),
                         children: [
                           const TextSpan(text: 'Already a member? '),
                           TextSpan(
                             text: 'Sign in',
                             style: TextStyle(
-                              color: tc.intelligenceAccent,
+                              color: _orange,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -669,9 +695,10 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
                     ),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 16),
               ],
             ),
+          ),
           ),
         ),
       ),
@@ -686,11 +713,15 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
     required ThemeColors tc,
     TextInputType keyboardType = TextInputType.text,
     String? Function(String?)? validator,
+    Iterable<String>? autofillHints,
+    TextInputAction textInputAction = TextInputAction.next,
   }) {
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
-      style: AppTypography.bodyMd.copyWith(color: tc.text100),
+      textInputAction: textInputAction,
+      autofillHints: autofillHints,
+      style: const TextStyle(fontFamily: 'FiraSans', color: _ink),
       decoration: _fieldDecoration(label: label, icon: icon, tc: tc),
       validator: validator,
     );
@@ -703,15 +734,15 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
   }) {
     return InputDecoration(
       labelText: label,
-      labelStyle: AppTypography.bodySm.copyWith(color: tc.text70),
-      prefixIcon: Icon(icon, color: tc.text70, size: 22),
+      labelStyle: const TextStyle(fontFamily: 'FiraSans', color: _muted),
+      prefixIcon: Icon(icon, color: _muted, size: 22),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: tc.border),
+        borderSide: const BorderSide(color: _border),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: tc.intelligenceAccent, width: 2),
+        borderSide: const BorderSide(color: _orange, width: 2),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -721,8 +752,9 @@ class _SignUpState extends State<SignUp> with SingleTickerProviderStateMixin {
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(color: Colors.red.shade400, width: 2),
       ),
-      contentPadding:
-          const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+      filled: true,
+      fillColor: Colors.white.withValues(alpha: .78),
+      contentPadding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
     );
   }
 }
@@ -752,10 +784,10 @@ class _RoleChip extends StatelessWidget {
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
         decoration: BoxDecoration(
-          color: isSelected ? tc.intelligenceAccentDim : tc.surface,
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          color: isSelected ? const Color(0xFFFFF1E8) : Colors.white,
+          borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: isSelected ? tc.intelligenceAccent : tc.border,
+            color: isSelected ? const Color(0xFFE4631A) : const Color(0xFFE4E0D8),
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -765,14 +797,18 @@ class _RoleChip extends StatelessWidget {
             Icon(
               icon,
               size: 18,
-              color: isSelected ? tc.intelligenceAccent : tc.text70,
+              color: isSelected ? const Color(0xFFE4631A) : const Color(0xFF6E625A),
             ),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
                 label,
-                style: AppTypography.bodySm.copyWith(
-                  color: isSelected ? tc.intelligenceAccent : tc.text70,
+                style: TextStyle(
+                  fontFamily: 'FiraSans',
+                  fontSize: 13,
+                  color: isSelected
+                      ? const Color(0xFFE4631A)
+                      : const Color(0xFF6E625A),
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 ),
                 overflow: TextOverflow.ellipsis,
@@ -796,23 +832,23 @@ class _LeaderInfoCard extends StatelessWidget {
       margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: tc.limeDim,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: tc.limeBorder),
+        color: const Color(0xFFFFF7F0),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFF2D3BD)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.info_outline_rounded, color: tc.coreAction, size: 18),
+              const Icon(Icons.info_outline_rounded, color: Color(0xFFE4631A), size: 18),
               const SizedBox(width: 8),
               Text(
                 'Community Leader Requirements',
                 style: TextStyle(fontFamily: 'FiraSans',
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: tc.coreAction,
+                  color: const Color(0xFFE4631A),
                 ),
               ),
             ],
@@ -854,7 +890,7 @@ class _BulletPoint extends StatelessWidget {
             width: 5,
             height: 5,
             decoration: BoxDecoration(
-              color: tc.coreAction,
+              color: const Color(0xFFE4631A),
               shape: BoxShape.circle,
             ),
           ),
@@ -862,9 +898,10 @@ class _BulletPoint extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: AppTypography.bodySm.copyWith(
-                color: tc.coreAction,
+              style: const TextStyle(
+                fontFamily: 'FiraSans',
                 fontSize: 12,
+                color: const Color(0xFF6E625A),
               ),
             ),
           ),

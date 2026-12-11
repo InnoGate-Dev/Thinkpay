@@ -41,7 +41,12 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString('onboarding_draft_v1');
     if (saved == null) return;
-    try { _draft.restore(Map<String, dynamic>.from(jsonDecode(saved) as Map)); if (mounted) setState(() {}); } catch (_) { await prefs.remove('onboarding_draft_v1'); }
+    try {
+      _draft.restore(Map<String, dynamic>.from(jsonDecode(saved) as Map));
+      if (mounted) setState(() {});
+    } catch (_) {
+      await prefs.remove('onboarding_draft_v1');
+    }
   }
 
   Future<void> _saveDraft() async {
@@ -55,7 +60,10 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     setState(() => _index = index);
   }
 
-  Future<void> _back() async { await _saveDraft(); _goTo(_index - 1); }
+  Future<void> _back() async {
+    await _saveDraft();
+    _goTo(_index - 1);
+  }
 
   Future<void> _next() async {
     await _saveDraft();
@@ -111,13 +119,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                 onBack: _back,
                 onSkip: _next,
               ),
-              CreditCardsStep(
-                draft: _draft,
-                stepIndex: 3,
-                onNext: _next,
-                onBack: _back,
-                onSkip: _next,
-              ),
+              // CreditCardsStep(
+              //   draft: _draft,
+              //   stepIndex: 3,
+              //   onNext: _next,
+              //   onBack: _back,
+              //   onSkip: _next,
+              // ),
               LoansStep(
                 draft: _draft,
                 stepIndex: 4,
